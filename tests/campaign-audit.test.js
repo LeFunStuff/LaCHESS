@@ -22,7 +22,7 @@ function stateKey(pieces,state){
 function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
   const platforms=level.platforms||[],doors=level.doors||[];
   const start=initialPieces(level);
-  const initialState={collectedKeys:[],toggledSwitches:[],openDoors:[]};
+  const initialState={collectedKeys:[],toggledSwitches:[],activeWallGroups:[...(level.initialActiveWallGroups||[])],openDoors:[]};
   const queue=[{pieces:start,state:initialState,depth:0}];
   const seen=new Set([stateKey(start,initialState)]);
   for(let head=0;head<queue.length&&head<stateCap;head++){
@@ -72,7 +72,7 @@ function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
 function playCertificate(level,moves){
   const platforms=level.platforms||[],doors=level.doors||[];
   let pieces=initialPieces(level);
-  let state={collectedKeys:[],toggledSwitches:[],openDoors:[]};
+  let state={collectedKeys:[],toggledSwitches:[],activeWallGroups:[...(level.initialActiveWallGroups||[])],openDoors:[]};
   for(const [index,move] of moves.entries()){
     const piece=pieces.find(p=>p.id===move.id);
     assert.ok(piece,"missing certificate piece "+move.id+" at move "+(index+1));
