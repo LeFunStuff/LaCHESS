@@ -8,7 +8,7 @@ The campaign contains 60 original stages, arranged as a mechanics progression:
 
 - **1–10 — Corridor foundations:** clear multiple friendly blockers, take an enemy guard, then reach the king.
 - **11–20 — Stacking and ledges:** mixed piece formations, elevated shelves, support pieces and varied routes.
-- **21–25 — Multi-capture corridors:** clear a three-piece blockade and take an enemy major piece before the king.
+- **21–25 — Purple triggers:** toggle solid wall blocks off, route the trigger piece away, and use stacking to reach the enemy rook and king.
 - **26–35 — Keys and double gates:** collect a key on an elevated route, reposition a helper, then pass a two-cell gate through a solid wall.
 - **36–40 — Pressure circuits:** occupy two plates at once to hold a gate open.
 - **41–45 — Toggle circuits:** activate two memory switches, then make the required captures through a double gate.
@@ -23,7 +23,7 @@ The campaign contains 60 original stages, arranged as a mechanics progression:
 - **Full blocks** are solid walls. Sliding pieces cannot pass through them; knights may jump over them but cannot land inside them.
 - **Per-piece gravity:** only the piece that moved falls. Stationary pieces stay where they are and can support other pieces.
 - Pieces stack without overlapping. Removing a support does not cause unrelated pieces to collapse.
-- Keys open gates that require them. Gates can also require several switches simultaneously.
+- Keys open gates that require them. Gates can also require several switches simultaneously. Purple trigger tiles toggle grouped solid blocks; a piece caught inside a newly activated block is lost.
 - Pressure switches stay active while occupied; toggle switches remain active after a piece leaves.
 - Reaching the far rank pauses the move and lets the player choose the promoted piece.
 - Capture the stationary opposing king to clear a stage.
@@ -35,7 +35,7 @@ The deterministic rules live in `js/physics.js`, separate from rendering and inp
 - all 60 stages start without floating or overlapping pieces;
 - one-way ledges and full walls have distinct collision behaviour;
 - only the moved piece falls;
-- pawn first moves, keys, multi-switch gates and promotion state;
+- pawn first moves, keys, multi-switch gates, purple triggers and promotion state;
 - stages 1–50 have a verified solution of at least four moves under the same movement and gravity rules used in gameplay;
 - stages 51–60 each have a checked seven-move solution certificate.
 
