@@ -6,7 +6,7 @@ const canvas = $("board");
 const ctx = canvas.getContext("2d");
 const SIZE = 7;
 const TILE = 120;
-const COLORS = { player:"#58a9d8", enemy:"#e85d50", neutral:"#f3e7cc" };
+const COLORS = { player:"#76a7ff", enemy:"#ff6b70", neutral:"#f0eee7" };
 const imageKinds = ["king","queen","rook","bishop","knight","pawn","mirror"];
 const images = {};
 const tinted = {};
@@ -289,17 +289,17 @@ function updateControls() {
 }
 
 function drawBoard() {
-  ctx.fillStyle = "#c9a36f";
+  ctx.fillStyle = "#e6e4dc";
   ctx.fillRect(0,0,840,840);
   for (let y=0;y<SIZE;y++) for (let x=0;x<SIZE;x++) {
-    ctx.fillStyle = (x+y)%2 ? "#c29a64" : "#e0c18d";
+    ctx.fillStyle = (x+y)%2 ? "#d7d5cd" : "#f1efe8";
     ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
-    ctx.strokeStyle = "#5a4027";
+    ctx.strokeStyle = "#c4c2ba";
     ctx.lineWidth = 1;
     ctx.strokeRect(x*TILE+0.5,y*TILE+0.5,TILE-1,TILE-1);
   }
   if (selected) {
-    ctx.fillStyle = "#fff0a0";
+    ctx.fillStyle = "#c8ef83";
     ctx.globalAlpha = 0.48;
     ctx.fillRect(selected.x*TILE,selected.y*TILE,TILE,TILE);
     ctx.globalAlpha = 1;
@@ -308,10 +308,10 @@ function drawBoard() {
     const target = occupied(x,y);
     ctx.beginPath();
     ctx.arc(x*TILE+TILE/2,y*TILE+TILE/2,target ? 37 : 11,0,Math.PI*2);
-    ctx.fillStyle = target ? "#e54d43bb" : "#273b2dcc";
+    ctx.fillStyle = target ? "#ff6b70cc" : "#28303dcc";
     ctx.fill();
     if (target) {
-      ctx.strokeStyle = "#fff0d4";
+      ctx.strokeStyle = "#f8f7f0";
       ctx.lineWidth = 3;
       ctx.stroke();
     }
@@ -320,7 +320,7 @@ function drawBoard() {
   drawWalls();
   drawDoors();
   drawObjects();
-  ctx.strokeStyle = "#513a25";
+  ctx.strokeStyle = "#3b4049";
   ctx.lineWidth = 5;
   ctx.strokeRect(2.5,2.5,835,835);
 }
@@ -331,12 +331,12 @@ function drawWalls() {
     const x=wall.x*TILE+7,y=wall.y*TILE+7;
     ctx.save();
     const isToggle=(LEVELS[levelIndex].toggleWalls||[]).some(w=>w.x===wall.x&&w.y===wall.y&&activeWallGroups.includes(w.group));
-    ctx.fillStyle=isToggle?"#754b9b":"#4b514f";
-    ctx.strokeStyle=isToggle?"#39204f":"#202927";
+    ctx.fillStyle=isToggle?"#a66be0":"#454b55";
+    ctx.strokeStyle=isToggle?"#573879":"#252a31";
     ctx.lineWidth=5;
     ctx.fillRect(x,y,TILE-14,TILE-14);
     ctx.strokeRect(x,y,TILE-14,TILE-14);
-    if(isToggle){ctx.fillStyle="#c99be8";ctx.fillRect(x+10,y+10,TILE-34,TILE-34);}
+    if(isToggle){ctx.fillStyle="#e0c5ff";ctx.fillRect(x+10,y+10,TILE-34,TILE-34);}
     ctx.restore();
   }
 }
@@ -346,23 +346,23 @@ function drawDoors() {
     if (openDoors.includes(door.id)) continue;
     const x=door.x*TILE+8,y=door.y*TILE+8;
     ctx.save();
-    ctx.fillStyle="#8b4c2d";ctx.strokeStyle="#3b251d";ctx.lineWidth=5;
+    ctx.fillStyle="#e6b95f";ctx.strokeStyle="#75541f";ctx.lineWidth=5;
     ctx.fillRect(x,y,TILE-16,TILE-16);ctx.strokeRect(x,y,TILE-16,TILE-16);
-    ctx.fillStyle="#e2b65e";ctx.fillRect(x+42,y+18,20,72);
+    ctx.fillStyle="#fff0bd";ctx.fillRect(x+42,y+18,20,72);
     ctx.restore();
   }
 }
 function drawObjects() {
   for (const key of keys) if (!collectedKeys.includes(key.id)) {
     ctx.save();ctx.translate(key.x*TILE+60,key.y*TILE+60);ctx.rotate(Math.PI/4);
-    ctx.fillStyle="#f5d45e";ctx.strokeStyle="#754c1d";ctx.lineWidth=5;
+    ctx.fillStyle="#f2c75b";ctx.strokeStyle="#74521d";ctx.lineWidth=5;
     ctx.fillRect(-15,-15,30,30);ctx.strokeRect(-15,-15,30,30);
     ctx.restore();
   }
   for (const sw of switches) {
     const pressed=sw.mode==="toggle"?toggledSwitches.includes(sw.id):pieces.some(p=>p.x===sw.x&&p.y===sw.y);
     ctx.beginPath();ctx.arc(sw.x*TILE+60,sw.y*TILE+60,23,0,Math.PI*2);
-    ctx.fillStyle=pressed?"#f3bd4f":"#8a8e91";ctx.fill();
+    ctx.fillStyle=pressed?"#b9ef68":"#9299a3";ctx.fill();
     ctx.strokeStyle="#26313a";ctx.lineWidth=5;ctx.stroke();
   }
   for (const trigger of LEVELS[levelIndex].triggers||[]) {
@@ -370,8 +370,8 @@ function drawObjects() {
     const active=activeWallGroups.includes(trigger.group);
     ctx.save();
     ctx.beginPath();ctx.arc(x,y,25,0,Math.PI*2);
-    ctx.fillStyle=active?"#8a55b2":"#b58bd5";ctx.fill();
-    ctx.strokeStyle="#39234c";ctx.lineWidth=6;ctx.stroke();
+    ctx.fillStyle=active?"#9c68d1":"#c6a4e8";ctx.fill();
+    ctx.strokeStyle="#50346b";ctx.lineWidth=6;ctx.stroke();
     ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);
     ctx.strokeStyle="#f1dcff";ctx.lineWidth=4;ctx.stroke();
     ctx.fillStyle="#f1dcff";ctx.font="bold 17px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
@@ -398,18 +398,18 @@ function drawPlatforms() {
     for (const [left,right] of spans) {
       const x = left*TILE+5, y = row*TILE-7, width = (right-left+1)*TILE-10;
       ctx.save();
-      ctx.shadowColor = "#142d1a88";
+      ctx.shadowColor = "#20252e55";
       ctx.shadowBlur = 5;
       ctx.shadowOffsetY = 5;
-      ctx.fillStyle = "#217b3d";
-      ctx.strokeStyle = "#163c24";
+      ctx.fillStyle = "#9fdc59";
+      ctx.strokeStyle = "#527d35";
       ctx.lineWidth = 7;
       ctx.beginPath();
       ctx.roundRect(x,y,width,14,7);
       ctx.fill();
       ctx.stroke();
       ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "#8df078";
+      ctx.strokeStyle = "#e3ffb6";
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(x+12,y+4);
@@ -446,7 +446,7 @@ function drawPiece(piece) {
   const color = COLORS[piece.side] || COLORS.player;
   const img = tintedImage(piece.kind,color);
   ctx.save();
-  ctx.shadowColor = "#30231788";
+  ctx.shadowColor = "#20252e55";
   ctx.shadowBlur = 5;
   ctx.shadowOffsetY = 5;
   if (img) {
@@ -456,7 +456,7 @@ function drawPiece(piece) {
     ctx.textBaseline = "middle";
     ctx.font = "bold 82px Georgia";
     ctx.lineWidth = 7;
-    ctx.strokeStyle = "#18242b";
+    ctx.strokeStyle = "#27313f";
     ctx.fillStyle = color;
     const glyphs = {king:"♚",queen:"♛",rook:"♜",bishop:"♝",knight:"♞",pawn:"♟"};
     ctx.strokeText(glyphs[piece.kind] || "◇",x,y);
