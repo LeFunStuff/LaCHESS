@@ -2278,7 +2278,7 @@ export const LEVELS = [
       },
       {
         "id": "bishop-b",
-        "kind": "bishop",
+        "kind": "knight",
         "x": 4,
         "y": 5,
         "side": "player"
@@ -2356,6 +2356,10 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "initialActiveWallGroups": [
@@ -2412,7 +2416,7 @@ export const LEVELS = [
       },
       {
         "id": "bishop-b",
-        "kind": "bishop",
+        "kind": "knight",
         "x": 2,
         "y": 5,
         "side": "player"
@@ -2452,6 +2456,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "walls": [
@@ -2486,6 +2494,10 @@ export const LEVELS = [
       {
         "x": 2,
         "y": 6
+      },
+      {
+        "x": 1,
+        "y": 3
       }
     ],
     "initialActiveWallGroups": [
@@ -2542,7 +2554,7 @@ export const LEVELS = [
       },
       {
         "id": "bishop-b",
-        "kind": "bishop",
+        "kind": "knight",
         "x": 4,
         "y": 5,
         "side": "player"
@@ -2624,6 +2636,10 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "initialActiveWallGroups": [
@@ -2680,7 +2696,7 @@ export const LEVELS = [
       },
       {
         "id": "bishop-b",
-        "kind": "bishop",
+        "kind": "knight",
         "x": 2,
         "y": 5,
         "side": "player"
@@ -2724,6 +2740,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "walls": [
@@ -2758,6 +2778,10 @@ export const LEVELS = [
       {
         "x": 2,
         "y": 6
+      },
+      {
+        "x": 1,
+        "y": 3
       }
     ],
     "initialActiveWallGroups": [
@@ -2814,7 +2838,7 @@ export const LEVELS = [
       },
       {
         "id": "bishop-b",
-        "kind": "bishop",
+        "kind": "knight",
         "x": 4,
         "y": 5,
         "side": "player"
@@ -2892,6 +2916,10 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "initialActiveWallGroups": [
