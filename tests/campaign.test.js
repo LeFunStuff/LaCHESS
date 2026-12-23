@@ -44,11 +44,10 @@ test("the first 20 stages are actually solvable under the live movement and grav
   }
 });
 
-test("stages 11–20 require more than a one-move king capture",()=>{
-  for(const [index,level] of LEVELS.slice(10,20).entries()){
-    const solution=solve(level,6);
-    assert.ok(solution.length>=2, "Stage "+(index+11)+" is still a one-move giveaway.");
-  }
+test("the second half of the opening campaign has a meaningful multi-move ramp",()=>{
+  const solutions=LEVELS.slice(10,20).map(level=>solve(level,6));
+  assert.ok(solutions.every(solution=>solution.length>=2), "A stage is a one-move giveaway.");
+  assert.ok(solutions.filter(solution=>solution.length>=3).length>=8, "At least eight of stages 11–20 should require three or more moves.");
 });
 
 test("gravity is stable after one complete settling pass",()=>{
