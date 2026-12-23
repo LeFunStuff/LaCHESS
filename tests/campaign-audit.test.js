@@ -89,9 +89,11 @@ test("campaign contains exactly 60 stages",()=>assert.equal(LEVELS.length,60));
 
 test("all 60 stages spawn with stable, non-overlapping pieces",()=>{
   for(const [index,level] of LEVELS.entries()){
+    assert.deepEqual(validateLevel(level,SIZE),[],
+      "authored stage "+(index+1)+" ("+level.title+") must not spawn floating");
     const pieces=initialPieces(level);
     assert.deepEqual(validateLevel({...level,pieces},SIZE),[],
-      "stage "+(index+1)+" ("+level.title+")");
+      "settled stage "+(index+1)+" ("+level.title+")");
   }
 });
 
