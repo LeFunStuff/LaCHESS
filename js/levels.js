@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and promotion.
+// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and player-chosen promotion.
 export const LEVELS = [
   {
     "title": "The First Barricade",
@@ -5864,12 +5864,18 @@ export const LEVELS = [
     "title": "The Promotion Lift",
     "tag": "PAWN PROMOTION / KEY GATE",
     "mission": "Earn the crown",
-    "description": "Climb the narrow ledge ladder. Promotion collects the key; the enemy rook blocks the queen's finishing line. Ledges catch falling pieces but do not block movement.",
+    "description": "The pawn must climb its own one-way ledge ladder. Promotion collects the key; an enemy rook blocks the queen's finishing line.",
     "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
-    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "hint": "Use the pawn's first double-step to reach the first shelf. Then advance one square at a time. Choose a queen or rook for the two captures beyond the gate.",
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
+    ],
     "pieces": [
       {
         "id": "pawn",
@@ -5983,29 +5989,29 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-46"
       }
-    ],
-    "promotionChoices": [
-      "queen",
-      "rook",
-      "bishop",
-      "knight"
     ]
   },
   {
     "title": "Pawn's Bargain",
     "tag": "PAWN PROMOTION / KEY GATE",
     "mission": "Earn the crown",
-    "description": "The pawn must reach the ceiling before it can become the piece needed to break the vault. Ledges catch falling pieces but do not block movement.",
+    "description": "The pawn must climb its own one-way ledge ladder. Promotion collects the key; an enemy rook blocks the queen's finishing line.",
     "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
-    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "hint": "Use the pawn's first double-step to reach the first shelf. Then advance one square at a time. Choose a queen or rook for the two captures beyond the gate.",
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
+    ],
     "pieces": [
       {
         "id": "pawn",
         "kind": "pawn",
-        "x": 0,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
@@ -6050,19 +6056,19 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 1,
         "y": 1
       },
       {
-        "x": 0,
+        "x": 1,
         "y": 2
       },
       {
-        "x": 0,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 0,
+        "x": 1,
         "y": 4
       },
       {
@@ -6103,7 +6109,7 @@ export const LEVELS = [
     "keys": [
       {
         "id": "crown-key-47",
-        "x": 0,
+        "x": 1,
         "y": 0
       }
     ],
@@ -6114,36 +6120,36 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-47"
       }
-    ],
-    "promotionChoices": [
-      "queen",
-      "rook",
-      "bishop",
-      "knight"
     ]
   },
   {
     "title": "The Crown Route",
     "tag": "PAWN PROMOTION / KEY GATE",
     "mission": "Earn the crown",
-    "description": "The king is sealed behind a gate. A pawn is the only piece that can reach the key. Ledges catch falling pieces but do not block movement.",
+    "description": "The pawn must climb its own one-way ledge ladder. Promotion collects the key; an enemy rook blocks the queen's finishing line.",
     "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
-    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "hint": "Use the pawn's first double-step to reach the first shelf. Then advance one square at a time. Choose a queen or rook for the two captures beyond the gate.",
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
+    ],
     "pieces": [
       {
         "id": "pawn",
         "kind": "pawn",
-        "x": 0,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 0,
         "side": "enemy"
       },
@@ -6181,23 +6187,23 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 2,
         "y": 1
       },
       {
-        "x": 0,
+        "x": 2,
         "y": 2
       },
       {
-        "x": 0,
+        "x": 2,
         "y": 3
       },
       {
-        "x": 0,
+        "x": 2,
         "y": 4
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       },
       {
@@ -6234,7 +6240,7 @@ export const LEVELS = [
     "keys": [
       {
         "id": "crown-key-48",
-        "x": 0,
+        "x": 2,
         "y": 0
       }
     ],
@@ -6245,43 +6251,43 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-48"
       }
-    ],
-    "promotionChoices": [
-      "queen",
-      "rook",
-      "bishop",
-      "knight"
     ]
   },
   {
     "title": "Four Ranks to Freedom",
     "tag": "PAWN PROMOTION / KEY GATE",
     "mission": "Earn the crown",
-    "description": "Use the pawn's first double-step, then make three precise single advances. Ledges catch falling pieces but do not block movement.",
+    "description": "The pawn must climb its own one-way ledge ladder. Promotion collects the key; an enemy rook blocks the queen's finishing line.",
     "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
-    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "hint": "Use the pawn's first double-step to reach the first shelf. Then advance one square at a time. Choose a queen or rook for the two captures beyond the gate.",
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
+    ],
     "pieces": [
       {
         "id": "pawn",
         "kind": "pawn",
-        "x": 0,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 0,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 0,
         "side": "enemy"
       }
@@ -6312,27 +6318,27 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 5,
         "y": 1
       },
       {
-        "x": 0,
+        "x": 5,
         "y": 2
       },
       {
-        "x": 0,
+        "x": 5,
         "y": 3
       },
       {
-        "x": 0,
+        "x": 5,
         "y": 4
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       },
       {
-        "x": 6,
+        "x": 0,
         "y": 1
       }
     ],
@@ -6365,7 +6371,7 @@ export const LEVELS = [
     "keys": [
       {
         "id": "crown-key-49",
-        "x": 0,
+        "x": 5,
         "y": 0
       }
     ],
@@ -6376,43 +6382,43 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-49"
       }
-    ],
-    "promotionChoices": [
-      "queen",
-      "rook",
-      "bishop",
-      "knight"
     ]
   },
   {
     "title": "The Last Promotion",
     "tag": "PAWN PROMOTION / KEY GATE",
     "mission": "Earn the crown",
-    "description": "The promoted piece must remove the blocker before it can reach the king. Ledges catch falling pieces but do not block movement.",
+    "description": "The pawn must climb its own one-way ledge ladder. Promotion collects the key; an enemy rook blocks the queen's finishing line.",
     "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
-    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "hint": "Use the pawn's first double-step to reach the first shelf. Then advance one square at a time. Choose a queen or rook for the two captures beyond the gate.",
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
+    ],
     "pieces": [
       {
         "id": "pawn",
         "kind": "pawn",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 0,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 0,
         "side": "enemy"
       }
@@ -6443,27 +6449,27 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
-        "y": 1
-      },
-      {
-        "x": 0,
-        "y": 2
-      },
-      {
-        "x": 0,
-        "y": 3
-      },
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 2,
+        "x": 6,
         "y": 1
       },
       {
         "x": 6,
+        "y": 2
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 0,
         "y": 1
       }
     ],
@@ -6496,7 +6502,7 @@ export const LEVELS = [
     "keys": [
       {
         "id": "crown-key-50",
-        "x": 0,
+        "x": 6,
         "y": 0
       }
     ],
@@ -6507,12 +6513,6 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-50"
       }
-    ],
-    "promotionChoices": [
-      "queen",
-      "rook",
-      "bishop",
-      "knight"
     ]
   },
   {
