@@ -100,3 +100,36 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
   if(pieces.filter(p=>p.kind==="king"&&p.side==="enemy").length!==1)errors.push("Level must contain exactly one enemy king.");
   return errors;
 }
+
+export function resolvePuzzleMechanics(level,pieces,state={},movedPiece=null) {
+  const collectedKeys=[...(state.collectedKeys||[])];
+  const toggledSwitches=[...(state.toggledSwitches||[])];
+  if(movedPiece){
+    for(const key of level.keys||[]){
+      if(key.x===movedPiece.x&&key.y===movedPiece.y&&!collectedKeys.includes(key.id))collectedKeys.push(key.id);
+    }
+    for(const sw of level.switches||[]){
+      if(sw.mode==="toggle"&&sw.x===movedPiece.x&&sw.y===movedPiece.y){
+        if(toggledSwitches.includes(sw.id))toggledSwitches.splice(toggledSwitches.indexOf(sw.id),1);
+        else toggledSwitches.push(sw.id);
+      }
+    }
+  }
+  const heldSwitches=(level.switches||[])
+    .filter(sw=>sw.mode!=="toggle"&&pieces.some(piece=>piece.x===sw.x&&piece.y===sw.y))
+    .map(sw=>sw.id);
+  const activeSwitches=[...new Set([...toggledSwitches,...heldSwitches])];
+  const openDoors=(level.doors||[]).filter(door=>{
+    const requiredKeys=door.requiresKeys||(door.keyId?[door.keyId]:[]);
+    const requiredSwitches=door.requiresSwitches||[];
+    return requiredKeys.length+requiredSwitches.length>0 &&
+      requiredKeys.every(id=>collectedKeys.includes(id)) &&
+      requiredSwitches.every(id=>activeSwitches.includes(id));
+  }).map(door=>door.id);
+  return {
+    collectedKeys,
+    toggledSwitches,
+    openDoors,
+    promotedPieceId:movedPiece&&movedPiece.kind==="pawn"&&movedPiece.side==="player"&&movedPiece.y===0?movedPiece.id:null
+  };
+}
