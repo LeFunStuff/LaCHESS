@@ -90,9 +90,16 @@ function startLevel(index) {
       return;
     }
   }
-  pieces = clone(level.pieces);
   platforms = clone(level.platforms || []);
   walls = clone(level.walls || []);
+  // Any authored initial drop is resolved before the board is shown.
+  pieces = settleAllPieces(clone(level.pieces), platforms, SIZE, walls);
+  const issues = validateLevel({...level,pieces}, SIZE);
+  if (issues.length) {
+    console.error("Invalid Checkfall stage " + (index + 1) + ":", issues);
+    showToast("STAGE DATA ERROR — CHECK CONSOLE");
+    return;
+  }
   selected = null;
   legal = [];
   history = [];
@@ -295,7 +302,7 @@ function drawPlatforms() {
     }
     spans.push([start,end]);
     for (const [left,right] of spans) {
-      const x = left*TILE+5, y = row*TILE+8, width = (right-left+1)*TILE-10;
+      const x = left*TILE+5, y = row*TILE-7, width = (right-left+1)*TILE-10;
       ctx.save();
       ctx.shadowColor = "#142d1a88";
       ctx.shadowBlur = 5;
@@ -304,15 +311,15 @@ function drawPlatforms() {
       ctx.strokeStyle = "#163c24";
       ctx.lineWidth = 7;
       ctx.beginPath();
-      ctx.roundRect(x,y,width,29,8);
+      ctx.roundRect(x,y,width,14,7);
       ctx.fill();
       ctx.stroke();
       ctx.shadowColor = "transparent";
       ctx.strokeStyle = "#8df078";
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(x+12,y+8);
-      ctx.lineTo(x+width-12,y+8);
+      ctx.moveTo(x+12,y+4);
+      ctx.lineTo(x+width-12,y+4);
       ctx.stroke();
       ctx.restore();
     }
