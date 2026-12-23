@@ -1,4 +1,4 @@
-// Original 60-stage Checkfall campaign. The first ten stages are hand-authored tutorial puzzles.
+// Original Checkfall campaign. Stages 1–20 are hand-authored and validated; later stages are still in development.
 export const LEVELS = [
   {
     "title": "Straight Ahead",
@@ -451,92 +451,35 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "Stack Exchange",
-    "tag": "STACKING",
-    "mission": "Think one move ahead.",
-    "description": "stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 11 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "title": "The Unblocked File",
+    "tag": "11 · KNIGHT / BLOCKERS",
+    "mechanic": "blockers",
     "par": 2,
-    "mode": "chess",
-    "mechanic": "stack",
+    "mission": "The Unblocked File",
+    "description": "A friendly knight seals the rook's file. Jump it clear so the rook has a straight shot at the king. Gravity will decide where the knight finally rests.",
+    "objective": "Move the knight, then capture the king.",
+    "hint": "The knight can jump to the far side of the file. The rook needs a clear rank.",
     "pieces": [
       {
-        "id": "p1",
+        "id": "rook",
         "kind": "rook",
         "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "knight",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
         "kind": "king",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Shoulder to Shoulder",
-    "tag": "STACKING",
-    "mission": "Make every piece count.",
-    "description": "stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 12 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "stack",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 3,
-        "side": "player"
       }
     ],
     "platforms": [
@@ -549,119 +492,137 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
+        "x": 3,
+        "y": 4
       },
       {
         "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
         "y": 6
       }
     ]
   },
   {
-    "title": "A Higher Route",
-    "tag": "STACKING",
-    "mission": "Find the route.",
-    "description": "stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 13 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "title": "The Drop Zone",
+    "tag": "12 · KNIGHT / GRAVITY",
+    "mechanic": "gravity",
     "par": 2,
-    "mode": "chess",
-    "mechanic": "stack",
+    "mission": "The Drop Zone",
+    "description": "The knight cannot reach the king from its starting height. Jump to the lower shelf, let gravity settle it, then strike from the new height.",
+    "objective": "Use the shelf to set up a second knight jump.",
+    "hint": "Land at (2,4). From there, the king at (4,3) is one L-hop away.",
     "pieces": [
       {
-        "id": "p1",
+        "id": "knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 3,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "title": "Clear the Diagonal",
+    "tag": "13 · BISHOP / TEAMWORK",
+    "mechanic": "teamwork",
+    "par": 2,
+    "mission": "Clear the Diagonal",
+    "description": "A friendly knight blocks the bishop's only line. Jump it to the far side; the bishop can then use the open diagonal to reach the king.",
+    "objective": "Move the knight aside, then take the king.",
+    "hint": "The knight may jump over the bishop's route. Don't confuse the jump path with its landing square.",
+    "pieces": [
+      {
+        "id": "bishop",
         "kind": "bishop",
         "x": 0,
         "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Bridge",
-    "tag": "STACKING",
-    "mission": "Use the board to your advantage.",
-    "description": "stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 14 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "stack",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
+        "id": "knight",
         "kind": "knight",
         "x": 2,
         "y": 4,
         "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 2,
+        "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
-        "y": 6
-      },
-      {
         "x": 2,
-        "y": 6
+        "y": 5
       },
       {
         "x": 3,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 3
+      }
+    ]
+  },
+  {
+    "title": "The Skipping Stone",
+    "tag": "14 · KNIGHT / CAPTURES",
+    "mechanic": "captures",
+    "par": 2,
+    "mission": "The Skipping Stone",
+    "description": "A red pawn guards the route, but knights don't need a clear path. Use two precise jumps to reach the king without touching the pawn.",
+    "objective": "Jump around the pawn and capture the king.",
+    "hint": "The knight can ignore the pawn; plan the landing square, not the route between.",
+    "pieces": [
+      {
+        "id": "knight",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 4,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 2,
         "y": 6
       },
       {
@@ -676,203 +637,179 @@ export const LEVELS = [
   },
   {
     "title": "Two-Step Setup",
-    "tag": "SEQUENCING",
-    "mission": "Think one move ahead.",
-    "description": "sequencing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 15 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "15 · QUEEN / BLOCKERS",
+    "mechanic": "routing",
     "par": 2,
-    "mode": "chess",
-    "mechanic": "sequence",
+    "mission": "Two-Step Setup",
+    "description": "The queen's diagonal is sealed by a friendly rook. Shift the rook onto the side ledge, then use the queen's long diagonal.",
+    "objective": "Clear the queen's diagonal, then capture the king.",
+    "hint": "Slide the rook sideways to (3,3). The queen's diagonal will open.",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "rook",
+        "id": "queen",
+        "kind": "queen",
         "x": 0,
-        "y": 4,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
+        "id": "rook",
+        "kind": "rook",
+        "x": 2,
         "y": 3,
         "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 1,
+        "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 1,
+        "x": 0,
         "y": 6
       },
       {
         "x": 2,
-        "y": 6
+        "y": 4
       },
       {
-        "x": 3,
-        "y": 6
+        "x": 4,
+        "y": 4
       },
       {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "x": 4,
+        "y": 2
       }
     ]
   },
   {
     "title": "Pawn's Progress",
-    "tag": "PAWN / MOVEMENT",
-    "mission": "Make every piece count.",
-    "description": "pawn / movement challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 16 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
+    "tag": "16 · PAWN / CAPTURE",
     "mechanic": "pawn",
+    "par": 2,
+    "mission": "Pawn's Progress",
+    "description": "Your pawn is too far away to threaten the king directly. Capture the red pawn diagonally to advance, then take the king from the new square.",
+    "objective": "Capture the pawn, then capture the king.",
+    "hint": "Pawns capture diagonally, not straight ahead. The red pawn is your stepping stone.",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "king",
+        "id": "pawn",
+        "kind": "pawn",
         "x": 1,
-        "y": 6,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
+        "id": "pawn-red",
+        "kind": "pawn",
         "x": 2,
-        "y": 5,
+        "y": 4,
         "side": "enemy"
       },
       {
-        "id": "support",
-        "kind": "pawn",
+        "id": "king",
+        "kind": "king",
         "x": 3,
-        "y": 5,
-        "side": "player"
+        "y": 3,
+        "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
+        "x": 1,
         "y": 6
+      },
+      {
+        "x": 2,
+        "y": 5
       },
       {
         "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "y": 4
       }
     ]
   },
   {
-    "title": "Promotion Route",
-    "tag": "PAWN / PROMOTION",
-    "mission": "Find the route.",
-    "description": "pawn / promotion challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 17 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "promotion",
+    "title": "The Knight's Detour",
+    "tag": "17 · KNIGHT / OBSTACLES",
+    "mechanic": "obstacles",
+    "par": 3,
+    "mission": "The Knight's Detour",
+    "description": "A broken floor makes the obvious knight landing unsafe. First shift the rook to open the shelf, then route the knight around the gap.",
+    "objective": "Open the landing route, then take the king.",
+    "hint": "The rook has to move before the knight can use the safe landing square.",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "rook",
+        "id": "knight",
+        "kind": "knight",
         "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
+        "id": "rook",
         "kind": "rook",
-        "x": 1,
+        "x": 2,
         "y": 4,
         "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 3,
+        "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 1,
+        "x": 0,
         "y": 6
       },
       {
         "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
+        "y": 5
       },
       {
         "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "y": 4
       }
     ]
   },
   {
     "title": "The Narrow File",
-    "tag": "ROOK / PRECISION",
-    "mission": "Use the board to your advantage.",
-    "description": "rook / precision challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 18 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "18 · ROOK / PRECISION",
+    "mechanic": "precision",
     "par": 2,
-    "mode": "chess",
-    "mechanic": "rook",
+    "mission": "The Narrow File",
+    "description": "A red pawn blocks the rook's line to the king. Remove the pawn without losing the file, then finish the capture.",
+    "objective": "Capture the pawn, then capture the king.",
+    "hint": "The two red pieces share your rook's rank. Take them in order.",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
+        "id": "rook",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 1,
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 2,
+        "y": 5,
         "side": "enemy"
       },
       {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 3,
-        "side": "player"
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 5,
+        "side": "enemy"
       }
     ],
     "platforms": [
@@ -885,106 +822,95 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 3,
-        "y": 6
-      },
-      {
         "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
         "y": 6
       }
     ]
   },
   {
     "title": "Bishop's Ladder",
-    "tag": "BISHOP / PRECISION",
-    "mission": "Think one move ahead.",
-    "description": "bishop / precision challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 19 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "19 · BISHOP / HEIGHT",
+    "mechanic": "height",
     "par": 2,
-    "mode": "chess",
-    "mechanic": "bishop",
+    "mission": "Bishop's Ladder",
+    "description": "The bishop's diagonal is blocked by a friendly rook. Shift the rook onto the upper shelf to open the line to the king.",
+    "objective": "Move the rook clear, then take the king.",
+    "hint": "Slide the rook to (3,4). The bishop then has a clear diagonal.",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "knight",
+        "id": "bishop",
+        "kind": "bishop",
         "x": 0,
         "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
+        "id": "rook",
+        "kind": "rook",
         "x": 2,
-        "y": 5,
-        "side": "enemy"
+        "y": 4,
+        "side": "player"
       },
       {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 2,
+        "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 1,
-        "y": 6
+        "x": 2,
+        "y": 5
       },
       {
         "x": 3,
-        "y": 6
+        "y": 5
       },
       {
         "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "y": 3
       }
     ]
   },
   {
     "title": "Queen's Gambit",
-    "tag": "QUEEN / SEQUENCING",
-    "mission": "Make every piece count.",
-    "description": "queen / sequencing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 20 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "queen",
+    "tag": "20 · QUEEN / MULTI-STEP",
+    "mechanic": "multi-step",
+    "par": 3,
+    "mission": "Queen's Gambit",
+    "description": "The queen is boxed in by two friendly pieces. Use the knight to create a safe landing, then route the queen through the opening and finish from the king's level.",
+    "objective": "Use the knight to set the board, then capture the king.",
+    "hint": "Watch the queen's fall: the ledge and the king can support pieces at different heights.",
     "pieces": [
       {
-        "id": "p1",
+        "id": "queen",
         "kind": "queen",
-        "x": 1,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
+        "id": "knight",
+        "kind": "knight",
+        "x": 1,
         "y": 4,
         "side": "player"
+      },
+      {
+        "id": "rook",
+        "kind": "rook",
+        "x": 3,
+        "y": 3,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 1,
+        "side": "enemy"
       }
     ],
     "platforms": [
@@ -993,20 +919,16 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 6
+        "x": 1,
+        "y": 5
       },
       {
         "x": 3,
-        "y": 6
+        "y": 4
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "x": 5,
+        "y": 2
       }
     ]
   },
