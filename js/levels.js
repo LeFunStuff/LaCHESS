@@ -6769,64 +6769,56 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-a",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "key-runner",
         "kind": "knight",
-        "x": 0,
+        "x": 6,
         "y": 4,
         "side": "player"
       },
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 6,
+        "x": 0,
         "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
+        "x": 6,
         "y": 6
       },
       {
@@ -6834,23 +6826,23 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 1,
         "y": 6
       },
       {
         "x": 0,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 4
       },
       {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
+        "x": 5,
         "y": 4
       },
       {
@@ -6858,11 +6850,19 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 5
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       }
     ],
@@ -6872,7 +6872,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 0
       },
       {
@@ -6880,7 +6880,7 @@ export const LEVELS = [
         "y": 1
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 1
       },
       {
@@ -6888,7 +6888,7 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 2
       },
       {
@@ -6896,7 +6896,7 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 3
       },
       {
@@ -6904,7 +6904,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 4
       },
       {
@@ -6912,51 +6912,51 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 5,
+        "x": 1,
         "y": 4
       }
     ],
     "keys": [
       {
         "id": "vault-key-52",
-        "x": 5,
+        "x": 1,
         "y": 2
       },
       {
         "id": "upper-key-52",
-        "x": 2,
+        "x": 4,
         "y": 0
       }
     ],
     "switches": [
       {
         "id": "a-52",
-        "x": 0,
+        "x": 6,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "b-52",
-        "x": 1,
+        "x": 5,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "c-52",
-        "x": 1,
+        "x": 5,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "d-52",
-        "x": 5,
+        "x": 1,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
@@ -6980,7 +6980,7 @@ export const LEVELS = [
       },
       {
         "id": "gate-right",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "requiresKeys": [
           "vault-key-52",
@@ -7249,64 +7249,56 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-a",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "key-runner",
         "kind": "knight",
-        "x": 0,
+        "x": 6,
         "y": 4,
         "side": "player"
       },
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 6,
+        "x": 0,
         "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
+        "x": 6,
         "y": 6
       },
       {
@@ -7314,23 +7306,23 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 1,
         "y": 6
       },
       {
         "x": 0,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 4
       },
       {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
+        "x": 5,
         "y": 4
       },
       {
@@ -7338,11 +7330,19 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 5
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       }
     ],
@@ -7352,7 +7352,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 0
       },
       {
@@ -7360,7 +7360,7 @@ export const LEVELS = [
         "y": 1
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 1
       },
       {
@@ -7368,7 +7368,7 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 2
       },
       {
@@ -7376,7 +7376,7 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 3
       },
       {
@@ -7384,7 +7384,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 4
       },
       {
@@ -7392,51 +7392,51 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 5,
+        "x": 1,
         "y": 4
       }
     ],
     "keys": [
       {
         "id": "vault-key-54",
-        "x": 5,
+        "x": 1,
         "y": 2
       },
       {
         "id": "upper-key-54",
-        "x": 2,
+        "x": 4,
         "y": 0
       }
     ],
     "switches": [
       {
         "id": "a-54",
-        "x": 0,
+        "x": 6,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "b-54",
-        "x": 1,
+        "x": 5,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "c-54",
-        "x": 1,
+        "x": 5,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "d-54",
-        "x": 5,
+        "x": 1,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
@@ -7460,7 +7460,7 @@ export const LEVELS = [
       },
       {
         "id": "gate-right",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "requiresKeys": [
           "vault-key-54",
@@ -7729,64 +7729,56 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-a",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "key-runner",
         "kind": "knight",
-        "x": 0,
+        "x": 6,
         "y": 4,
         "side": "player"
       },
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 6,
+        "x": 0,
         "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
+        "x": 6,
         "y": 6
       },
       {
@@ -7794,23 +7786,23 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 1,
         "y": 6
       },
       {
         "x": 0,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 4
       },
       {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
+        "x": 5,
         "y": 4
       },
       {
@@ -7818,11 +7810,19 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 5
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       }
     ],
@@ -7832,7 +7832,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 0
       },
       {
@@ -7840,7 +7840,7 @@ export const LEVELS = [
         "y": 1
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 1
       },
       {
@@ -7848,7 +7848,7 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 2
       },
       {
@@ -7856,7 +7856,7 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 3
       },
       {
@@ -7864,7 +7864,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 4
       },
       {
@@ -7872,51 +7872,51 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 5,
+        "x": 1,
         "y": 4
       }
     ],
     "keys": [
       {
         "id": "vault-key-56",
-        "x": 5,
+        "x": 1,
         "y": 2
       },
       {
         "id": "upper-key-56",
-        "x": 2,
+        "x": 4,
         "y": 0
       }
     ],
     "switches": [
       {
         "id": "a-56",
-        "x": 0,
+        "x": 6,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "b-56",
-        "x": 1,
+        "x": 5,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "c-56",
-        "x": 1,
+        "x": 5,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "d-56",
-        "x": 5,
+        "x": 1,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
@@ -7940,7 +7940,7 @@ export const LEVELS = [
       },
       {
         "id": "gate-right",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "requiresKeys": [
           "vault-key-56",
@@ -8209,64 +8209,56 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-a",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "key-runner",
         "kind": "knight",
-        "x": 0,
+        "x": 6,
         "y": 4,
         "side": "player"
       },
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 6,
+        "x": 0,
         "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
+        "x": 6,
         "y": 6
       },
       {
@@ -8274,23 +8266,23 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 1,
         "y": 6
       },
       {
         "x": 0,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 4
       },
       {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
+        "x": 5,
         "y": 4
       },
       {
@@ -8298,11 +8290,19 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 5
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       }
     ],
@@ -8312,7 +8312,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 0
       },
       {
@@ -8320,7 +8320,7 @@ export const LEVELS = [
         "y": 1
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 1
       },
       {
@@ -8328,7 +8328,7 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 2
       },
       {
@@ -8336,7 +8336,7 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 3
       },
       {
@@ -8344,7 +8344,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 4
       },
       {
@@ -8352,51 +8352,51 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 5,
+        "x": 1,
         "y": 4
       }
     ],
     "keys": [
       {
         "id": "vault-key-58",
-        "x": 5,
+        "x": 1,
         "y": 2
       },
       {
         "id": "upper-key-58",
-        "x": 2,
+        "x": 4,
         "y": 0
       }
     ],
     "switches": [
       {
         "id": "a-58",
-        "x": 0,
+        "x": 6,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "b-58",
-        "x": 1,
+        "x": 5,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "c-58",
-        "x": 1,
+        "x": 5,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "d-58",
-        "x": 5,
+        "x": 1,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
@@ -8420,7 +8420,7 @@ export const LEVELS = [
       },
       {
         "id": "gate-right",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "requiresKeys": [
           "vault-key-58",
@@ -8689,64 +8689,56 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-a",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "key-runner",
         "kind": "knight",
-        "x": 0,
+        "x": 6,
         "y": 4,
         "side": "player"
       },
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 6,
+        "x": 0,
         "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
+        "x": 6,
         "y": 6
       },
       {
@@ -8754,23 +8746,23 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 1,
         "y": 6
       },
       {
         "x": 0,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 4
       },
       {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
+        "x": 5,
         "y": 4
       },
       {
@@ -8778,11 +8770,19 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 5
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1
       }
     ],
@@ -8792,7 +8792,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 0
       },
       {
@@ -8800,7 +8800,7 @@ export const LEVELS = [
         "y": 1
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 1
       },
       {
@@ -8808,7 +8808,7 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 2
       },
       {
@@ -8816,7 +8816,7 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 3
       },
       {
@@ -8824,7 +8824,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 4
       },
       {
@@ -8832,51 +8832,51 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 5,
+        "x": 1,
         "y": 4
       }
     ],
     "keys": [
       {
         "id": "vault-key-60",
-        "x": 5,
+        "x": 1,
         "y": 2
       },
       {
         "id": "upper-key-60",
-        "x": 2,
+        "x": 4,
         "y": 0
       }
     ],
     "switches": [
       {
         "id": "a-60",
-        "x": 0,
+        "x": 6,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "b-60",
-        "x": 1,
+        "x": 5,
         "y": 3,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "c-60",
-        "x": 1,
+        "x": 5,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
       },
       {
         "id": "d-60",
-        "x": 5,
+        "x": 1,
         "y": 2,
         "doorId": "master-gate",
         "mode": "toggle"
@@ -8900,7 +8900,7 @@ export const LEVELS = [
       },
       {
         "id": "gate-right",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "requiresKeys": [
           "vault-key-60",
