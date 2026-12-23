@@ -1,4 +1,4 @@
-// Checkfall campaign: authored stages with one-way ledges, solid walls, keys, gates, switches and promotion.
+// Checkfall campaign: 60 stages with one-way ledges, solid walls, keys, multi-switch gates and pawn promotion.
 export const LEVELS = [
   {
     "title": "Straight Ahead",
@@ -1369,12 +1369,12 @@ export const LEVELS = [
     "title": "The Brass Passage",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "A key opens the only crossing. The knight is also blocking the rook's route. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
@@ -1385,7 +1385,7 @@ export const LEVELS = [
       },
       {
         "id": "helper",
-        "kind": "knight",
+        "kind": "bishop",
         "x": 1,
         "y": 5,
         "side": "player"
@@ -1412,10 +1412,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -1426,10 +1422,6 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "walls": [
@@ -1438,7 +1430,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -1446,7 +1446,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -1454,8 +1462,20 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
@@ -1467,8 +1487,14 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-26"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-26"
       }
@@ -1478,31 +1504,31 @@ export const LEVELS = [
     "title": "The Locked Rank",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key is above the starting lane. The gate is not the only thing in your way. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -1521,10 +1547,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -1533,12 +1555,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 0,
         "y": 4
-      },
-      {
-        "x": 4,
-        "y": 5
       }
     ],
     "walls": [
@@ -1547,7 +1565,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -1555,7 +1581,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -1563,21 +1597,39 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-27",
-        "x": 6,
+        "x": 0,
         "y": 3
       }
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-27"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-27"
       }
@@ -1587,12 +1639,12 @@ export const LEVELS = [
     "title": "The Keeper's Detour",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "Collect the key, clear the friendly blocker, then return to the lower route. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
@@ -1603,7 +1655,7 @@ export const LEVELS = [
       },
       {
         "id": "helper",
-        "kind": "knight",
+        "kind": "bishop",
         "x": 1,
         "y": 5,
         "side": "player"
@@ -1630,10 +1682,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -1644,10 +1692,6 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "walls": [
@@ -1656,7 +1700,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -1664,7 +1716,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -1672,8 +1732,20 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
@@ -1685,8 +1757,14 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-28"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-28"
       }
@@ -1696,121 +1774,12 @@ export const LEVELS = [
     "title": "The Split Corridor",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "A solid wall seals the upper route. The key opens the single crossing. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 6,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "helper",
-        "kind": "knight",
-        "x": 5,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 0,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      }
-    ],
-    "walls": [
-      {
-        "x": 3,
-        "y": 0
-      },
-      {
-        "x": 3,
-        "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
-      },
-      {
-        "x": 3,
-        "y": 3
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      }
-    ],
-    "keys": [
-      {
-        "id": "key-29",
-        "x": 6,
-        "y": 3
-      }
-    ],
-    "doors": [
-      {
-        "id": "gate",
-        "x": 3,
-        "y": 5,
-        "keyId": "key-29"
-      }
-    ]
-  },
-  {
-    "title": "The Key and the Knight",
-    "tag": "KEYS / SOLID GATE",
-    "mission": "Open the sealed rank",
-    "description": "The knight's landing square must clear the rook's rank. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
@@ -1848,7 +1817,138 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
         "x": 4,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-29",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate-a",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-29"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "key-29"
+      }
+    ]
+  },
+  {
+    "title": "The Key and the Knight",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "double-gate-key",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "bishop",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
         "y": 6
       },
       {
@@ -1862,10 +1962,6 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 4
-      },
-      {
-        "x": 2,
-        "y": 5
       }
     ],
     "walls": [
@@ -1874,7 +1970,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -1882,7 +1986,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -1890,8 +2002,20 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
@@ -1903,8 +2027,14 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-30"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-30"
       }
@@ -1914,31 +2044,31 @@ export const LEVELS = [
     "title": "The Iron Seam",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The barrier spans the board. Do not waste moves trying to go around it. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
-        "kind": "knight",
-        "x": 5,
+        "kind": "bishop",
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -1957,10 +2087,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -1969,11 +2095,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 4,
+        "x": 0,
         "y": 4
       }
     ],
@@ -1983,7 +2105,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -1991,7 +2121,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -1999,21 +2137,39 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-31",
-        "x": 6,
+        "x": 0,
         "y": 3
       }
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-31"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-31"
       }
@@ -2023,12 +2179,12 @@ export const LEVELS = [
     "title": "The Brass Stair",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The ledge catches the key carrier above the blocked rank. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
@@ -2039,7 +2195,7 @@ export const LEVELS = [
       },
       {
         "id": "helper",
-        "kind": "knight",
+        "kind": "bishop",
         "x": 1,
         "y": 5,
         "side": "player"
@@ -2066,10 +2222,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -2080,10 +2232,6 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "walls": [
@@ -2092,7 +2240,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -2100,7 +2256,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -2108,8 +2272,20 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
@@ -2121,8 +2297,14 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-32"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-32"
       }
@@ -2132,31 +2314,31 @@ export const LEVELS = [
     "title": "The Narrow Crossing",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key is easy to reach. Getting the rook back onto the crossing lane is not. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -2175,10 +2357,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -2187,12 +2365,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 0,
         "y": 4
-      },
-      {
-        "x": 4,
-        "y": 5
       }
     ],
     "walls": [
@@ -2201,7 +2375,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -2209,7 +2391,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -2217,21 +2407,39 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-33",
-        "x": 6,
+        "x": 0,
         "y": 3
       }
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-33"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-33"
       }
@@ -2241,12 +2449,12 @@ export const LEVELS = [
     "title": "The Last Tumbler",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The helper must leave the file before the rook can cross. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
@@ -2257,7 +2465,7 @@ export const LEVELS = [
       },
       {
         "id": "helper",
-        "kind": "knight",
+        "kind": "bishop",
         "x": 1,
         "y": 5,
         "side": "player"
@@ -2284,10 +2492,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -2298,10 +2502,6 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "walls": [
@@ -2310,7 +2510,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -2318,7 +2526,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -2326,8 +2542,20 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
@@ -2339,8 +2567,14 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-34"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-34"
       }
@@ -2350,31 +2584,31 @@ export const LEVELS = [
     "title": "The Vault Rank",
     "tag": "KEYS / SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "One key, one gate, one viable route. The blocker is part of the lock. The green ledges catch falling pieces; the stone column is a full wall.",
-    "objective": "Collect the key, clear the blocker, and capture the red king.",
-    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
+    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
+    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "key-gate",
+    "mechanic": "double-gate-key",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
-        "kind": "knight",
-        "x": 5,
+        "kind": "bishop",
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -2393,10 +2627,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -2405,11 +2635,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 4,
+        "x": 0,
         "y": 4
       }
     ],
@@ -2419,7 +2645,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -2427,7 +2661,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -2435,21 +2677,39 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-35",
-        "x": 6,
+        "x": 0,
         "y": 3
       }
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
+        "y": 5,
+        "keyId": "key-35"
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
         "y": 5,
         "keyId": "key-35"
       }
@@ -4476,15 +4736,15 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "The Threefold Seal",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "Three separate plates, two blockers and a sealed centre. Every support piece has a job. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "title": "The Fourfold Vault",
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "Four pressure plates and a key must be dealt with before the double gate opens. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -4508,6 +4768,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -4515,17 +4789,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -4550,10 +4817,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -4570,16 +4833,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -4588,7 +4859,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -4596,7 +4875,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -4604,8 +4891,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-51",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -4613,47 +4923,68 @@ export const LEVELS = [
         "id": "a-51",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-51",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-51",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-51",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-51",
         "requiresSwitches": [
           "a-51",
           "b-51",
-          "c-51"
+          "c-51",
+          "d-51"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-51",
+        "requiresSwitches": [
+          "a-51",
+          "b-51",
+          "c-51",
+          "d-51"
         ]
       }
     ]
   },
   {
-    "title": "The Weight of Three",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "The pawn and bishop occupy the crossing lane. The knights must hold all three signals. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "title": "The Weight of the Vault",
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "A key carrier, four switch runners and a bishop all have distinct jobs. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -4677,6 +5008,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -4684,17 +5029,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -4719,10 +5057,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -4739,16 +5073,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -4757,7 +5099,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -4765,7 +5115,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -4773,8 +5131,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-52",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -4782,47 +5163,68 @@ export const LEVELS = [
         "id": "a-52",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-52",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-52",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-52",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-52",
         "requiresSwitches": [
           "a-52",
           "b-52",
-          "c-52"
+          "c-52",
+          "d-52"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-52",
+        "requiresSwitches": [
+          "a-52",
+          "b-52",
+          "c-52",
+          "d-52"
         ]
       }
     ]
   },
   {
-    "title": "No Single Switch",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "A single active plate changes nothing. All three must be occupied simultaneously. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "title": "No Single Signal",
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "The gate needs every signal and the key. A partial circuit is useless. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -4846,6 +5248,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -4853,17 +5269,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -4888,10 +5297,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -4908,16 +5313,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -4926,7 +5339,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -4934,7 +5355,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -4942,8 +5371,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-53",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -4951,47 +5403,68 @@ export const LEVELS = [
         "id": "a-53",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-53",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-53",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-53",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-53",
         "requiresSwitches": [
           "a-53",
           "b-53",
-          "c-53"
+          "c-53",
+          "d-53"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-53",
+        "requiresSwitches": [
+          "a-53",
+          "b-53",
+          "c-53",
+          "d-53"
         ]
       }
     ]
   },
   {
-    "title": "The Long Circuit",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "Reach the high plate with the far knight, then clear the lower rank. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "title": "The Longest Circuit",
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "One knight must collect the key and then reach a separate plate. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -5015,6 +5488,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -5022,17 +5509,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5057,10 +5537,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5077,16 +5553,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -5095,7 +5579,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5103,7 +5595,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5111,8 +5611,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-54",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5120,47 +5643,68 @@ export const LEVELS = [
         "id": "a-54",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-54",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-54",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-54",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-54",
         "requiresSwitches": [
           "a-54",
           "b-54",
-          "c-54"
+          "c-54",
+          "d-54"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-54",
+        "requiresSwitches": [
+          "a-54",
+          "b-54",
+          "c-54",
+          "d-54"
         ]
       }
     ]
   },
   {
     "title": "The Bishop's Toll",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "The bishop must leave its square without stealing a switch landing. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "The bishop is a deliberate blocker; the pawn's first move clears the final lane. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -5184,6 +5728,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -5191,17 +5749,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5226,10 +5777,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5246,16 +5793,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -5264,7 +5819,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5272,7 +5835,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5280,8 +5851,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-55",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5289,47 +5883,68 @@ export const LEVELS = [
         "id": "a-55",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-55",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-55",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-55",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-55",
         "requiresSwitches": [
           "a-55",
           "b-55",
-          "c-55"
+          "c-55",
+          "d-55"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-55",
+        "requiresSwitches": [
+          "a-55",
+          "b-55",
+          "c-55",
+          "d-55"
         ]
       }
     ]
   },
   {
     "title": "The Pawn's Burden",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "Use the pawn's double-step to clear the final lane while the third switch stays held. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "The pawn must advance twice in one move, then move once per turn while the circuit is built. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -5353,6 +5968,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -5360,17 +5989,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5395,10 +6017,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5415,16 +6033,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -5433,7 +6059,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5441,7 +6075,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5449,8 +6091,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-56",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5458,47 +6123,68 @@ export const LEVELS = [
         "id": "a-56",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-56",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-56",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-56",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-56",
         "requiresSwitches": [
           "a-56",
           "b-56",
-          "c-56"
+          "c-56",
+          "d-56"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-56",
+        "requiresSwitches": [
+          "a-56",
+          "b-56",
+          "c-56",
+          "d-56"
         ]
       }
     ]
   },
   {
-    "title": "The Three-Point Lock",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "Two knights take the side plates; the third takes the centre-left plate. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "title": "The Five-Part Lock",
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "A key, four held plates and a double-width gate guard the king. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -5522,6 +6208,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -5529,17 +6229,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5564,10 +6257,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5584,16 +6273,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -5602,7 +6299,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5610,7 +6315,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5618,8 +6331,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-57",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5627,47 +6363,68 @@ export const LEVELS = [
         "id": "a-57",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-57",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-57",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-57",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-57",
         "requiresSwitches": [
           "a-57",
           "b-57",
-          "c-57"
+          "c-57",
+          "d-57"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-57",
+        "requiresSwitches": [
+          "a-57",
+          "b-57",
+          "c-57",
+          "d-57"
         ]
       }
     ]
   },
   {
     "title": "The Sealed Spine",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "The wall spans the full board. Only the gate opens, and only for a complete circuit. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "There is no route around the wall. Every plate must remain occupied. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -5691,6 +6448,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -5698,17 +6469,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5733,10 +6497,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5753,16 +6513,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -5771,7 +6539,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5779,7 +6555,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5787,8 +6571,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-58",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5796,47 +6603,68 @@ export const LEVELS = [
         "id": "a-58",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-58",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-58",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-58",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-58",
         "requiresSwitches": [
           "a-58",
           "b-58",
-          "c-58"
+          "c-58",
+          "d-58"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-58",
+        "requiresSwitches": [
+          "a-58",
+          "b-58",
+          "c-58",
+          "d-58"
         ]
       }
     ]
   },
   {
     "title": "The Last Circuit",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "Six pieces, three switches, two blockers. No single piece can solve the board. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "Seven pieces, a key, four plates and two gates. Plan the order before moving. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -5860,6 +6688,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -5867,17 +6709,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5902,10 +6737,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5922,16 +6753,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -5940,7 +6779,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5948,7 +6795,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5956,8 +6811,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-59",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5965,47 +6843,68 @@ export const LEVELS = [
         "id": "a-59",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-59",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-59",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-59",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-59",
         "requiresSwitches": [
           "a-59",
           "b-59",
-          "c-59"
+          "c-59",
+          "d-59"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-59",
+        "requiresSwitches": [
+          "a-59",
+          "b-59",
+          "c-59",
+          "d-59"
         ]
       }
     ]
   },
   {
     "title": "Checkfall: Final Arrangement",
-    "tag": "EXPERT / THREE-POINT CIRCUIT",
-    "mission": "Break the sealed spine",
-    "description": "The final test combines switch routing, support ledges, a pawn's first move and a one-cell gate. The three pressure plates must all remain occupied; the wall has no route around it.",
-    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
-    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
-    "par": 6,
+    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "mission": "Complete the master circuit",
+    "description": "The campaign's final test combines the key, multi-switch logic, pawn movement and a double gate. The centre is a two-cell solid wall except for the paired gates.",
+    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "par": 7,
     "mode": "chess",
-    "mechanic": "triple-pressure",
+    "mechanic": "master-circuit",
     "pieces": [
       {
         "id": "hero",
@@ -6029,6 +6928,20 @@ export const LEVELS = [
         "side": "player"
       },
       {
+        "id": "key-runner",
+        "kind": "knight",
+        "x": 0,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "knight-d",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
         "id": "bishop",
         "kind": "bishop",
         "x": 4,
@@ -6036,17 +6949,10 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "knight-c",
-        "kind": "knight",
-        "x": 5,
-        "y": 4,
-        "side": "player"
-      },
-      {
         "id": "pawn",
         "kind": "pawn",
         "x": 5,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
@@ -6071,10 +6977,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -6091,16 +6993,24 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
+        "x": 1,
         "y": 3
       },
       {
-        "x": 5,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 4
       },
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -6109,7 +7019,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -6117,7 +7035,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -6125,8 +7051,31 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "keys": [
+      {
+        "id": "vault-key-60",
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -6134,33 +7083,54 @@ export const LEVELS = [
         "id": "a-60",
         "x": 0,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "b-60",
         "x": 1,
         "y": 3,
-        "doorId": "final-gate",
+        "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "c-60",
+        "x": 1,
+        "y": 1,
+        "doorId": "master-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "d-60",
         "x": 6,
-        "y": 2,
-        "doorId": "final-gate",
+        "y": 3,
+        "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "final-gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
+        "keyId": "vault-key-60",
         "requiresSwitches": [
           "a-60",
           "b-60",
-          "c-60"
+          "c-60",
+          "d-60"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "keyId": "vault-key-60",
+        "requiresSwitches": [
+          "a-60",
+          "b-60",
+          "c-60",
+          "d-60"
         ]
       }
     ]
