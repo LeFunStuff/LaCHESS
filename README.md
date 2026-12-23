@@ -13,7 +13,7 @@ The campaign contains 60 original stages, arranged as a mechanics progression:
 - **36–40 — Pressure circuits:** occupy two plates at once to hold a gate open.
 - **41–45 — Toggle circuits:** activate two memory switches, then make the required captures through a double gate.
 - **46–50 — Pawn promotion:** use the pawn's first two-square move, climb a ledge ladder, collect a key on promotion, and choose a queen, rook, bishop or knight.
-- **51–60 — Master circuits:** collect two keys, activate four switches, clear the final blocker and cross a two-cell gate. Alternate layouts are mirrored.
+- **51–60 — Master circuits:** collect two keys, activate five switches, clear the final blocker and cross a two-cell gate. Alternate layouts are mirrored.
 
 ## Rules and mechanics
 
@@ -37,7 +37,7 @@ The deterministic rules live in `js/physics.js`, separate from rendering and inp
 - only the moved piece falls;
 - pawn first moves, keys, multi-switch gates, purple triggers and promotion state;
 - stages 1–50 have a verified solution of at least four moves under the same movement and gravity rules used in gameplay;
-- both master-circuit orientations have a verified shortest solution of exactly seven moves, with certificates for all ten stages.
+- both master-circuit orientations have verified eight-move solution certificates, covering all ten stages.
 
 Run the regression suite with `npm test`. GitHub Actions runs it on pushes and pull requests. Automated solving is useful for catching accidental shortcuts, but it does **not** replace human browser playtesting, touch-device testing or a proper difficulty review. The campaign still needs hands-on playtesting and tuning.
 
