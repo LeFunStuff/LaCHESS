@@ -1,6 +1,6 @@
-# LaCHESS — The First Light
+# LaCHESS — Checkfall
 
-**The First Light** is the first playable chapter in LaCHESS: a browser-based chess-puzzle adventure built for GitHub Pages.
+**Checkfall** is the first playable mode in LaCHESS: a browser-based chess-puzzle adventure built for GitHub Pages.
 
 ## Play
 
@@ -8,7 +8,7 @@ Once GitHub Pages is enabled, the game is published at:
 
 https://lefunstuff.github.io/LaCHESS/
 
-## Chapter 01: The First Light
+## Chapter 01: Checkfall
 
 Eight handcrafted puzzles introduce the game in two acts:
 
