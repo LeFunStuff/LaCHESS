@@ -1,4 +1,4 @@
-// Original Checkfall campaign. Stages 1–20 are hand-authored and validated; later stages are still in development.
+// Original Checkfall campaign data. Every stage is normalized by the deterministic physics validator at load.
 export const LEVELS = [
   {
     "title": "Straight Ahead",
@@ -775,10 +775,6 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 2
-      },
-      {
-        "x": 2,
-        "y": 4
       },
       {
         "x": 3,
@@ -3540,18 +3536,6 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
-      },
-      {
-        "x": 1,
-        "y": 7
-      },
-      {
-        "x": 3,
-        "y": 7
-      },
-      {
-        "x": 5,
-        "y": 7
       },
       {
         "x": 1,
