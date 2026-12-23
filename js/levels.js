@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and player-chosen promotion.
+// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, purple triggers, keys, switches and promotion.
 export const LEVELS = [
   {
     "title": "The First Barricade",
@@ -2245,15 +2245,15 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "The Queen's Guard",
-    "tag": "ADVANCED / MULTI-CAPTURE",
-    "mission": "Break the blockade",
-    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
-    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
-    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "title": "Purple Release",
+    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "mission": "Release the sealed crossing",
+    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
+    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "multi-capture-corridor",
+    "mechanic": "purple-trigger",
     "pieces": [
       {
         "id": "hero",
@@ -2263,30 +2263,23 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "blocker-a",
+        "id": "trigger-knight",
         "kind": "knight",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-b",
+        "id": "bishop",
         "kind": "bishop",
         "x": 2,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-major",
-        "kind": "queen",
-        "x": 4,
+        "id": "enemy-rook",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       },
@@ -2318,101 +2311,131 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
       }
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 3,
-        "y": 4
+        "y": 0
       },
       {
         "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
+        "y": 0
       },
       {
         "x": 3,
-        "y": 6
+        "y": 1
       },
       {
         "x": 4,
-        "y": 6
+        "y": 1
       },
       {
-        "x": 5,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
         "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      }
+    ],
+    "initialActiveWallGroups": [
+      "purple"
+    ],
+    "toggleWalls": [
+      {
+        "id": "purple-a",
+        "x": 3,
+        "y": 5,
+        "group": "purple"
+      },
+      {
+        "id": "purple-b",
+        "x": 4,
+        "y": 5,
+        "group": "purple"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "trigger",
+        "x": 0,
+        "y": 3,
+        "group": "purple"
       }
     ]
   },
   {
-    "title": "The Double Capture",
-    "tag": "ADVANCED / MULTI-CAPTURE",
-    "mission": "Break the blockade",
-    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
-    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
-    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "title": "The Reversed Trigger",
+    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "mission": "Release the sealed crossing",
+    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
+    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "multi-capture-corridor",
+    "mechanic": "purple-trigger",
     "pieces": [
       {
         "id": "hero",
-        "kind": "queen",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
         "kind": "rook",
-        "x": 1,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
+        "id": "trigger-knight",
         "kind": "knight",
-        "x": 3,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "enemy-major",
+        "id": "bishop",
         "kind": "bishop",
         "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "enemy-rook",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -2437,36 +2460,52 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
       },
       {
         "x": 6,
         "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 4,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
       },
       {
         "x": 3,
@@ -2475,23 +2514,44 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
+      }
+    ],
+    "initialActiveWallGroups": [
+      "purple"
+    ],
+    "toggleWalls": [
+      {
+        "id": "purple-a",
+        "x": 3,
+        "y": 5,
+        "group": "purple"
       },
       {
-        "x": 5,
-        "y": 3
+        "id": "purple-b",
+        "x": 4,
+        "y": 5,
+        "group": "purple"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "trigger",
+        "x": 6,
+        "y": 3,
+        "group": "purple"
       }
     ]
   },
   {
-    "title": "The Narrow Exchange",
-    "tag": "ADVANCED / MULTI-CAPTURE",
-    "mission": "Break the blockade",
-    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
-    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
-    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "title": "The Upper Trigger",
+    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "mission": "Release the sealed crossing",
+    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
+    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "multi-capture-corridor",
+    "mechanic": "purple-trigger",
     "pieces": [
       {
         "id": "hero",
@@ -2501,30 +2561,23 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "blocker-a",
-        "kind": "bishop",
+        "id": "trigger-knight",
+        "kind": "knight",
         "x": 1,
-        "y": 5,
+        "y": 4,
         "side": "player"
       },
       {
-        "id": "blocker-b",
-        "kind": "knight",
+        "id": "bishop",
+        "kind": "bishop",
         "x": 2,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-major",
-        "kind": "queen",
-        "x": 4,
+        "id": "enemy-rook",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       },
@@ -2556,101 +2609,135 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 1,
+        "y": 5
       }
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 3,
-        "y": 4
+        "y": 0
       },
       {
         "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
+        "y": 0
       },
       {
         "x": 3,
-        "y": 6
+        "y": 1
       },
       {
         "x": 4,
-        "y": 6
+        "y": 1
       },
       {
-        "x": 5,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
         "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      }
+    ],
+    "initialActiveWallGroups": [
+      "purple"
+    ],
+    "toggleWalls": [
+      {
+        "id": "purple-a",
+        "x": 3,
+        "y": 5,
+        "group": "purple"
+      },
+      {
+        "id": "purple-b",
+        "x": 4,
+        "y": 5,
+        "group": "purple"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "trigger",
+        "x": 0,
+        "y": 2,
+        "group": "purple"
       }
     ]
   },
   {
-    "title": "The Last Rank",
-    "tag": "ADVANCED / MULTI-CAPTURE",
-    "mission": "Break the blockade",
-    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
-    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
-    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "title": "Purple Staircase",
+    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "mission": "Release the sealed crossing",
+    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
+    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "multi-capture-corridor",
+    "mechanic": "purple-trigger",
     "pieces": [
       {
         "id": "hero",
-        "kind": "queen",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-major",
         "kind": "rook",
+        "x": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "trigger-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
         "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "enemy-rook",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -2675,61 +2762,102 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 5
       }
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 3,
-        "y": 4
+        "y": 0
       },
       {
         "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
+        "y": 0
       },
       {
         "x": 3,
-        "y": 6
+        "y": 1
       },
       {
         "x": 4,
-        "y": 6
+        "y": 1
       },
       {
-        "x": 5,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
         "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      }
+    ],
+    "initialActiveWallGroups": [
+      "purple"
+    ],
+    "toggleWalls": [
+      {
+        "id": "purple-a",
+        "x": 3,
+        "y": 5,
+        "group": "purple"
+      },
+      {
+        "id": "purple-b",
+        "x": 4,
+        "y": 5,
+        "group": "purple"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "trigger",
+        "x": 6,
+        "y": 2,
+        "group": "purple"
       }
     ]
   },
   {
-    "title": "The Five-Piece Wall",
-    "tag": "ADVANCED / MULTI-CAPTURE",
-    "mission": "Break the blockade",
-    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
-    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
-    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "title": "The Split Trigger",
+    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "mission": "Release the sealed crossing",
+    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
+    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "multi-capture-corridor",
+    "mechanic": "purple-trigger",
     "pieces": [
       {
         "id": "hero",
@@ -2739,30 +2867,23 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "blocker-a",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
+        "id": "trigger-knight",
         "kind": "knight",
         "x": 2,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-c",
+        "id": "bishop",
         "kind": "bishop",
-        "x": 3,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "enemy-major",
-        "kind": "queen",
-        "x": 4,
+        "id": "enemy-rook",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       },
@@ -2794,48 +2915,85 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
       },
       {
         "x": 1,
         "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
+      }
+    ],
+    "walls": [
       {
         "x": 3,
-        "y": 4
+        "y": 0
       },
       {
         "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
+        "y": 0
       },
       {
         "x": 3,
-        "y": 6
+        "y": 1
       },
       {
         "x": 4,
-        "y": 6
+        "y": 1
       },
       {
-        "x": 5,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 3,
         "y": 3
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      }
+    ],
+    "initialActiveWallGroups": [
+      "purple"
+    ],
+    "toggleWalls": [
+      {
+        "id": "purple-a",
+        "x": 3,
+        "y": 5,
+        "group": "purple"
+      },
+      {
+        "id": "purple-b",
+        "x": 4,
+        "y": 5,
+        "group": "purple"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "trigger",
+        "x": 1,
+        "y": 3,
+        "group": "purple"
       }
     ]
   },
