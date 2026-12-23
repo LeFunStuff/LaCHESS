@@ -1,4 +1,5 @@
 import { LEVELS } from "./levels.js";
+import { legalMoves as getLegalMoves, settleAllPieces, validateLevel } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const canvas = $("board");
@@ -106,50 +107,7 @@ function startLevel(index) {
 }
 
 function movesFor(piece) {
-  const result = [];
-  const directions = [];
-  if (piece.kind === "pawn") {
-    const forward = piece.side === "enemy" ? 1 : -1;
-    const nx = piece.x, ny = piece.y + forward;
-    if (inside(nx,ny) && !blocked(nx,ny) && !occupied(nx,ny)) result.push([nx,ny]);
-    for (const dx of [-1,1]) {
-      const x = piece.x + dx, y = piece.y + forward;
-      const target = occupied(x,y);
-      if (inside(x,y) && !blocked(x,y) && target && target.side !== piece.side) result.push([x,y]);
-    }
-    return result;
-  }
-  if (piece.kind === "knight") {
-    for (const [dx,dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]) {
-      const x = piece.x + dx, y = piece.y + dy, target = occupied(x,y);
-      if (inside(x,y) && !blocked(x,y) && (!target || target.side !== piece.side)) result.push([x,y]);
-    }
-    return result;
-  }
-  if (["rook","queen"].includes(piece.kind)) directions.push([1,0],[-1,0],[0,1],[0,-1]);
-  if (["bishop","queen"].includes(piece.kind)) directions.push([1,1],[1,-1],[-1,1],[-1,-1]);
-  if (piece.kind === "king") directions.push([1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]);
-  for (const [dx,dy] of directions) {
-    let x = piece.x + dx, y = piece.y + dy;
-    while (inside(x,y) && !platformAt(x,y)) {
-      const target = occupied(x,y);
-      if (target) {
-        if (target.side !== piece.side) result.push([x,y]);
-        break;
-      }
-      result.push([x,y]);
-      if (piece.kind === "king") break;
-      x += dx;
-      y += dy;
-    }
-  }
-  return result;
-}
-
-function landingSquare(piece,x,y) {
-  let row = y;
-  while (row < SIZE-1 && !platformAt(x,row+1) && !occupied(x,row+1,piece.id)) row++;
-  return row;
+  return getLegalMoves(piece, pieces, platforms, SIZE);
 }
 
 function saveSnapshot() {
@@ -160,21 +118,39 @@ function saveSnapshot() {
 
 function doMove(piece,x,y) {
   if (busy) return;
-  const from = {x:piece.x,y:piece.y};
-  const target = occupied(x,y);
+  const moving = pieces.find(item => item.id === piece.id);
+  if (!moving || !movesFor(moving).some(([mx,my]) => mx === x && my === y)) return;
+
   saveSnapshot();
+  const from = new Map(pieces.map(item => [item.id,{x:item.x,y:item.y}]));
+  const target = occupied(x,y,moving.id);
   if (target) pieces = pieces.filter(item => item.id !== target.id);
-  const mover = pieces.find(item => item.id === piece.id);
-  const finalY = landingSquare(mover,x,y);
+  const mover = pieces.find(item => item.id === moving.id);
   mover.x = x;
-  mover.y = finalY;
+  mover.y = y;
+
+  // Gravity is a board-wide rule: removing a support can make several pieces fall.
+  // Resolve every column bottom-up, preserving vertical order and preventing overlap.
+  pieces = settleAllPieces(pieces, platforms, SIZE);
   moves++;
   selected = null;
   legal = [];
   busy = true;
-  animation = {id:mover.id, from, to:{x,y}, land:{x,y:finalY}, start:performance.now(), travel:145, fall:Math.max(0,finalY-y)*115};
+
+  const falls = pieces.map(item => ({
+    id:item.id,
+    from:from.get(item.id) || {x:item.x,y:item.y},
+    to:{x:item.x,y:item.y}
+  })).filter(item => item.from.x !== item.to.x || item.from.y !== item.to.y);
+
+  animation = {
+    pieces:falls,
+    start:performance.now(),
+    travel:165,
+    fall:Math.max(0,...falls.map(item => Math.max(0,item.to.y-item.from.y)))*135
+  };
   tone(410,0.08);
-  $("boardHint").textContent = finalY > y ? "GRAVITY!" : "PIECE SETTLED";
+  $("boardHint").textContent = falls.some(item => item.to.y > item.from.y) ? "GRAVITY — PIECES SETTLING" : "PIECE SETTLED";
   updateControls();
   requestAnimationFrame(animateMove);
 }
@@ -187,7 +163,7 @@ function animateMove(now) {
     busy = false;
     draw();
     if (pieces.some(p => p.side === "enemy" && p.kind === "king")) {
-      showToast("Piece settled. Your move.");
+      showToast("Pieces settled. Your move.");
     } else {
       completeLevel();
     }
@@ -198,19 +174,23 @@ function animateMove(now) {
 }
 
 function visualPosition(piece) {
-  if (!animation || animation.id !== piece.id) return {x:piece.x,y:piece.y};
+  if (!animation) return {x:piece.x,y:piece.y};
+  const motion = animation.pieces.find(item => item.id === piece.id);
+  if (!motion) return {x:piece.x,y:piece.y};
   const elapsed = performance.now() - animation.start;
   const moveT = Math.min(1,elapsed / animation.travel);
   const ease = 1 - Math.pow(1-moveT,3);
+  const startX = motion.from.x, startY = motion.from.y;
+  const moveX = motion.to.x, moveY = motion.from.y;
   if (elapsed <= animation.travel) {
     return {
-      x:animation.from.x + (animation.to.x-animation.from.x)*ease,
-      y:animation.from.y + (animation.to.y-animation.from.y)*ease
+      x:startX + (moveX-startX)*ease,
+      y:startY + (moveY-startY)*ease
     };
   }
   const fallT = animation.fall ? Math.min(1,(elapsed-animation.travel)/animation.fall) : 1;
   const dropEase = 1 - Math.pow(1-fallT,3);
-  return {x:animation.to.x,y:animation.to.y+(animation.land.y-animation.to.y)*dropEase};
+  return {x:moveX,y:moveY+(motion.to.y-moveY)*dropEase};
 }
 
 function completeLevel() {
