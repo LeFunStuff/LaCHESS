@@ -1,15 +1,20 @@
 # LaCHESS
 
-LaCHESS is a browser-based chess arcade. **Checkfall** is the first game mode: a chess-piece puzzle platformer with gravity, platforming and laser-reflection challenges.
+LaCHESS is a browser-based chess arcade. **Checkfall** is the first mode: an original chess-piece puzzle campaign built around chess movement, gravity, platform geometry and piece stacking.
 
-## Checkfall campaign
+## Checkfall — 60-stage campaign
 
-- Main menu and campaign level select.
-- Eight stages with sequential unlocking and locally saved progress.
-- The first five stages introduce chess movement, blockers and gravity; the final three introduce laser emitters and rotatable mirrors.
-- Original SVG chess-piece artwork, responsive canvas board and custom interface.
-- Undo, restart, hints, move feedback and puzzle completion.
-- Keyboard shortcuts: U to undo, R to restart, Escape to return to level select.
+- 60 original campaign entries with stage names, mission briefings, hints and progression metadata.
+- Stages 50–60 are designated as the expert endgame chapter.
+- Main menu, level select, sequential unlocking and locally saved progress.
+- Chess-piece movement for king, queen, rook, bishop, knight and pawn.
+- Gravity settles a moved piece onto the next available support; other pieces can act as supports.
+- Only knights jump over obstructions; sliding pieces are blocked by intervening pieces and platforms.
+- Capture the stationary enemy king to clear a stage.
+- Undo, restart, hints, move feedback, sound toggle and responsive touch controls.
+- Original SVG chess-piece artwork and custom interface.
+
+**Campaign development note:** the 60-stage campaign is now in place, but this is an active build. The full Chessformer-style interaction set (including key/door and pressure-switch puzzles) and rigorous solution/playtesting of every authored layout are still being developed; the stage tags currently describe planned challenge themes, not a claim that every tagged mechanic is implemented yet.
 
 ## Run locally
 
@@ -25,6 +30,6 @@ Serve this folder with any static web server. The project uses native browser Ja
 
 ## Deployment
 
-The `.github/workflows/pages.yml` workflow deploys the repository to GitHub Pages on pushes to `main`. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** if it is not already configured.
+The .github/workflows/pages.yml workflow deploys the repository to GitHub Pages on pushes to main. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** if it is not already configured.
 
-The game takes broad inspiration from chess puzzle platformers and laser-reflection games. It uses original code, layouts, interface design and artwork rather than copying proprietary game assets.
+LaCHESS takes broad inspiration from chess puzzle platformers. It uses original code, layouts, interface design and artwork rather than copying proprietary game assets or exact level layouts.
