@@ -134,9 +134,9 @@ function movesFor(piece) {
   return getLegalMoves(piece, pieces, platforms, SIZE, walls, doors, openDoors);
 }
 
-function updatePuzzleMechanics(movedPiece) {
+function updatePuzzleMechanics(movedPiece,fromPosition=null) {
   const beforeKeys=collectedKeys.length;
-  const state=resolvePuzzleMechanics(LEVELS[levelIndex],pieces,{collectedKeys,toggledSwitches},movedPiece);
+  const state=resolvePuzzleMechanics(LEVELS[levelIndex],pieces,{collectedKeys,toggledSwitches},movedPiece,fromPosition);
   collectedKeys=state.collectedKeys;
   toggledSwitches=state.toggledSwitches;
   openDoors=state.openDoors;
@@ -168,7 +168,15 @@ function doMove(piece,x,y) {
   const settledMover = settleMovedPiece(mover, pieces, platforms, SIZE, walls, doors, openDoors);
   mover.x = settledMover.x;
   mover.y = settledMover.y;
-  updatePuzzleMechanics(mover);
+  updatePuzzleMechanics(mover,from.get(mover.id));
+  // If collecting a key or pressing a switch opens a gate beneath the piece,
+  // let it continue falling through that newly opened cell.
+  const beforeUnlockFall={x:mover.x,y:mover.y};
+  const afterUnlockFall=settleMovedPiece(mover,pieces,platforms,SIZE,walls,doors,openDoors);
+  if(afterUnlockFall.y!==mover.y||afterUnlockFall.x!==mover.x){
+    mover.x=afterUnlockFall.x;mover.y=afterUnlockFall.y;
+    updatePuzzleMechanics(mover,beforeUnlockFall);
+  }
   moves++;
   selected = null;
   legal = [];
