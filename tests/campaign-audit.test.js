@@ -187,6 +187,15 @@ test("levels 1–50 have no sub-four-move shortcuts and are actually solvable",(
   }
 });
 
+
+test("both master-circuit orientations have a shortest seven-move solution",()=>{
+  for(const index of [50,51]){
+    const result=shortestSolution(LEVELS[index],{stateCap:250000,depthCap:8});
+    assert.ok(result,"master circuit orientation "+(index+1)+" has no solution");
+    assert.equal(result.depth,7,"master circuit orientation "+(index+1)+" has an unintended shortcut");
+  }
+});
+
 test("the final master-circuit layouts have a verified seven-move solution",()=>{
   const left=[
     {id:"knight-a",to:[0,3]},
