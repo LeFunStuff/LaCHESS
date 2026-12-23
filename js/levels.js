@@ -4347,11 +4347,11 @@ export const LEVELS = [
   },
   {
     "title": "Twin Circuits",
-    "tag": "PRESSURE SWITCHES / GATES",
+    "tag": "PRESSURE SWITCHES / SOLID GATE",
     "mission": "Complete the circuit",
-    "description": "Two pressure plates must stay occupied while the rook crosses the sealed rank. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "description": "Two separated pressure plates must be held simultaneously. The bishop seals the crossing lane until it is moved.",
+    "objective": "Occupy both plates, clear the bishop, and capture the king.",
+    "hint": "The knights jump to the far plates and remain there. Move the bishop off the fifth rank; then the rook can cross the single gate.",
     "par": 4,
     "mode": "chess",
     "mechanic": "dual-pressure",
@@ -4486,11 +4486,11 @@ export const LEVELS = [
   },
   {
     "title": "The Paired Levers",
-    "tag": "PRESSURE SWITCHES / GATES",
+    "tag": "PRESSURE SWITCHES / SOLID GATE",
     "mission": "Complete the circuit",
-    "description": "The knights must reach opposite ledges. The bishop blocks the only crossing lane. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "description": "Two separated pressure plates must be held simultaneously. The bishop seals the crossing lane until it is moved.",
+    "objective": "Occupy both plates, clear the bishop, and capture the king.",
+    "hint": "The knights jump to the far plates and remain there. Move the bishop off the fifth rank; then the rook can cross the single gate.",
     "par": 4,
     "mode": "chess",
     "mechanic": "dual-pressure",
@@ -4498,35 +4498,35 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "left-knight",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker",
         "kind": "bishop",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "right-knight",
         "kind": "knight",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -4565,7 +4565,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 5
       }
     ],
@@ -4625,11 +4625,11 @@ export const LEVELS = [
   },
   {
     "title": "Hold Both Ends",
-    "tag": "PRESSURE SWITCHES / GATES",
+    "tag": "PRESSURE SWITCHES / SOLID GATE",
     "mission": "Complete the circuit",
-    "description": "One plate is not enough. Both switches must be held at once. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "description": "Two separated pressure plates must be held simultaneously. The bishop seals the crossing lane until it is moved.",
+    "objective": "Occupy both plates, clear the bishop, and capture the king.",
+    "hint": "The knights jump to the far plates and remain there. Move the bishop off the fifth rank; then the rook can cross the single gate.",
     "par": 4,
     "mode": "chess",
     "mechanic": "dual-pressure",
@@ -4764,11 +4764,11 @@ export const LEVELS = [
   },
   {
     "title": "The Gatekeepers",
-    "tag": "PRESSURE SWITCHES / GATES",
+    "tag": "PRESSURE SWITCHES / SOLID GATE",
     "mission": "Complete the circuit",
-    "description": "Clear the bishop only after planning where the two knights will land. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "description": "Two separated pressure plates must be held simultaneously. The bishop seals the crossing lane until it is moved.",
+    "objective": "Occupy both plates, clear the bishop, and capture the king.",
+    "hint": "The knights jump to the far plates and remain there. Move the bishop off the fifth rank; then the rook can cross the single gate.",
     "par": 4,
     "mode": "chess",
     "mechanic": "dual-pressure",
@@ -4776,35 +4776,35 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "left-knight",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker",
         "kind": "bishop",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "player"
       },
       {
         "id": "right-knight",
         "kind": "knight",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -4843,7 +4843,7 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 5
       }
     ],
@@ -4903,11 +4903,11 @@ export const LEVELS = [
   },
   {
     "title": "The Long Contact",
-    "tag": "PRESSURE SWITCHES / GATES",
+    "tag": "PRESSURE SWITCHES / SOLID GATE",
     "mission": "Complete the circuit",
-    "description": "The switches are far apart; each knight has a different landing ledge. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "description": "Two separated pressure plates must be held simultaneously. The bishop seals the crossing lane until it is moved.",
+    "objective": "Occupy both plates, clear the bishop, and capture the king.",
+    "hint": "The knights jump to the far plates and remain there. Move the bishop off the fifth rank; then the rook can cross the single gate.",
     "par": 4,
     "mode": "chess",
     "mechanic": "dual-pressure",
@@ -5042,14 +5042,14 @@ export const LEVELS = [
   },
   {
     "title": "Latch and Release",
-    "tag": "PRESSURE SWITCHES / GATES",
-    "mission": "Complete the circuit",
-    "description": "Toggle both switches, then move the blockers before taking the king. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
-    "par": 4,
+    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
+    "mission": "Latch the gates open",
+    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
+    "objective": "Toggle both plates, clear both blockers, and capture the king.",
+    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "dual-toggle",
+    "mechanic": "toggle-gate",
     "pieces": [
       {
         "id": "hero",
@@ -5066,9 +5066,16 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "blocker",
+        "id": "bishop",
         "kind": "bishop",
         "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 4,
         "y": 5,
         "side": "player"
       },
@@ -5123,6 +5130,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
       }
     ],
     "walls": [
@@ -5149,6 +5160,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 3
       }
     ],
     "switches": [
@@ -5181,32 +5196,39 @@ export const LEVELS = [
   },
   {
     "title": "The Memory Switches",
-    "tag": "PRESSURE SWITCHES / GATES",
-    "mission": "Complete the circuit",
-    "description": "These switches latch open. Their pieces may leave after activating them. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
-    "par": 4,
+    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
+    "mission": "Latch the gates open",
+    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
+    "objective": "Toggle both plates, clear both blockers, and capture the king.",
+    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "dual-toggle",
+    "mechanic": "toggle-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "left-knight",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker",
+        "id": "bishop",
         "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
         "x": 2,
         "y": 5,
         "side": "player"
@@ -5214,14 +5236,14 @@ export const LEVELS = [
       {
         "id": "right-knight",
         "kind": "knight",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -5260,7 +5282,11 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 1,
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 2,
         "y": 5
       }
     ],
@@ -5288,6 +5314,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5320,14 +5350,14 @@ export const LEVELS = [
   },
   {
     "title": "Double Click",
-    "tag": "PRESSURE SWITCHES / GATES",
-    "mission": "Complete the circuit",
-    "description": "The gates remember both switch activations, but the bishop still seals the rank. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
-    "par": 4,
+    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
+    "mission": "Latch the gates open",
+    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
+    "objective": "Toggle both plates, clear both blockers, and capture the king.",
+    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "dual-toggle",
+    "mechanic": "toggle-gate",
     "pieces": [
       {
         "id": "hero",
@@ -5344,9 +5374,16 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "blocker",
+        "id": "bishop",
         "kind": "bishop",
         "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 4,
         "y": 5,
         "side": "player"
       },
@@ -5401,6 +5438,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
       }
     ],
     "walls": [
@@ -5427,6 +5468,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 3
       }
     ],
     "switches": [
@@ -5459,32 +5504,39 @@ export const LEVELS = [
   },
   {
     "title": "Two Signals",
-    "tag": "PRESSURE SWITCHES / GATES",
-    "mission": "Complete the circuit",
-    "description": "A pair of toggles opens one door. The rook must use the lower lane. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
-    "par": 4,
+    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
+    "mission": "Latch the gates open",
+    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
+    "objective": "Toggle both plates, clear both blockers, and capture the king.",
+    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "dual-toggle",
+    "mechanic": "toggle-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "left-knight",
         "kind": "knight",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker",
+        "id": "bishop",
         "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
         "x": 2,
         "y": 5,
         "side": "player"
@@ -5492,14 +5544,14 @@ export const LEVELS = [
       {
         "id": "right-knight",
         "kind": "knight",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -5538,7 +5590,11 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 1,
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 2,
         "y": 5
       }
     ],
@@ -5566,6 +5622,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 2,
+        "y": 3
       }
     ],
     "switches": [
@@ -5598,14 +5658,14 @@ export const LEVELS = [
   },
   {
     "title": "The Relay Circuit",
-    "tag": "PRESSURE SWITCHES / GATES",
-    "mission": "Complete the circuit",
-    "description": "Activate both sides, clear the centre, and cross in one clean line. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
-    "objective": "Activate both switches, clear the bishop, and capture the king.",
-    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
-    "par": 4,
+    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
+    "mission": "Latch the gates open",
+    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
+    "objective": "Toggle both plates, clear both blockers, and capture the king.",
+    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "dual-toggle",
+    "mechanic": "toggle-gate",
     "pieces": [
       {
         "id": "hero",
@@ -5622,9 +5682,16 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "blocker",
+        "id": "bishop",
         "kind": "bishop",
         "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 4,
         "y": 5,
         "side": "player"
       },
@@ -5679,6 +5746,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
       }
     ],
     "walls": [
@@ -5705,6 +5776,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 3
       }
     ],
     "switches": [
