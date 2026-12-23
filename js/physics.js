@@ -77,7 +77,8 @@ export function settleInitialPieces(input,platforms=[],size=7,walls=[],doors=[],
 
 export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
   const errors=[],seen=new Set();
-  const platforms=level.platforms||[],walls=level.walls||[],doors=level.doors||[],pieces=level.pieces||[];
+  const platforms=level.platforms||[],baseWalls=level.walls||[],doors=level.doors||[],pieces=level.pieces||[];
+  const walls=activeWallsForLevel(level,{activeWallGroups:level.initialActiveWallGroups||[]});
   for(const [label,items] of [["platform",platforms],["wall",walls],["door",doors]]){
     const cells=new Set();
     for(const t of items){
@@ -87,14 +88,14 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
       cells.add(k);
     }
   }
-  for(const w of walls)if(has(platforms,w.x,w.y))errors.push("Wall overlaps platform at "+w.x+","+w.y+".");
+  for(const w of baseWalls)if(has(platforms,w.x,w.y))errors.push("Wall overlaps platform at "+w.x+","+w.y+".");
   const toggleCells=new Set();
   for(const w of level.toggleWalls||[]){
     if(!Number.isInteger(w.x)||!Number.isInteger(w.y)||!inside(w.x,w.y,size))errors.push("Toggle wall outside board.");
     const k=w.x+","+w.y;
     if(toggleCells.has(k))errors.push("Duplicate toggle wall at "+k+".");
     toggleCells.add(k);
-    if(has(walls,w.x,w.y)||has(platforms,w.x,w.y))errors.push("Toggle wall overlaps another solid at "+k+".");
+    if(has(baseWalls,w.x,w.y)||has(platforms,w.x,w.y))errors.push("Toggle wall overlaps another solid at "+k+".");
     if(!w.group)errors.push("Toggle wall missing group at "+k+".");
   }
   for(const t of level.triggers||[]){
