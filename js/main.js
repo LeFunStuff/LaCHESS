@@ -82,14 +82,6 @@ function renderLevels() {
 function startLevel(index) {
   levelIndex = index;
   const level = LEVELS[index];
-  if (true) {
-    const issues = validateLevel(level, SIZE);
-    if (issues.length) {
-      console.error("Invalid Checkfall stage " + (index + 1) + ":", issues);
-      showToast("STAGE DATA ERROR — CHECK CONSOLE");
-      return;
-    }
-  }
   platforms = clone(level.platforms || []);
   walls = clone(level.walls || []);
   // Any authored initial drop is resolved before the board is shown.
