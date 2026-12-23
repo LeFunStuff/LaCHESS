@@ -1,29 +1,444 @@
 import { LEVELS } from "./levels.js";
-const $=id=>document.getElementById(id),canvas=$("board"),ctx=canvas.getContext("2d"),N=7,T=120;
-const icons={king:"♚",queen:"♛",rook:"♜",bishop:"♝",knight:"♞",pawn:"♟",mirror:"◇"};
-const pieceImages={};const tintedImages={};["king","queen","rook","bishop","knight","pawn","mirror"].forEach(kind=>{const img=new Image();img.src="assets/pieces/"+kind+".svg";img.onload=()=>draw();pieceImages[kind]=img;});
-let screen="menuScreen",levelIndex=0,pieces=[],platforms=[],selected=null,legal=[],history=[],moves=0,solved=new Set(JSON.parse(localStorage.getItem("lachess-cleared")||"[]")),laser=null,beam=[],hintVisible=false,animFrame=0,toastTimer,soundEnabled=true,audioContext=null;
-const copy=x=>JSON.parse(JSON.stringify(x));
-function tone(freq,duration=0.08){if(!soundEnabled)return;try{audioContext=audioContext||(new (window.AudioContext||window.webkitAudioContext)());const o=audioContext.createOscillator(),g=audioContext.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.045,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+duration);}catch(e){}}
-function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));screen=id;if(id==="selectScreen")renderLevels()}
-function renderLevels(){const grid=$("levelGrid");grid.innerHTML=LEVELS.map((l,i)=>{const open=i===0||solved.has(i)||solved.has(i-1);const done=solved.has(i);return `<button class="level-card ${done?"cleared":""}" data-level="${i}" ${open?"":"disabled"}><span class="num">STAGE ${String(i+1).padStart(2,"0")}</span><span class="lock">${done?"✓":open?"↗":"🔒"}</span><h3>${l.title}</h3><p>${l.tag}</p></button>`}).join("");grid.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>startLevel(Number(b.dataset.level))));$("progressText").textContent=`${solved.size} / ${LEVELS.length} STAGES CLEARED`;$("progressBar").style.width=(solved.size/LEVELS.length*100)+"%"}
-function startLevel(i){levelIndex=i;const l=LEVELS[i];pieces=copy(l.pieces);platforms=copy(l.platforms);laser=copy(l.laser||null);beam=[];selected=null;legal=[];history=[];moves=0;hintVisible=false;$("stageNumber").textContent=String(i+1).padStart(2,"0");$("stageTitle").textContent=l.title;$("stageTag").textContent=l.tag;$("missionTitle").textContent=l.mission;$("missionText").textContent=l.description;$("objectiveText").textContent=l.objective;$("hintText").textContent=l.hint;$("hintBox").style.display="none";$("parText").textContent="PAR "+l.par+" MOVES";$("moveCount").textContent="0 MOVES";$("boardHint").textContent="SELECT A PIECE";$("rotateBtn").style.display="none";$("fireBtn").style.display="none";$("nextBtn").disabled=!solved.has(i);$("winOverlay").classList.remove("show");showScreen("gameScreen");draw()}
-function occupied(x,y,ignoreId=null){return pieces.find(p=>p.id!==ignoreId&&p.x===x&&p.y===y)}
-function blocked(x,y){return x<0||y<0||x>=N||y>=N||platforms.some(s=>s.x===x&&s.y===y)}
-function inside(x,y){return x>=0&&y>=0&&x<N&&y<N}
-function movesFor(p){const out=[],dirs=[];if(p.kind==="pawn"){const forward=p.side==="enemy"?1:-1;const fx=p.x,fy=p.y+forward;if(inside(fx,fy)&&!blocked(fx,fy)&&!occupied(fx,fy))out.push([fx,fy]);for(const dx of [-1,1]){const x=p.x+dx,y=p.y+forward,q=occupied(x,y);if(inside(x,y)&&!blocked(x,y)&&q&&q.side!==p.side)out.push([x,y])}return out}if(p.kind==="knight"){for(const [dx,dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){const x=p.x+dx,y=p.y+dy,q=occupied(x,y);if(inside(x,y)&&!blocked(x,y)&&(!q||q.side==="enemy"))out.push([x,y])}return out}if(["rook","queen"].includes(p.kind))dirs.push([1,0],[-1,0],[0,1],[0,-1]);if(["bishop","queen"].includes(p.kind))dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);if(p.kind==="king")dirs.push([1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]);for(const [dx,dy] of dirs){let x=p.x+dx,y=p.y+dy;while(inside(x,y)&&!blocked(x,y)){const q=occupied(x,y);if(q){if(q.side==="enemy")out.push([x,y]);break}out.push([x,y]);x+=dx;y+=dy}}return out}
-function snapshot(){history.push({pieces:copy(pieces),moves,laser:copy(laser),beam:copy(beam)});if(history.length>50)history.shift();updateControls()}
-function gravityLanding(piece,x,y){let yy=y;while(yy<N-1&&!blocked(x,yy+1)&&!occupied(x,yy+1,piece.id))yy++;return yy}
-function doMove(p,x,y){snapshot();const target=occupied(x,y);if(target&&target.side==="enemy"&&target.kind==="king"){pieces=pieces.filter(q=>q.id!==target.id);moves++;selected=null;legal=[];draw();completeLevel();return}if(target)pieces=pieces.filter(q=>q.id!==target.id);const mover=pieces.find(q=>q.id===p.id);mover.x=x;mover.y=gravityLanding(mover,x,y);moves++;tone(430,.07);selected=null;legal=[];updateControls();draw();$("boardHint").textContent="PIECE SETTLED";showToast("Piece landed. Plan your next move.");}
-function completeLevel(){tone(660,.16);setTimeout(()=>tone(880,.22),110);solved.add(levelIndex);localStorage.setItem("lachess-cleared",JSON.stringify([...solved]));renderLevels();$("nextBtn").disabled=levelIndex===LEVELS.length-1;$("winMessage").textContent=`You cleared ${LEVELS[levelIndex].title} in ${moves} move${moves===1?"":"s"}.`;const nextOpen=levelIndex<LEVELS.length-1;$("winNext").textContent=nextOpen?"NEXT STAGE →":"BACK TO LEVELS";$("winOverlay").classList.add("show");draw()}
-function updateControls(){$("undoBtn").disabled=!history.length;$("moveCount").textContent=moves+" MOVE"+(moves===1?"":"S")}
-function draw(){ctx.clearRect(0,0,840,840);ctx.fillStyle="#cba66f";ctx.fillRect(0,0,840,840);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const xx=x*T,yy=y*T;ctx.fillStyle=(x+y)%2?"#bd955d":"#d8b982";ctx.fillRect(xx,yy,T,T);ctx.strokeStyle="#fff2";ctx.lineWidth=1;ctx.strokeRect(xx+.5,yy+.5,T-1,T-1)}drawPlatforms();if(selected){ctx.fillStyle="#f7ef9a66";ctx.fillRect(selected.x*T,selected.y*T,T,T)}for(const [x,y] of legal){ctx.beginPath();ctx.arc(x*T+T/2,y*T+T/2,occupied(x,y)?34:10,0,Math.PI*2);ctx.fillStyle=occupied(x,y)?"#e85f51aa":"#273d31aa";ctx.fill()}if(beam.length){ctx.save();ctx.strokeStyle="#ff5148";ctx.lineWidth=9;ctx.shadowColor="#ff5148";ctx.shadowBlur=18;ctx.beginPath();beam.forEach(([x,y],i)=>i?ctx.lineTo(x*T+60,y*T+60):ctx.moveTo(x*T+60,y*T+60));ctx.stroke();ctx.restore()}if(laser){ctx.fillStyle="#f45e52";ctx.font="bold 52px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("⚡",laser.x*T+60,laser.y*T+60)}for(const p of pieces)drawPiece(p);ctx.strokeStyle="#18242b";ctx.lineWidth=8;ctx.strokeRect(4,4,832,832);updateControls()}
-function drawPlatforms(){const rows=new Map();for(const p of platforms){if(!rows.has(p.y))rows.set(p.y,[]);rows.get(p.y).push(p.x)}for(const [row,xs] of rows){xs.sort((a,b)=>a-b);let start=xs[0],end=xs[0];const spans=[];for(let i=1;i<xs.length;i++){if(xs[i]===end+1)end=xs[i];else{spans.push([start,end]);start=end=xs[i]}}spans.push([start,end]);for(const [left,right] of spans){const x=left*T+4,y=row*T+23,w=(right-left+1)*T-8;ctx.fillStyle="#258c42";ctx.strokeStyle="#172d22";ctx.lineWidth=6;ctx.beginPath();ctx.roundRect(x,y,w,74,17);ctx.fill();ctx.stroke();ctx.strokeStyle="#9eff79";ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(x+12,y+10,w-24,54,10);ctx.stroke();ctx.strokeStyle="#3ec65a";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+27,y+37);ctx.lineTo(x+w-27,y+37);ctx.stroke()}}}
-function drawPiece(p){const x=p.x*T+60,y=p.y*T+60,img=pieceImages[p.kind];ctx.save();ctx.shadowColor="#17232a77";ctx.shadowBlur=7;ctx.shadowOffsetY=6;if(img&&img.complete&&img.naturalWidth){const tint=p.side==="enemy"?"#ed766c":p.side==="neutral"?"#f0e4c8":"#67bce9",key=p.kind+":"+tint;let ready=tintedImages[key];if(!ready){const c=document.createElement("canvas");c.width=100;c.height=100;const g=c.getContext("2d");g.drawImage(img,0,0);g.globalCompositeOperation="multiply";g.fillStyle=tint;g.fillRect(0,0,100,100);g.globalCompositeOperation="destination-in";g.drawImage(img,0,0);ready=c;tintedImages[key]=ready;}ctx.drawImage(ready,x-51,y-53,102,106);}else{ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 78px Georgia";ctx.lineWidth=8;ctx.strokeStyle="#18242b";ctx.fillStyle=p.side==="enemy"?"#ed766c":"#67bce9";ctx.strokeText(icons[p.kind]||"◇",x,y);ctx.fillText(icons[p.kind]||"◇",x,y);}ctx.restore()}
-function onBoard(e){const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);if(!inside(x,y))return;const p=occupied(x,y);if(selected&&legal.some(([a,b])=>a===x&&b===y)){doMove(selected,x,y);return}if(p&&p.side==="player"){selected=p;legal=movesFor(p);$("boardHint").textContent=legal.length?"CHOOSE A DESTINATION":"NO LEGAL MOVES"}else{selected=null;legal=[];$("boardHint").textContent="SELECT A PIECE"}draw()}
-function undo(){if(!history.length)return;const s=history.pop();pieces=s.pieces;moves=s.moves;laser=s.laser;beam=s.beam;selected=null;legal=[];$("boardHint").textContent="MOVE UNDONE";draw()}
-function restart(){startLevel(levelIndex)}
-function rotate(){if(!selected||selected.kind!=="mirror")return;snapshot();selected.orientation=selected.orientation==="/"? "\\":"/";moves++;draw();$("boardHint").textContent="MIRROR ROTATED"}
-function fire(){if(!laser)return;snapshot();let x=laser.x,y=laser.y,dir=laser.dir,path=[],seen=new Set(),hit=false;const delta={right:[1,0],left:[-1,0],up:[0,-1],down:[0,1]};for(let n=0;n<70;n++){const [dx,dy]=delta[dir];x+=dx;y+=dy;if(!inside(x,y)||platforms.some(s=>s.x===x&&s.y===y))break;path.push([x,y]);const p=occupied(x,y);if(p){if(p.kind==="king"&&p.side==="enemy"){hit=true;pieces=pieces.filter(q=>q.id!==p.id)}else if(p.kind==="mirror"){const key=x+","+y+","+dir;if(seen.has(key))break;seen.add(key);dir=p.orientation==="/"?({right:"up",up:"right",left:"down",down:"left"})[dir]:({right:"down",down:"right",left:"up",up:"left"})[dir]}else break}}beam=path;moves++;tone(310,.12);draw();if(hit)completeLevel();else showToast("Beam stopped. Adjust the mirror and try again.")}
-function showToast(text){const el=$("toast");el.textContent=text;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2100)}
-canvas.addEventListener("pointerdown",onBoard);$("playBtn").onclick=()=>startLevel(0);$("levelsBtn").onclick=()=>showScreen("selectScreen");$("brandHome").onclick=e=>{e.preventDefault();showScreen("menuScreen")};document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));$("gameBack").onclick=()=>showScreen("selectScreen");$("undoBtn").onclick=undo;$("restartBtn").onclick=restart;$("hintBtn").onclick=()=>{$("hintBox").style.display=$("hintBox").style.display==="none"?"block":"none"};$("nextBtn").onclick=()=>{if(levelIndex<LEVELS.length-1)startLevel(levelIndex+1)};$("winLevels").onclick=()=>{$("winOverlay").classList.remove("show");showScreen("selectScreen")};$("winNext").onclick=()=>{$("winOverlay").classList.remove("show");if(levelIndex<LEVELS.length-1)startLevel(levelIndex+1);else showScreen("selectScreen")};$("soundBtn").onclick=()=>{soundEnabled=!soundEnabled;$("soundBtn").textContent=soundEnabled?"♪":"×";$("soundBtn").setAttribute("aria-label",soundEnabled?"Mute sound":"Enable sound");if(soundEnabled)tone(620,.08);showToast(soundEnabled?"Sound on":"Sound muted")};document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="u"&&screen==="gameScreen")undo();if(e.key.toLowerCase()==="r"&&screen==="gameScreen")restart();if(e.key==="Escape"){if($("winOverlay").classList.contains("show"))$("winOverlay").classList.remove("show");else showScreen("selectScreen")}});renderLevels();
+
+const $ = id => document.getElementById(id);
+const canvas = $("board");
+const ctx = canvas.getContext("2d");
+const SIZE = 7;
+const TILE = 120;
+const COLORS = { player:"#58a9d8", enemy:"#e85d50", neutral:"#f3e7cc" };
+const imageKinds = ["king","queen","rook","bishop","knight","pawn","mirror"];
+const images = {};
+const tinted = {};
+for (const kind of imageKinds) {
+  const img = new Image();
+  img.src = "assets/pieces/" + kind + ".svg";
+  img.onload = draw;
+  images[kind] = img;
+}
+
+let screen = "menuScreen";
+let levelIndex = 0;
+let pieces = [];
+let platforms = [];
+let selected = null;
+let legal = [];
+let history = [];
+let moves = 0;
+let animation = null;
+let busy = false;
+let solved = new Set(JSON.parse(localStorage.getItem("lachess-cleared") || "[]"));
+let toastTimer = 0;
+let soundEnabled = true;
+let audioContext = null;
+
+const clone = value => JSON.parse(JSON.stringify(value));
+const inside = (x,y) => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
+const occupied = (x,y,ignoreId) => pieces.find(p => p.id !== ignoreId && p.x === x && p.y === y);
+const platformAt = (x,y) => platforms.some(p => p.x === x && p.y === y);
+const blocked = (x,y) => !inside(x,y) || platformAt(x,y);
+
+function tone(freq, duration=0.075, volume=0.035) {
+  if (!soundEnabled) return;
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = freq;
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+  } catch (_) {}
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.toggle("active", el.id === id));
+  screen = id;
+  if (id === "selectScreen") renderLevels();
+}
+
+function renderLevels() {
+  const grid = $("levelGrid");
+  grid.innerHTML = LEVELS.map((level,index) => {
+    const unlocked = index === 0 || solved.has(index) || solved.has(index-1);
+    const cleared = solved.has(index);
+    return '<button class="level-card ' + (cleared ? "cleared" : "") + '" data-level="' + index + '" ' + (unlocked ? "" : "disabled") + '>' +
+      '<span class="num">' + String(index+1).padStart(2,"0") + '</span>' +
+      '<span class="level-status">' + (cleared ? "✓" : unlocked ? "PLAY" : "LOCKED") + '</span>' +
+      '<h3>' + level.title + '</h3><p>' + level.tag + '</p></button>';
+  }).join("");
+  grid.querySelectorAll("[data-level]").forEach(button => {
+    button.addEventListener("click", () => startLevel(Number(button.dataset.level)));
+  });
+  $("progressText").textContent = solved.size + " / " + LEVELS.length + " CLEARED";
+  $("progressBar").style.width = (solved.size / LEVELS.length * 100) + "%";
+}
+
+function startLevel(index) {
+  levelIndex = index;
+  const level = LEVELS[index];
+  pieces = clone(level.pieces);
+  platforms = clone(level.platforms || []);
+  selected = null;
+  legal = [];
+  history = [];
+  moves = 0;
+  animation = null;
+  busy = false;
+  $("stageNumber").textContent = String(index+1).padStart(2,"0");
+  $("stageTitle").textContent = level.title;
+  $("stageTag").textContent = level.tag;
+  $("missionTitle").textContent = level.mission;
+  $("missionText").textContent = level.description;
+  $("objectiveText").textContent = level.objective;
+  $("hintText").textContent = level.hint;
+  $("hintBox").style.display = "none";
+  $("parText").textContent = "PAR " + level.par + " MOVES";
+  $("moveCount").textContent = "0 MOVES";
+  $("boardHint").textContent = "SELECT A PIECE";
+  $("nextBtn").disabled = !solved.has(index);
+  $("winOverlay").classList.remove("show");
+  showScreen("gameScreen");
+  draw();
+}
+
+function movesFor(piece) {
+  const result = [];
+  const directions = [];
+  if (piece.kind === "pawn") {
+    const forward = piece.side === "enemy" ? 1 : -1;
+    const nx = piece.x, ny = piece.y + forward;
+    if (inside(nx,ny) && !blocked(nx,ny) && !occupied(nx,ny)) result.push([nx,ny]);
+    for (const dx of [-1,1]) {
+      const x = piece.x + dx, y = piece.y + forward;
+      const target = occupied(x,y);
+      if (inside(x,y) && !blocked(x,y) && target && target.side !== piece.side) result.push([x,y]);
+    }
+    return result;
+  }
+  if (piece.kind === "knight") {
+    for (const [dx,dy] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]) {
+      const x = piece.x + dx, y = piece.y + dy, target = occupied(x,y);
+      if (inside(x,y) && !blocked(x,y) && (!target || target.side !== piece.side)) result.push([x,y]);
+    }
+    return result;
+  }
+  if (["rook","queen"].includes(piece.kind)) directions.push([1,0],[-1,0],[0,1],[0,-1]);
+  if (["bishop","queen"].includes(piece.kind)) directions.push([1,1],[1,-1],[-1,1],[-1,-1]);
+  if (piece.kind === "king") directions.push([1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]);
+  for (const [dx,dy] of directions) {
+    let x = piece.x + dx, y = piece.y + dy;
+    while (inside(x,y) && !platformAt(x,y)) {
+      const target = occupied(x,y);
+      if (target) {
+        if (target.side !== piece.side) result.push([x,y]);
+        break;
+      }
+      result.push([x,y]);
+      if (piece.kind === "king") break;
+      x += dx;
+      y += dy;
+    }
+  }
+  return result;
+}
+
+function landingSquare(piece,x,y) {
+  let row = y;
+  while (row < SIZE-1 && !platformAt(x,row+1) && !occupied(x,row+1,piece.id)) row++;
+  return row;
+}
+
+function saveSnapshot() {
+  history.push({ pieces:clone(pieces), moves });
+  if (history.length > 80) history.shift();
+  updateControls();
+}
+
+function doMove(piece,x,y) {
+  if (busy) return;
+  const from = {x:piece.x,y:piece.y};
+  const target = occupied(x,y);
+  saveSnapshot();
+  if (target) pieces = pieces.filter(item => item.id !== target.id);
+  const mover = pieces.find(item => item.id === piece.id);
+  const finalY = landingSquare(mover,x,y);
+  mover.x = x;
+  mover.y = finalY;
+  moves++;
+  selected = null;
+  legal = [];
+  busy = true;
+  animation = {id:mover.id, from, to:{x,y}, land:{x,y:finalY}, start:performance.now(), travel:145, fall:Math.max(0,finalY-y)*115};
+  tone(410,0.08);
+  $("boardHint").textContent = finalY > y ? "GRAVITY!" : "PIECE SETTLED";
+  updateControls();
+  requestAnimationFrame(animateMove);
+}
+
+function animateMove(now) {
+  if (!animation) return;
+  const total = animation.travel + animation.fall + 90;
+  if (now - animation.start >= total) {
+    animation = null;
+    busy = false;
+    draw();
+    if (pieces.some(p => p.side === "enemy" && p.kind === "king")) {
+      showToast("Piece settled. Your move.");
+    }
+    return;
+  }
+  draw();
+  requestAnimationFrame(animateMove);
+}
+
+function visualPosition(piece) {
+  if (!animation || animation.id !== piece.id) return {x:piece.x,y:piece.y};
+  const elapsed = performance.now() - animation.start;
+  const moveT = Math.min(1,elapsed / animation.travel);
+  const ease = 1 - Math.pow(1-moveT,3);
+  if (elapsed <= animation.travel) {
+    return {
+      x:animation.from.x + (animation.to.x-animation.from.x)*ease,
+      y:animation.from.y + (animation.to.y-animation.from.y)*ease
+    };
+  }
+  const fallT = animation.fall ? Math.min(1,(elapsed-animation.travel)/animation.fall) : 1;
+  const dropEase = 1 - Math.pow(1-fallT,3);
+  return {x:animation.to.x,y:animation.to.y+(animation.land.y-animation.to.y)*dropEase};
+}
+
+function completeLevel() {
+  busy = false;
+  animation = null;
+  tone(660,0.15,0.05);
+  setTimeout(() => tone(880,0.2,0.04),110);
+  solved.add(levelIndex);
+  localStorage.setItem("lachess-cleared",JSON.stringify([...solved]));
+  renderLevels();
+  $("nextBtn").disabled = levelIndex === LEVELS.length-1;
+  $("winMessage").textContent = "You cleared " + LEVELS[levelIndex].title + " in " + moves + " move" + (moves === 1 ? "" : "s") + ".";
+  $("winNext").textContent = levelIndex < LEVELS.length-1 ? "NEXT STAGE →" : "BACK TO LEVELS";
+  $("winOverlay").classList.add("show");
+  draw();
+}
+
+function updateControls() {
+  $("undoBtn").disabled = !history.length || busy;
+  $("moveCount").textContent = moves + " MOVE" + (moves === 1 ? "" : "S");
+}
+
+function drawBoard() {
+  ctx.fillStyle = "#c9a36f";
+  ctx.fillRect(0,0,840,840);
+  for (let y=0;y<SIZE;y++) for (let x=0;x<SIZE;x++) {
+    ctx.fillStyle = (x+y)%2 ? "#c29a64" : "#e0c18d";
+    ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+    ctx.strokeStyle = "#5a4027";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x*TILE+0.5,y*TILE+0.5,TILE-1,TILE-1);
+  }
+  if (selected) {
+    ctx.fillStyle = "#fff0a0";
+    ctx.globalAlpha = 0.48;
+    ctx.fillRect(selected.x*TILE,selected.y*TILE,TILE,TILE);
+    ctx.globalAlpha = 1;
+  }
+  for (const [x,y] of legal) {
+    const target = occupied(x,y);
+    ctx.beginPath();
+    ctx.arc(x*TILE+TILE/2,y*TILE+TILE/2,target ? 37 : 11,0,Math.PI*2);
+    ctx.fillStyle = target ? "#e54d43bb" : "#273b2dcc";
+    ctx.fill();
+    if (target) {
+      ctx.strokeStyle = "#fff0d4";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+  }
+  drawPlatforms();
+  ctx.strokeStyle = "#513a25";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(2.5,2.5,835,835);
+}
+
+function drawPlatforms() {
+  const rows = new Map();
+  for (const platform of platforms) {
+    if (!rows.has(platform.y)) rows.set(platform.y,[]);
+    rows.get(platform.y).push(platform.x);
+  }
+  for (const [row,columns] of rows) {
+    columns.sort((a,b)=>a-b);
+    let start = columns[0], end = columns[0];
+    const spans = [];
+    for (let i=1;i<columns.length;i++) {
+      if (columns[i] === end+1) end = columns[i];
+      else { spans.push([start,end]); start = end = columns[i]; }
+    }
+    spans.push([start,end]);
+    for (const [left,right] of spans) {
+      const x = left*TILE+5, y = row*TILE+8, width = (right-left+1)*TILE-10;
+      ctx.save();
+      ctx.shadowColor = "#142d1a88";
+      ctx.shadowBlur = 5;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = "#217b3d";
+      ctx.strokeStyle = "#163c24";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.roundRect(x,y,width,29,8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "#8df078";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(x+12,y+8);
+      ctx.lineTo(x+width-12,y+8);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+
+function tintedImage(kind,color) {
+  const key = kind + ":" + color;
+  if (tinted[key]) return tinted[key];
+  const source = images[kind];
+  if (!source || !source.complete || !source.naturalWidth) return null;
+  const offscreen = document.createElement("canvas");
+  offscreen.width = 100;
+  offscreen.height = 100;
+  const paint = offscreen.getContext("2d");
+  paint.drawImage(source,0,0);
+  paint.globalCompositeOperation = "multiply";
+  paint.fillStyle = color;
+  paint.fillRect(0,0,100,100);
+  paint.globalCompositeOperation = "destination-in";
+  paint.drawImage(source,0,0);
+  tinted[key] = offscreen;
+  return offscreen;
+}
+
+function drawPiece(piece) {
+  const pos = visualPosition(piece);
+  const x = pos.x*TILE+TILE/2;
+  const y = pos.y*TILE+TILE/2;
+  const color = COLORS[piece.side] || COLORS.player;
+  const img = tintedImage(piece.kind,color);
+  ctx.save();
+  ctx.shadowColor = "#30231788";
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetY = 5;
+  if (img) {
+    ctx.drawImage(img,x-52,y-55,104,110);
+  } else {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 82px Georgia";
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = "#18242b";
+    ctx.fillStyle = color;
+    const glyphs = {king:"♚",queen:"♛",rook:"♜",bishop:"♝",knight:"♞",pawn:"♟"};
+    ctx.strokeText(glyphs[piece.kind] || "◇",x,y);
+    ctx.fillText(glyphs[piece.kind] || "◇",x,y);
+  }
+  ctx.restore();
+}
+
+function draw() {
+  if (!ctx) return;
+  drawBoard();
+  for (const piece of pieces) drawPiece(piece);
+  updateControls();
+}
+
+function boardInput(event) {
+  if (screen !== "gameScreen" || busy || $("winOverlay").classList.contains("show")) return;
+  const rect = canvas.getBoundingClientRect();
+  const x = Math.floor((event.clientX-rect.left)/rect.width*SIZE);
+  const y = Math.floor((event.clientY-rect.top)/rect.height*SIZE);
+  if (!inside(x,y) || platformAt(x,y)) return;
+  const piece = occupied(x,y);
+  if (selected && legal.some(([mx,my])=>mx===x && my===y)) {
+    doMove(selected,x,y);
+    return;
+  }
+  if (piece && piece.side === "player") {
+    selected = piece;
+    legal = movesFor(piece);
+    $("boardHint").textContent = legal.length ? "CHOOSE A DESTINATION" : "NO LEGAL MOVES";
+    tone(520,0.035,0.018);
+  } else {
+    selected = null;
+    legal = [];
+    $("boardHint").textContent = "SELECT A PIECE";
+  }
+  draw();
+}
+
+function undo() {
+  if (!history.length || busy) return;
+  const previous = history.pop();
+  pieces = previous.pieces;
+  moves = previous.moves;
+  selected = null;
+  legal = [];
+  $("boardHint").textContent = "MOVE UNDONE";
+  tone(300,0.07);
+  draw();
+}
+
+function restart() {
+  startLevel(levelIndex);
+}
+
+function showToast(message) {
+  const element = $("toast");
+  element.textContent = message;
+  element.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>element.classList.remove("show"),1900);
+}
+
+canvas.addEventListener("pointerdown",boardInput);
+$("playBtn").onclick = () => startLevel(0);
+$("levelsBtn").onclick = () => showScreen("selectScreen");
+$("brandHome").onclick = event => { event.preventDefault(); showScreen("menuScreen"); };
+document.querySelectorAll("[data-screen]").forEach(button => button.onclick = () => showScreen(button.dataset.screen));
+$("gameBack").onclick = () => showScreen("selectScreen");
+$("undoBtn").onclick = undo;
+$("restartBtn").onclick = restart;
+$("hintBtn").onclick = () => {
+  const box = $("hintBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+};
+$("nextBtn").onclick = () => { if (levelIndex < LEVELS.length-1 && solved.has(levelIndex)) startLevel(levelIndex+1); };
+$("winLevels").onclick = () => { $("winOverlay").classList.remove("show"); showScreen("selectScreen"); };
+$("winNext").onclick = () => {
+  $("winOverlay").classList.remove("show");
+  if (levelIndex < LEVELS.length-1) startLevel(levelIndex+1);
+  else showScreen("selectScreen");
+};
+$("soundBtn").onclick = () => {
+  soundEnabled = !soundEnabled;
+  $("soundBtn").textContent = soundEnabled ? "♪" : "×";
+  $("soundBtn").setAttribute("aria-label",soundEnabled ? "Mute sound" : "Enable sound");
+  if (soundEnabled) tone(620,0.08);
+};
+document.addEventListener("keydown",event => {
+  if (event.key.toLowerCase() === "u" && screen === "gameScreen") undo();
+  if (event.key.toLowerCase() === "r" && screen === "gameScreen") restart();
+  if (event.key === "Escape") {
+    if ($("winOverlay").classList.contains("show")) $("winOverlay").classList.remove("show");
+    else if (screen === "gameScreen") showScreen("selectScreen");
+    else showScreen("menuScreen");
+  }
+});
+
+renderLevels();
+draw();
