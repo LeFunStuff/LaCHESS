@@ -3,23 +3,24 @@ import assert from "node:assert/strict";
 import { LEVELS } from "../js/levels.js";
 import {
   legalMoves, settleInitialPieces, settleMovedPiece, validateLevel,
-  resolvePuzzleMechanics
+  resolvePuzzleMechanics, activeWallsForLevel
 } from "../js/physics.js";
 
 const SIZE=7;
 const initialPieces=level=>settleInitialPieces(
-  level.pieces,level.platforms||[],SIZE,level.walls||[],level.doors||[],[]
+  level.pieces,level.platforms||[],SIZE,activeWallsForLevel(level,{activeWallGroups:level.initialActiveWallGroups||[]}),level.doors||[],[]
 );
 
 function stateKey(pieces,state){
   return pieces.slice().sort((a,b)=>a.id.localeCompare(b.id))
     .map(p=>p.id+":"+p.kind+":"+p.x+","+p.y+":"+(p.hasMoved?1:0)).join("|")+
     "#"+state.collectedKeys.slice().sort().join(",")+
-    "#"+state.toggledSwitches.slice().sort().join(",");
+    "#"+state.toggledSwitches.slice().sort().join(",")+
+    "#"+(state.activeWallGroups||[]).slice().sort().join(",");
 }
 
 function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
-  const platforms=level.platforms||[],walls=level.walls||[],doors=level.doors||[];
+  const platforms=level.platforms||[],doors=level.doors||[];
   const start=initialPieces(level);
   const initialState={collectedKeys:[],toggledSwitches:[],openDoors:[]};
   const queue=[{pieces:start,state:initialState,depth:0}];
@@ -30,6 +31,7 @@ function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
       return {depth:current.depth,visited:head+1};
     if(current.depth>=depthCap)continue;
     for(const piece of current.pieces.filter(p=>p.side==="player")){
+      const walls=activeWallsForLevel(level,current.state);
       for(const [x,y] of legalMoves(piece,current.pieces,platforms,SIZE,walls,doors,current.state.openDoors)){
         const next=current.pieces
           .filter(p=>!(p.x===x&&p.y===y&&p.side!==piece.side))
@@ -41,6 +43,9 @@ function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
           mover,next.filter(p=>p.id!==mover.id),platforms,SIZE,walls,doors,current.state.openDoors
         ));
         const state=resolvePuzzleMechanics(level,next,current.state,mover,from);
+        if(state.crushedPieceIds.length){
+          for(let i=next.length-1;i>=0;i--)if(state.crushedPieceIds.includes(next[i].id))next.splice(i,1);
+        }
         const promotionChoices=state.promotedPieceId
           ? (level.promotionChoices||["queen","rook","bishop","knight"])
           : [null];
@@ -53,6 +58,7 @@ function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
             queue.push({pieces:branch,state:{
               collectedKeys:[...state.collectedKeys],
               toggledSwitches:[...state.toggledSwitches],
+              activeWallGroups:[...(state.activeWallGroups||[])],
               openDoors:[...state.openDoors]
             },depth:current.depth+1});
           }
@@ -64,12 +70,13 @@ function shortestSolution(level,{stateCap=60000,depthCap=16}={}){
 }
 
 function playCertificate(level,moves){
-  const platforms=level.platforms||[],walls=level.walls||[],doors=level.doors||[];
+  const platforms=level.platforms||[],doors=level.doors||[];
   let pieces=initialPieces(level);
   let state={collectedKeys:[],toggledSwitches:[],openDoors:[]};
   for(const [index,move] of moves.entries()){
     const piece=pieces.find(p=>p.id===move.id);
     assert.ok(piece,"missing certificate piece "+move.id+" at move "+(index+1));
+    const walls=activeWallsForLevel(level,state);
     const legal=legalMoves(piece,pieces,platforms,SIZE,walls,doors,state.openDoors);
     assert.ok(legal.some(([x,y])=>x===move.to[0]&&y===move.to[1]),
       "illegal certificate move "+(index+1)+" for "+move.id);
@@ -81,6 +88,7 @@ function playCertificate(level,moves){
       mover,pieces.filter(p=>p.id!==mover.id),platforms,SIZE,walls,doors,state.openDoors
     ));
     state=resolvePuzzleMechanics(level,pieces,state,mover,from);
+    if(state.crushedPieceIds.length)pieces=pieces.filter(p=>!state.crushedPieceIds.includes(p.id));
   }
   return pieces;
 }
@@ -146,6 +154,22 @@ test("keys and multiple switch requirements jointly open gates",()=>{
   runner.x=4;runner.y=2;
   state=resolvePuzzleMechanics(level,pieces,state,runner,{x:1,y:1});
   assert.deepEqual(state.openDoors,["gate"]);
+});
+
+
+test("purple triggers toggle full wall cells and crush pieces caught inside",()=>{
+  const level={
+    toggleWalls:[{id:"purple",x:3,y:5,group:"purple"}],
+    triggers:[{id:"switch",x:1,y:2,group:"purple"}]
+  };
+  const pieces=[
+    {id:"runner",kind:"knight",x:1,y:2,side:"player"},
+    {id:"caught",kind:"rook",x:3,y:5,side:"enemy"}
+  ];
+  const state=resolvePuzzleMechanics(level,pieces,{},pieces[0],{x:0,y:4});
+  assert.deepEqual(state.activeWallGroups,["purple"]);
+  assert.deepEqual(state.crushedPieceIds,["caught"]);
+  assert.deepEqual(activeWallsForLevel(level,state),[{id:"purple",x:3,y:5,group:"purple"}]);
 });
 
 test("a pawn reaching the far rank requests player-selected promotion",()=>{
