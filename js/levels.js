@@ -693,7 +693,7 @@ export const LEVELS = [
       {
         "id": "support",
         "kind": "pawn",
-        "x": 2,
+        "x": 3,
         "y": 5,
         "side": "player"
       }
@@ -1280,14 +1280,14 @@ export const LEVELS = [
       {
         "id": "support",
         "kind": "knight",
-        "x": 2,
+        "x": 3,
         "y": 4,
         "side": "player"
       },
       {
         "id": "guard",
         "kind": "bishop",
-        "x": 1,
+        "x": 2,
         "y": 5,
         "side": "enemy"
       }
@@ -1902,14 +1902,14 @@ export const LEVELS = [
       {
         "id": "support",
         "kind": "pawn",
-        "x": 2,
+        "x": 3,
         "y": 3,
         "side": "player"
       },
       {
         "id": "guard",
         "kind": "knight",
-        "x": 1,
+        "x": 2,
         "y": 4,
         "side": "enemy"
       }
@@ -2608,14 +2608,14 @@ export const LEVELS = [
       {
         "id": "support",
         "kind": "knight",
-        "x": 2,
+        "x": 3,
         "y": 5,
         "side": "player"
       },
       {
         "id": "guard",
         "kind": "rook",
-        "x": 1,
+        "x": 2,
         "y": 6,
         "side": "enemy"
       }
@@ -3486,14 +3486,14 @@ export const LEVELS = [
       {
         "id": "support",
         "kind": "pawn",
-        "x": 2,
+        "x": 3,
         "y": 4,
         "side": "player"
       },
       {
         "id": "guard",
         "kind": "bishop",
-        "x": 1,
+        "x": 2,
         "y": 5,
         "side": "enemy"
       },
@@ -3543,10 +3543,6 @@ export const LEVELS = [
       },
       {
         "x": 0,
-        "y": 4
-      },
-      {
-        "x": 3,
         "y": 4
       },
       {
@@ -3964,111 +3960,6 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
-      }
-    ]
-  },
-  {
-    "title": "Checkmate?",
-    "tag": "EXPERT / FINAL EXAM",
-    "mission": "Find the route.",
-    "description": "expert / final exam challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 61 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "final",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 3,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "knight",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "rook",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 7
-      },
-      {
-        "x": 3,
-        "y": 7
-      },
-      {
-        "x": 5,
-        "y": 7
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
-        "y": 3
-      },
-      {
-        "x": 3,
-        "y": 3
-      },
-      {
-        "x": 5,
-        "y": 3
-      },
-      {
-        "x": 6,
-        "y": 3
       }
     ]
   }
