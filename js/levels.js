@@ -4739,10 +4739,10 @@ export const LEVELS = [
     "title": "The Fourfold Vault",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "Four pressure plates and a key must be dealt with before the double gate opens. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "A key and four held plates open a two-cell gate. A bishop blocks the rank. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -4777,14 +4777,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -4830,24 +4830,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -4900,10 +4892,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -4911,8 +4899,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-51",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -4933,24 +4921,26 @@ export const LEVELS = [
       {
         "id": "c-51",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "d-51",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-51",
+        "requiresKeys": [
+          "vault-key-51"
+        ],
         "requiresSwitches": [
           "a-51",
           "b-51",
@@ -4959,10 +4949,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-51",
+        "requiresKeys": [
+          "vault-key-51"
+        ],
         "requiresSwitches": [
           "a-51",
           "b-51",
@@ -4976,10 +4968,10 @@ export const LEVELS = [
     "title": "The Weight of the Vault",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "A key carrier, four switch runners and a bishop all have distinct jobs. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "Four runners, a key, a bishop and the rook all have separate jobs. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -5014,14 +5006,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -5067,24 +5059,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -5137,10 +5121,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -5148,8 +5128,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-52",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -5170,24 +5150,26 @@ export const LEVELS = [
       {
         "id": "c-52",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "d-52",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-52",
+        "requiresKeys": [
+          "vault-key-52"
+        ],
         "requiresSwitches": [
           "a-52",
           "b-52",
@@ -5196,10 +5178,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-52",
+        "requiresKeys": [
+          "vault-key-52"
+        ],
         "requiresSwitches": [
           "a-52",
           "b-52",
@@ -5213,10 +5197,10 @@ export const LEVELS = [
     "title": "No Single Signal",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "The gate needs every signal and the key. A partial circuit is useless. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "The gate requires the key and all four signals at once. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -5251,14 +5235,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -5304,24 +5288,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -5374,10 +5350,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -5385,8 +5357,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-53",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -5407,24 +5379,26 @@ export const LEVELS = [
       {
         "id": "c-53",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "d-53",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-53",
+        "requiresKeys": [
+          "vault-key-53"
+        ],
         "requiresSwitches": [
           "a-53",
           "b-53",
@@ -5433,10 +5407,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-53",
+        "requiresKeys": [
+          "vault-key-53"
+        ],
         "requiresSwitches": [
           "a-53",
           "b-53",
@@ -5450,10 +5426,10 @@ export const LEVELS = [
     "title": "The Longest Circuit",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "One knight must collect the key and then reach a separate plate. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "The key is on the far side; the upper-left runner must reach a separate plate. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -5488,14 +5464,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -5541,24 +5517,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -5611,10 +5579,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -5622,8 +5586,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-54",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -5644,24 +5608,26 @@ export const LEVELS = [
       {
         "id": "c-54",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "d-54",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-54",
+        "requiresKeys": [
+          "vault-key-54"
+        ],
         "requiresSwitches": [
           "a-54",
           "b-54",
@@ -5670,10 +5636,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-54",
+        "requiresKeys": [
+          "vault-key-54"
+        ],
         "requiresSwitches": [
           "a-54",
           "b-54",
@@ -5687,10 +5655,10 @@ export const LEVELS = [
     "title": "The Bishop's Toll",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "The bishop is a deliberate blocker; the pawn's first move clears the final lane. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "The bishop must vacate the rank without reaching the key or a switch. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -5725,14 +5693,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -5778,24 +5746,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -5848,10 +5808,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -5859,8 +5815,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-55",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -5881,24 +5837,26 @@ export const LEVELS = [
       {
         "id": "c-55",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       },
       {
         "id": "d-55",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
         "mode": "hold"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-55",
+        "requiresKeys": [
+          "vault-key-55"
+        ],
         "requiresSwitches": [
           "a-55",
           "b-55",
@@ -5907,10 +5865,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-55",
+        "requiresKeys": [
+          "vault-key-55"
+        ],
         "requiresSwitches": [
           "a-55",
           "b-55",
@@ -5921,13 +5881,13 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "The Pawn's Burden",
+    "title": "The Four-Point Lock",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "The pawn must advance twice in one move, then move once per turn while the circuit is built. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "Four toggle plates latch open, but the double gate still blocks the direct route. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -5962,14 +5922,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -6015,24 +5975,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -6083,10 +6035,6 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
-      },
-      {
-        "x": 2,
-        "y": 4
       },
       {
         "x": 5,
@@ -6096,8 +6044,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-56",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -6106,36 +6054,38 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-56",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-56",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-56",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-56",
+        "requiresKeys": [
+          "vault-key-56"
+        ],
         "requiresSwitches": [
           "a-56",
           "b-56",
@@ -6144,10 +6094,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-56",
+        "requiresKeys": [
+          "vault-key-56"
+        ],
         "requiresSwitches": [
           "a-56",
           "b-56",
@@ -6158,13 +6110,13 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "The Five-Part Lock",
+    "title": "The Memory Vault",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "A key, four held plates and a double-width gate guard the king. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "The switches remember activation. Reposition the runners only after the full circuit is set. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6199,14 +6151,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -6252,24 +6204,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -6322,10 +6266,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -6333,8 +6273,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-57",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -6343,36 +6283,38 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-57",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-57",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-57",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-57",
+        "requiresKeys": [
+          "vault-key-57"
+        ],
         "requiresSwitches": [
           "a-57",
           "b-57",
@@ -6381,10 +6323,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-57",
+        "requiresKeys": [
+          "vault-key-57"
+        ],
         "requiresSwitches": [
           "a-57",
           "b-57",
@@ -6398,10 +6342,10 @@ export const LEVELS = [
     "title": "The Sealed Spine",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "There is no route around the wall. Every plate must remain occupied. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "A two-cell wall prevents knights from jumping straight to the king. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6436,14 +6380,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -6489,24 +6433,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -6559,10 +6495,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -6570,8 +6502,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-58",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -6580,36 +6512,38 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-58",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-58",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-58",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-58",
+        "requiresKeys": [
+          "vault-key-58"
+        ],
         "requiresSwitches": [
           "a-58",
           "b-58",
@@ -6618,10 +6552,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-58",
+        "requiresKeys": [
+          "vault-key-58"
+        ],
         "requiresSwitches": [
           "a-58",
           "b-58",
@@ -6635,10 +6571,10 @@ export const LEVELS = [
     "title": "The Last Circuit",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "Seven pieces, a key, four plates and two gates. Plan the order before moving. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "A key, four signals and a blocked rank must all be handled before the final rook move. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6673,14 +6609,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -6726,24 +6662,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -6796,10 +6724,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -6807,8 +6731,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-59",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -6817,36 +6741,38 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-59",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-59",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-59",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-59",
+        "requiresKeys": [
+          "vault-key-59"
+        ],
         "requiresSwitches": [
           "a-59",
           "b-59",
@@ -6855,10 +6781,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-59",
+        "requiresKeys": [
+          "vault-key-59"
+        ],
         "requiresSwitches": [
           "a-59",
           "b-59",
@@ -6872,10 +6800,10 @@ export const LEVELS = [
     "title": "Checkfall: Final Arrangement",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "The campaign's final test combines the key, multi-switch logic, pawn movement and a double gate. The centre is a two-cell solid wall except for the paired gates.",
-    "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
-    "par": 7,
+    "description": "The final puzzle combines a key, four switches, stacked starts and a double-width gate. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
+    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
+    "par": 6,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6910,14 +6838,14 @@ export const LEVELS = [
       {
         "id": "knight-d",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -6963,24 +6891,16 @@ export const LEVELS = [
         "y": 3
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 5
       },
       {
         "x": 5,
         "y": 3
       },
       {
-        "x": 1,
-        "y": 2
+        "x": 6,
+        "y": 5
       }
     ],
     "walls": [
@@ -7033,10 +6953,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 5,
         "y": 4
       }
@@ -7044,8 +6960,8 @@ export const LEVELS = [
     "keys": [
       {
         "id": "vault-key-60",
-        "x": 2,
-        "y": 3
+        "x": 5,
+        "y": 2
       }
     ],
     "switches": [
@@ -7054,36 +6970,38 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-60",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-60",
         "x": 1,
-        "y": 1,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-60",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
       {
-        "id": "gate-a",
+        "id": "gate-left",
         "x": 3,
         "y": 5,
-        "keyId": "vault-key-60",
+        "requiresKeys": [
+          "vault-key-60"
+        ],
         "requiresSwitches": [
           "a-60",
           "b-60",
@@ -7092,10 +7010,12 @@ export const LEVELS = [
         ]
       },
       {
-        "id": "gate-b",
+        "id": "gate-right",
         "x": 4,
         "y": 5,
-        "keyId": "vault-key-60",
+        "requiresKeys": [
+          "vault-key-60"
+        ],
         "requiresSwitches": [
           "a-60",
           "b-60",
