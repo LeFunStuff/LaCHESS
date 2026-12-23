@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and promotion.
+// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and player-chosen promotion.
 export const LEVELS = [
   {
     "title": "The First Barricade",
@@ -2874,7 +2874,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3020,7 +3020,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -3162,7 +3162,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3308,7 +3308,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -3450,7 +3450,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3596,7 +3596,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -3738,7 +3738,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3884,7 +3884,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -4026,7 +4026,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -4172,7 +4172,7 @@ export const LEVELS = [
       {
         "id": "enemy-guard",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
