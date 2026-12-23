@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { LEVELS } from "../js/levels.js";
-import { legalMoves, settleInitialPieces, settleMovedPiece, validateLevel } from "../js/physics.js";
+import { legalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics } from "../js/physics.js";
 const SIZE=7;
 test("campaign has 60 authored stages",()=>assert.equal(LEVELS.length,60));
 test("every stage enters play with supported, non-overlapping pieces",()=>{
@@ -34,4 +34,23 @@ test("pawns have a two-square first move only",()=>{
   assert.ok(legalMoves(pawn,[pawn],[],SIZE).some(([x,y])=>x===2&&y===3));
   const moved={...pawn,hasMoved:true};
   assert.ok(!legalMoves(moved,[moved],[],SIZE).some(([x,y])=>x===2&&y===3));
+});
+
+test("keys open only their matching gate and all required switches must be active",()=>{
+  const level={keys:[{id:"k",x:1,y:1}],switches:[{id:"s1",x:2,y:2,mode:"hold"},{id:"s2",x:4,y:2,mode:"toggle"}],
+    doors:[{id:"gate",requiresKeys:["k"],requiresSwitches:["s1","s2"]}]};
+  const pieces=[{id:"p",kind:"rook",x:2,y:2,side:"player"}];
+  let state=resolvePuzzleMechanics(level,pieces,{},null);
+  assert.deepEqual(state.openDoors,[]);
+  state=resolvePuzzleMechanics(level,pieces,state,{id:"p",x:1,y:1,kind:"knight",side:"player"});
+  assert.deepEqual(state.collectedKeys,["k"]);
+  assert.deepEqual(state.openDoors,[]);
+  state=resolvePuzzleMechanics(level,pieces,state,{id:"p",x:4,y:2,kind:"knight",side:"player"});
+  assert.deepEqual(state.openDoors,["gate"]);
+});
+
+test("a pawn reaching the far rank pauses for player-selected promotion",()=>{
+  const level={keys:[],switches:[],doors:[]};
+  const state=resolvePuzzleMechanics(level,[],{}, {id:"p",kind:"pawn",side:"player",x:6,y:0});
+  assert.equal(state.promotedPieceId,"p");
 });
