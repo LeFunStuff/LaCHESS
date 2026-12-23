@@ -1,17 +1,23 @@
-// Checkfall deterministic rules. Coordinates increase downwards.
-// A platform is a one-way horizontal ledge at the TOP of its row:
-// pieces may move through its row, but gravity stops above it.
-// A wall is a full solid board cell: movement cannot enter it and it supports pieces.
+// Deterministic, turn-based Checkfall physics.
+// Ledges are one-way: they never block chess movement, but catch a falling piece.
+// Walls and closed doors are solid. Only the piece just moved falls; stationary
+// pieces remain exactly where the puzzle placed them and can act as supports.
 const inside=(x,y,size)=>x>=0&&y>=0&&x<size&&y<size;
 const has=(items,x,y)=>items.some(t=>t.x===x&&t.y===y);
-export function legalMoves(piece,pieces,platforms=[],size=7,walls=[]) {
+
+export function legalMoves(piece,pieces,platforms=[],size=7,walls=[],doors=[],openDoors=[]) {
   const occupied=(x,y)=>pieces.find(p=>p.id!==piece.id&&p.x===x&&p.y===y);
-  const blocked=(x,y)=>!inside(x,y,size)||has(walls,x,y);
+  const solid=(x,y)=>has(walls,x,y)||(doors.some(d=>d.x===x&&d.y===y)&&!openDoors.includes(doors.find(d=>d.x===x&&d.y===y)?.id));
+  const blocked=(x,y)=>!inside(x,y,size)||solid(x,y);
   const result=[];
   if(piece.kind==="pawn"){
     const dy=piece.side==="enemy"?1:-1;
-    const nx=piece.x,ny=piece.y+dy;
-    if(!blocked(nx,ny)&&!occupied(nx,ny))result.push([nx,ny]);
+    const oneY=piece.y+dy;
+    if(!blocked(piece.x,oneY)&&!occupied(piece.x,oneY)){
+      result.push([piece.x,oneY]);
+      const twoY=piece.y+2*dy;
+      if(!piece.hasMoved&&!blocked(piece.x,twoY)&&!occupied(piece.x,twoY))result.push([piece.x,twoY]);
+    }
     for(const dx of [-1,1]){
       const x=piece.x+dx,y=piece.y+dy,target=occupied(x,y);
       if(!blocked(x,y)&&target&&target.side!==piece.side)result.push([x,y]);
@@ -42,31 +48,37 @@ export function legalMoves(piece,pieces,platforms=[],size=7,walls=[]) {
   return result;
 }
 
-// Settle every column bottom-up. Platforms and walls are supports; walls also
-// occupy their cells. Pieces stack without overlap and never pass through one another.
-export function settleAllPieces(input,platforms=[],size=7,walls=[]) {
-  const settled=input.map(p=>({...p}));
-  for(let x=0;x<size;x++){
-    const column=settled.filter(p=>p.x===x).sort((a,b)=>b.y-a.y);
-    const supports=[];
-    for(const piece of column){
-      let y=piece.y;
-      while(y<size-1){
-        const below=y+1;
-        if(has(platforms,x,below)||has(walls,x,below)||supports.includes(below))break;
-        y++;
-      }
-      piece.y=y;
-      supports.push(y);
-    }
+export function settleMovedPiece(piece,pieces,platforms=[],size=7,walls=[],doors=[],openDoors=[]) {
+  const moved={...piece};
+  const solidSupport=(x,y)=>has(walls,x,y)||
+    (doors.some(d=>d.x===x&&d.y===y)&&!openDoors.includes(doors.find(d=>d.x===x&&d.y===y)?.id));
+  while(moved.y<size-1){
+    const below=moved.y+1;
+    const supported=has(platforms,moved.x,below)||solidSupport(moved.x,below)||
+      pieces.some(p=>p.id!==moved.id&&p.x===moved.x&&p.y===below);
+    if(supported)break;
+    moved.y++;
   }
-  return settled;
+  return moved;
 }
 
-export function validateLevel(level,size=7) {
+// Used once at level entry to resolve any intentionally authored initial drops.
+// Thereafter gameplay calls settleMovedPiece, never a board-wide gravity pass.
+export function settleInitialPieces(input,platforms=[],size=7,walls=[],doors=[],openDoors=[]) {
+  const result=input.map(p=>({...p}));
+  const bottomUp=result.slice().sort((a,b)=>b.y-a.y);
+  for(const piece of bottomUp){
+    const moved=settleMovedPiece(piece,result,platforms,size,walls,doors,openDoors);
+    const live=result.find(p=>p.id===piece.id);
+    live.y=moved.y;
+  }
+  return result;
+}
+
+export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
   const errors=[],seen=new Set();
-  const platforms=level.platforms||[],walls=level.walls||[],pieces=level.pieces||[];
-  for(const [label,items] of [["platform",platforms],["wall",walls]]){
+  const platforms=level.platforms||[],walls=level.walls||[],doors=level.doors||[],pieces=level.pieces||[];
+  for(const [label,items] of [["platform",platforms],["wall",walls],["door",doors]]){
     const cells=new Set();
     for(const t of items){
       if(!Number.isInteger(t.x)||!Number.isInteger(t.y)||!inside(t.x,t.y,size))errors.push(label+" outside board.");
@@ -81,9 +93,9 @@ export function validateLevel(level,size=7) {
     const key=p.x+","+p.y;
     if(seen.has(key))errors.push("Pieces overlap at "+key+".");
     seen.add(key);
-    if(has(walls,p.x,p.y))errors.push("Piece "+p.id+" overlaps a wall.");
-    const supported=p.y===size-1||has(platforms,p.x,p.y+1)||has(walls,p.x,p.y+1)||pieces.some(q=>q.id!==p.id&&q.x===p.x&&q.y===p.y+1);
-    if(!supported)errors.push("Piece "+p.id+" starts unsupported (floating).");
+    if(has(walls,p.x,p.y)||has(doors,p.x,p.y))errors.push("Piece "+p.id+" overlaps a solid tile.");
+    const supported=p.y===size-1||has(platforms,p.x,p.y+1)||has(walls,p.x,p.y+1)||has(doors,p.x,p.y+1)||pieces.some(q=>q.id!==p.id&&q.x===p.x&&q.y===p.y+1);
+    if(!supported&&!allowInitialDrop)errors.push("Piece "+p.id+" starts unsupported (floating).");
   }
   if(pieces.filter(p=>p.kind==="king"&&p.side==="enemy").length!==1)errors.push("Level must contain exactly one enemy king.");
   return errors;
