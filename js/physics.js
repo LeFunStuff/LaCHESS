@@ -101,15 +101,17 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
   return errors;
 }
 
-export function resolvePuzzleMechanics(level,pieces,state={},movedPiece=null) {
+export function resolvePuzzleMechanics(level,pieces,state={},movedPiece=null,fromPosition=null) {
   const collectedKeys=[...(state.collectedKeys||[])];
   const toggledSwitches=[...(state.toggledSwitches||[])];
+  // Keys are collected by occupying their square after a fall has resolved.
+  for(const key of level.keys||[]){
+    if(pieces.some(piece=>piece.x===key.x&&piece.y===key.y)&&!collectedKeys.includes(key.id))collectedKeys.push(key.id);
+  }
   if(movedPiece){
-    for(const key of level.keys||[]){
-      if(key.x===movedPiece.x&&key.y===movedPiece.y&&!collectedKeys.includes(key.id))collectedKeys.push(key.id);
-    }
     for(const sw of level.switches||[]){
-      if(sw.mode==="toggle"&&sw.x===movedPiece.x&&sw.y===movedPiece.y){
+      const entered=!fromPosition||(fromPosition.x!==sw.x||fromPosition.y!==sw.y);
+      if(sw.mode==="toggle"&&entered&&sw.x===movedPiece.x&&sw.y===movedPiece.y){
         if(toggledSwitches.includes(sw.id))toggledSwitches.splice(toggledSwitches.indexOf(sw.id),1);
         else toggledSwitches.push(sw.id);
       }
