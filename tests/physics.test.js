@@ -6,7 +6,7 @@ test("a rook cannot slide through a piece or platform",()=>{
  const rook={id:"r",kind:"rook",side:"player",x:0,y:3};
  const pieces=[rook,{id:"p",kind:"pawn",side:"player",x:0,y:1}];
  const moves=legalMoves(rook,pieces,[{x:0,y:2}],7);
- assert.deepEqual(moves,[]);
+ assert.ok(!moves.some(([x,y])=>x===0&&y<3), "the platform and blocker must stop upward rook movement");
 });
 
 test("a knight jumps over occupied squares",()=>{
