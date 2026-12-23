@@ -2977,14 +2977,14 @@ export const LEVELS = [
   },
   {
     "title": "The Brass Passage",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "One key opens a two-cell gate. The bishop blocks the lower approach. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
@@ -3031,7 +3031,7 @@ export const LEVELS = [
       },
       {
         "x": 0,
-        "y": 4
+        "y": 3
       }
     ],
     "walls": [
@@ -3040,59 +3040,59 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
       },
       {
         "x": 2,
         "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "keys": [
       {
         "id": "key-26",
         "x": 0,
-        "y": 3
+        "y": 2
       }
     ],
     "doors": [
@@ -3112,33 +3112,33 @@ export const LEVELS = [
   },
   {
     "title": "The Locked Rank",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The key is on a higher ledge. The rook must return to the lower lane after collecting it. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
-        "kind": "bishop",
-        "x": 1,
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -3165,7 +3165,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 5,
         "y": 4
       }
     ],
@@ -3175,35 +3179,39 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
+        "x": 4,
         "y": 4
       },
       {
@@ -3217,16 +3225,12 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-27",
-        "x": 0,
+        "x": 6,
         "y": 3
       }
     ],
@@ -3247,18 +3251,18 @@ export const LEVELS = [
   },
   {
     "title": "The Keeper's Detour",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The upper key and lower blocker force two different pieces to move. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
-        "kind": "rook",
+        "kind": "queen",
         "x": 0,
         "y": 5,
         "side": "player"
@@ -3310,52 +3314,52 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
       },
       {
         "x": 2,
         "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "keys": [
@@ -3382,33 +3386,33 @@ export const LEVELS = [
   },
   {
     "title": "The Split Corridor",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The sealed spine has no route around it; both gate cells open from one key. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
         "kind": "bishop",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -3435,8 +3439,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
-        "y": 4
+        "x": 6,
+        "y": 3
       }
     ],
     "walls": [
@@ -3445,35 +3449,39 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
+        "x": 4,
         "y": 4
       },
       {
@@ -3487,17 +3495,13 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-29",
-        "x": 0,
-        "y": 3
+        "x": 6,
+        "y": 2
       }
     ],
     "doors": [
@@ -3517,14 +3521,14 @@ export const LEVELS = [
   },
   {
     "title": "The Key and the Knight",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The rook can collect the key, but the helper must vacate the rank before the crossing. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
@@ -3535,7 +3539,7 @@ export const LEVELS = [
       },
       {
         "id": "helper",
-        "kind": "bishop",
+        "kind": "rook",
         "x": 1,
         "y": 5,
         "side": "player"
@@ -3572,6 +3576,10 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
       }
     ],
     "walls": [
@@ -3580,52 +3588,52 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
       },
       {
         "x": 2,
         "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "keys": [
@@ -3652,33 +3660,33 @@ export const LEVELS = [
   },
   {
     "title": "The Iron Seam",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "A full stone wall prevents a high detour. The key is the only way through. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
         "kind": "bishop",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -3705,7 +3713,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 6,
         "y": 4
       }
     ],
@@ -3715,35 +3723,39 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
+        "x": 4,
         "y": 4
       },
       {
@@ -3757,16 +3769,12 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-31",
-        "x": 0,
+        "x": 6,
         "y": 3
       }
     ],
@@ -3787,18 +3795,18 @@ export const LEVELS = [
   },
   {
     "title": "The Brass Stair",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The key rests on a one-way ledge; the helper's landing square is part of the route. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
-        "kind": "rook",
+        "kind": "queen",
         "x": 0,
         "y": 5,
         "side": "player"
@@ -3841,7 +3849,7 @@ export const LEVELS = [
       },
       {
         "x": 0,
-        "y": 4
+        "y": 3
       }
     ],
     "walls": [
@@ -3850,59 +3858,59 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
       },
       {
         "x": 2,
         "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "keys": [
       {
         "id": "key-32",
         "x": 0,
-        "y": 3
+        "y": 2
       }
     ],
     "doors": [
@@ -3922,33 +3930,33 @@ export const LEVELS = [
   },
   {
     "title": "The Narrow Crossing",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "Two gates share one key. The bishop must leave the rank before the rook can cross. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
-        "kind": "bishop",
-        "x": 1,
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -3975,7 +3983,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 5,
         "y": 4
       }
     ],
@@ -3985,35 +3997,39 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
+        "x": 4,
         "y": 4
       },
       {
@@ -4027,16 +4043,12 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-33",
-        "x": 0,
+        "x": 6,
         "y": 3
       }
     ],
@@ -4057,14 +4069,14 @@ export const LEVELS = [
   },
   {
     "title": "The Last Tumbler",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The key is above the starting square. The helper cannot collect it for you. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
@@ -4120,52 +4132,52 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
       },
       {
         "x": 2,
         "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
       }
     ],
     "keys": [
@@ -4192,33 +4204,33 @@ export const LEVELS = [
   },
   {
     "title": "The Vault Rank",
-    "tag": "KEYS / SOLID GATE",
+    "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key sits on the upper ledge. A two-cell stone spine seals the rank; both gates share one key. The bishop blocks the lower approach.",
-    "objective": "Collect the key, move the bishop off the rank, and cross both gates to capture the king.",
-    "hint": "The rook can reach the key by climbing its own file. The bishop must leave the fifth rank. Ledges catch falls; walls stop every slider.",
+    "description": "The final key passage tests the difference between a ledge and a solid wall. Green ledges catch falling pieces; the stone spine is a full wall.",
+    "objective": "Collect the key, move the helper off the rank, and capture the red king.",
+    "hint": "The key opens both gate cells. The helper must leave the fifth rank; then return the rook to the lower lane and cross.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "double-gate-key",
+    "mechanic": "key-gate",
     "pieces": [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "player"
       },
       {
         "id": "helper",
         "kind": "bishop",
-        "x": 1,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -4245,8 +4257,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
-        "y": 4
+        "x": 6,
+        "y": 3
       }
     ],
     "walls": [
@@ -4255,35 +4267,39 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
         "x": 4,
         "y": 0
       },
       {
-        "x": 3,
-        "y": 1
-      },
-      {
         "x": 4,
         "y": 1
-      },
-      {
-        "x": 3,
-        "y": 2
       },
       {
         "x": 4,
         "y": 2
       },
       {
-        "x": 3,
-        "y": 3
-      },
-      {
         "x": 4,
         "y": 3
       },
       {
-        "x": 3,
+        "x": 4,
         "y": 4
       },
       {
@@ -4297,17 +4313,13 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 6
-      },
-      {
-        "x": 2,
-        "y": 4
       }
     ],
     "keys": [
       {
         "id": "key-35",
-        "x": 0,
-        "y": 3
+        "x": 6,
+        "y": 2
       }
     ],
     "doors": [
