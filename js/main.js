@@ -32,6 +32,7 @@ let legal = [];
 let history = [];
 let moves = 0;
 let animation = null;
+let pendingPromotionId = null;
 let busy = false;
 let solved = new Set(JSON.parse(localStorage.getItem("lachess-cleared") || "[]"));
 let toastTimer = 0;
@@ -105,6 +106,8 @@ function startLevel(index) {
     return;
   }
   selected = null;
+  pendingPromotionId = null;
+  $("promotionOverlay").classList.remove("show");
   legal = [];
   history = [];
   moves = 0;
@@ -157,9 +160,8 @@ function updatePuzzleMechanics(movedPiece) {
   }).map(door=>door.id);
   // Pawn reaching its promotion rank becomes the configured piece (queen by default).
   if (movedPiece.kind==="pawn" && movedPiece.side==="player" && movedPiece.y===0) {
-    movedPiece.kind=LEVELS[levelIndex].promotion || "queen";
+    pendingPromotionId=movedPiece.id;
     tone(920,0.16,0.045);
-    showToast("PAWN PROMOTED: "+movedPiece.kind.toUpperCase());
   }
 }
 
@@ -226,6 +228,10 @@ function animateMove(now) {
     animation = null;
     busy = false;
     draw();
+    if (pendingPromotionId) {
+      $("promotionOverlay").classList.add("show");
+      return;
+    }
     if (pieces.some(p => p.side === "enemy" && p.kind === "king")) {
       showToast("Pieces settled. Your move.");
     } else {
@@ -530,6 +536,23 @@ document.addEventListener("keydown",event => {
     else if (screen === "gameScreen") showScreen("selectScreen");
     else showScreen("menuScreen");
   }
+});
+
+document.querySelectorAll("[data-promote]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    if(!pendingPromotionId)return;
+    const piece=pieces.find(p=>p.id===pendingPromotionId);
+    if(!piece)return;
+    const choices=LEVELS[levelIndex].promotionChoices||["queen","rook","bishop","knight"];
+    const choice=button.dataset.promote;
+    if(!choices.includes(choice))return;
+    piece.kind=choice;
+    pendingPromotionId=null;
+    $("promotionOverlay").classList.remove("show");
+    showToast("PROMOTED TO "+choice.toUpperCase());
+    draw();
+    if(!pieces.some(p=>p.side==="enemy"&&p.kind==="king"))completeLevel();
+  });
 });
 
 renderLevels();
