@@ -15,14 +15,14 @@ test("a knight jumps over occupied squares",()=>{
  assert.ok(legalMoves(knight,pieces,[],7).some(([x,y])=>x===3&&y===4));
 });
 
-test("removing a support makes every unsupported stack member fall",()=>{
+test("capturing a support makes the piece above it fall onto the next surface",()=>{
  const pieces=[
   {id:"top",kind:"knight",side:"player",x:2,y:2},
-  {id:"bottom",kind:"rook",side:"player",x:2,y:3}
+  {id:"support",kind:"pawn",side:"enemy",x:2,y:3}
  ];
- const settled=settleAllPieces(pieces,[],7);
- assert.equal(settled.find(p=>p.id==="bottom").y,6);
- assert.equal(settled.find(p=>p.id==="top").y,5);
+ const afterCapture=pieces.filter(piece=>piece.id!=="support");
+ const settled=settleAllPieces(afterCapture,[{x:2,y:5}],7);
+ assert.equal(settled.find(piece=>piece.id==="top").y,4);
 });
 
 test("platforms catch pieces and preserve vertical order",()=>{
