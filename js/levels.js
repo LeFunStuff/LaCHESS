@@ -4741,7 +4741,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "Four pressure plates and a key must be dealt with before the double gate opens. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -4786,13 +4786,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -4851,6 +4844,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -4981,7 +4978,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "A key carrier, four switch runners and a bishop all have distinct jobs. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -5026,13 +5023,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -5091,6 +5081,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -5221,7 +5215,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "The gate needs every signal and the key. A partial circuit is useless. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -5266,13 +5260,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -5331,6 +5318,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -5461,7 +5452,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "One knight must collect the key and then reach a separate plate. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -5506,13 +5497,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -5571,6 +5555,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -5701,7 +5689,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "The bishop is a deliberate blocker; the pawn's first move clears the final lane. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -5746,13 +5734,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -5811,6 +5792,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -5941,7 +5926,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "The pawn must advance twice in one move, then move once per turn while the circuit is built. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -5986,13 +5971,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -6051,6 +6029,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -6181,7 +6163,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "A key, four held plates and a double-width gate guard the king. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -6226,13 +6208,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -6291,6 +6266,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -6421,7 +6400,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "There is no route around the wall. Every plate must remain occupied. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -6466,13 +6445,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -6531,6 +6503,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -6661,7 +6637,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "Seven pieces, a key, four plates and two gates. Plan the order before moving. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -6706,13 +6682,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -6771,6 +6740,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
@@ -6901,7 +6874,7 @@ export const LEVELS = [
     "mission": "Complete the master circuit",
     "description": "The campaign's final test combines the key, multi-switch logic, pawn movement and a double gate. The centre is a two-cell solid wall except for the paired gates.",
     "objective": "Collect the key, occupy all four plates, clear the bishop, and capture the red king.",
-    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The pawn's first double-step clears the last blocker.",
+    "hint": "The knights reach the plates. One knight must collect the key before moving to its second plate. Move the bishop off the rank. The bishop must leave the rank before the rook can cross.",
     "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
@@ -6946,13 +6919,6 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 4,
         "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 5,
-        "y": 4,
         "side": "player"
       },
       {
@@ -7011,6 +6977,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 1,
+        "y": 2
       }
     ],
     "walls": [
