@@ -27,6 +27,7 @@ let switches = [];
 let collectedKeys = [];
 let openDoors = [];
 let toggledSwitches = [];
+let activeWallGroups = [];
 let selected = null;
 let legal = [];
 let history = [];
