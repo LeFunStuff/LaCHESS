@@ -11,3 +11,14 @@
 @media(max-width:950px){#menuScreen.active{grid-template-columns:1fr;gap:25px}.menu-copy h1{font-size:clamp(55px,11vw,88px)}.hero-board{height:390px;min-height:0}.game-layout{grid-template-columns:minmax(0,1fr) 230px;gap:12px}.mission-panel{padding:14px}.level-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.topbar{height:60px;padding:0 12px}.top-right{font-size:8px;gap:6px}.screen{min-height:calc(100vh - 60px);padding:18px 10px}.menu-copy h1{margin:16px 0}.menu-copy>p{font-size:13px}.menu-foot{margin-top:30px}.hero-board{height:285px;border-width:5px}.hero-platform{height:34px;border-width:5px}.level-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.level-card{min-height:105px;padding:11px}.level-card h3{font-size:14px;margin-top:13px}.game-head{gap:10px;flex-wrap:wrap;margin-bottom:10px}.game-title{min-width:120px}.game-title h2{font-size:21px}.game-meta{margin-left:auto}.game-meta span{padding:6px}.game-layout{display:flex;flex-direction:column;gap:13px}.board-wrap{width:100%;padding:6px;border-width:4px}.mission-panel{width:100%;min-height:0;padding:15px}.board-controls{gap:5px}.control-btn{padding:8px 7px;font-size:8px}.mission-footer{margin-top:14px}.section-head .kicker{margin-top:20px}.select-bottom{font-size:9px}.progress-track{width:34vw}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.promotion-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:#101a20d9;backdrop-filter:blur(7px);padding:18px}
+.promotion-overlay.show{display:flex}
+.promotion-card{width:min(460px,100%);padding:28px;background:#f0dfbc;border:5px solid #493522;box-shadow:0 18px 70px #0008;text-align:center;color:#2d261e}
+.promotion-card h2{font-size:clamp(25px,5vw,36px);margin:10px 0}
+.promotion-card p{margin:0 0 20px;color:#5d503e}
+.promotion-options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.promotion-options button{border:2px solid #6b5437;background:#d9c29a;padding:12px 4px;font-size:34px;color:#24313b;cursor:pointer}
+.promotion-options button:hover,.promotion-options button:focus{background:#b9d7b0;outline:3px solid #317c43}
+.promotion-options small{display:block;font:600 9px "DM Mono",monospace;letter-spacing:1px;margin-top:5px}
+@media(max-width:420px){.promotion-options{gap:5px}.promotion-options button{font-size:28px;padding:9px 2px}}
