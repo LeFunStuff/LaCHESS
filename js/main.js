@@ -1,5 +1,5 @@
 import { LEVELS } from "./levels.js";
-import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel } from "./physics.js";
+import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const canvas = $("board");
@@ -135,34 +135,13 @@ function movesFor(piece) {
 }
 
 function updatePuzzleMechanics(movedPiece) {
-  // Keys are collected by landing on their square and permanently open matching gates.
-  for (const key of keys) {
-    if (key.x===movedPiece.x && key.y===movedPiece.y && !collectedKeys.includes(key.id)) {
-      collectedKeys.push(key.id);
-      tone(780,0.12,0.04);
-      showToast("KEY ACQUIRED");
-    }
-  }
-  for (const sw of switches) {
-    if (sw.mode==="toggle" && sw.x===movedPiece.x && sw.y===movedPiece.y) {
-      if (!toggledSwitches.includes(sw.id)) toggledSwitches.push(sw.id);
-      else toggledSwitches=toggledSwitches.filter(id=>id!==sw.id);
-    }
-  }
-  const heldSwitches=switches.filter(s=>s.mode!=="toggle"&&pieces.some(p=>p.x===s.x&&p.y===s.y)).map(s=>s.id);
-  const activeSwitches=[...new Set([...toggledSwitches,...heldSwitches])];
-  openDoors=doors.filter(door=>{
-    const neededKeys=door.requiresKeys || (door.keyId?[door.keyId]:[]);
-    const neededSwitches=door.requiresSwitches || [];
-    const keysReady=neededKeys.every(id=>collectedKeys.includes(id));
-    const switchesReady=neededSwitches.every(id=>activeSwitches.includes(id));
-    return (neededKeys.length+neededSwitches.length)>0 && keysReady && switchesReady;
-  }).map(door=>door.id);
-  // Pawn reaching its promotion rank becomes the configured piece (queen by default).
-  if (movedPiece.kind==="pawn" && movedPiece.side==="player" && movedPiece.y===0) {
-    pendingPromotionId=movedPiece.id;
-    tone(920,0.16,0.045);
-  }
+  const beforeKeys=collectedKeys.length;
+  const state=resolvePuzzleMechanics(LEVELS[levelIndex],pieces,{collectedKeys,toggledSwitches},movedPiece);
+  collectedKeys=state.collectedKeys;
+  toggledSwitches=state.toggledSwitches;
+  openDoors=state.openDoors;
+  if(collectedKeys.length>beforeKeys){tone(780,0.12,0.04);showToast("KEY ACQUIRED");}
+  if(state.promotedPieceId){pendingPromotionId=state.promotedPieceId;tone(920,0.16,0.045);}
 }
 
 function saveSnapshot() {
@@ -184,8 +163,7 @@ function doMove(piece,x,y) {
   mover.x = x;
   mover.y = y;
 
-  // Gravity is a board-wide rule: removing a support can make several pieces fall.
-  // Resolve every column bottom-up, preserving vertical order and preventing overlap.
+  // Only the moved piece falls; stationary pieces remain fixed and can be used as supports.
   mover.hasMoved = true;
   const settledMover = settleMovedPiece(mover, pieces, platforms, SIZE, walls, doors, openDoors);
   mover.x = settledMover.x;
