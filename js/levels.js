@@ -1,50 +1,336 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, purple triggers, keys, switches and player-chosen promotion.
+// Checkfall campaign: authored stages with distinct tactical ideas and only purposeful pieces.
 export const LEVELS = [
   {
-    "title": "The First Barricade",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
+    "title": "The Open File",
+    "tag": "FOUNDATIONS / ROOK",
+    "mission": "Find the clean line",
+    "description": "A rook has the file. The king is not on it yet. Use the open floor to reposition, then take the king.",
+    "objective": "Capture the red king.",
+    "hint": "Rooks travel in straight lines. The shortest route is not always the line you start on.",
+    "par": 2,
+    "mode": "chess",
+    "mechanic": "rook-line",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": []
+  },
+  {
+    "title": "Diagonal Thinking",
+    "tag": "FOUNDATIONS / BISHOP",
+    "mission": "Read the diagonals",
+    "description": "A bishop controls the slanted lanes. One stone interrupts the obvious route.",
+    "objective": "Capture the red king.",
+    "hint": "A bishop never changes colour squares. Look for a clear diagonal.",
+    "par": 3,
+    "mode": "chess",
+    "mechanic": "bishop-line",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "bishop",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 2,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "Knight's First Leap",
+    "tag": "FOUNDATIONS / KNIGHT",
+    "mission": "Jump the gap",
+    "description": "The knight ignores intervening pieces and walls. Its landing square still matters.",
+    "objective": "Capture the red king.",
+    "hint": "Count the L-shapes from the destination, not from the path.",
+    "par": 2,
+    "mode": "chess",
+    "mechanic": "knight-jump",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "Two Ways Through",
+    "tag": "FOUNDATIONS / QUEEN",
+    "mission": "Choose your line",
+    "description": "The queen can use both ranks and diagonals. A single wall changes which line is safe.",
+    "objective": "Capture the red king.",
+    "hint": "The queen combines rook and bishop movement. Do not waste a move crossing the same lane twice.",
+    "par": 3,
+    "mode": "chess",
+    "mechanic": "queen-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "queen",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "One Square at a Time",
+    "tag": "FOUNDATIONS / KING",
+    "mission": "A king's reach",
+    "description": "The king moves one square in any direction. Use the ledges to keep the route grounded.",
+    "objective": "Capture the red king.",
+    "hint": "Think in adjacent squares. A king cannot make a long jump.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "king-steps",
     "pieces": [
       {
         "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "rook",
+        "kind": "king",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
+        "id": "king",
+        "kind": "king",
+        "x": 5,
         "y": 5,
         "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "Pawn's Promise",
+    "tag": "FOUNDATIONS / PAWN",
+    "mission": "Advance with purpose",
+    "description": "A pawn only advances forward. The first move can be two squares, but a wall can stop it.",
+    "objective": "Promote the pawn, then capture the red king.",
+    "hint": "The pawn's double-step is available only before its first move.",
+    "par": 5,
+    "mode": "chess",
+    "mechanic": "pawn-advance",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "pawn",
+        "x": 0,
+        "y": 5,
+        "side": "player"
       },
       {
         "id": "king",
@@ -68,6 +354,14 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
         "x": 5,
         "y": 6
       },
@@ -78,57 +372,21 @@ export const LEVELS = [
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
+        "y": 5
       }
     ]
   },
   {
-    "title": "Three Pieces Deep",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
+    "title": "Blocked File",
+    "tag": "TACTICS / ROOK + WALL",
+    "mission": "Break the line",
+    "description": "The central stone blocks the rook's file. Find a way to approach the target from the other side.",
+    "objective": "Capture the red king.",
+    "hint": "A wall blocks sliding movement, but not a knight's jump.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "blocked-file",
     "pieces": [
       {
         "id": "hero",
@@ -136,34 +394,6 @@ export const LEVELS = [
         "x": 0,
         "y": 5,
         "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
       },
       {
         "id": "king",
@@ -187,6 +417,14 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
         "x": 5,
         "y": 6
       },
@@ -197,90 +435,45 @@ export const LEVELS = [
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
+        "x": 2,
+        "y": 5
       },
       {
-        "x": 1,
-        "y": 4
+        "x": 4,
+        "y": 5
       },
       {
         "x": 2,
         "y": 4
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
       }
     ]
   },
   {
-    "title": "The Bishop's Exit",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
+    "title": "The Sacrifice",
+    "tag": "TACTICS / CAPTURE",
+    "mission": "Trade to pass",
+    "description": "An enemy guard occupies the only useful landing square. Remove it before the king can be reached.",
+    "objective": "Capture the guard, then the red king.",
+    "hint": "Captures are moves. Removing a guard can open a whole rank.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "guard-capture",
     "pieces": [
       {
         "id": "hero",
-        "kind": "rook",
+        "kind": "queen",
         "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-a",
+        "id": "guard",
         "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
         "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
         "y": 5,
         "side": "enemy"
       },
@@ -306,6 +499,14 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
         "x": 5,
         "y": 6
       },
@@ -316,217 +517,112 @@ export const LEVELS = [
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
       }
     ]
   },
   {
-    "title": "The Knight's Detour",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
+    "title": "High Ground",
+    "tag": "TACTICS / LEDGES",
+    "mission": "Use the ledge",
+    "description": "A short ledge catches a falling piece above the floor. Use the height to create a diagonal.",
+    "objective": "Capture the red king.",
+    "hint": "Ledges catch falls; they do not block chess movement.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "high-ground",
     "pieces": [
       {
         "id": "hero",
-        "kind": "rook",
+        "kind": "bishop",
         "x": 0,
-        "y": 5,
+        "y": 4,
         "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
-        "y": 5,
+        "x": 5,
+        "y": 2,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
         "x": 0,
-        "y": 6
+        "y": 5
       },
       {
         "x": 1,
-        "y": 6
+        "y": 5
       },
       {
         "x": 2,
-        "y": 6
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
       },
       {
         "x": 5,
-        "y": 6
+        "y": 5
       },
       {
         "x": 6,
-        "y": 6
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
         "y": 3
       }
     ]
   },
   {
-    "title": "The Lower Wall",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
+    "title": "Checkfall",
+    "tag": "TACTICS / MIXED ROUTE",
+    "mission": "Make gravity work",
+    "description": "A narrow arrangement of ledges and stone makes the landing square as important as the move.",
+    "objective": "Capture the red king.",
+    "hint": "Plan where the piece will land after gravity resolves.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "gravity-route",
     "pieces": [
       {
         "id": "hero",
-        "kind": "rook",
+        "kind": "knight",
         "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-a",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
+        "id": "guard",
         "kind": "bishop",
         "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
-        "y": 5,
+        "x": 5,
+        "y": 4,
         "side": "enemy"
       }
     ],
@@ -544,649 +640,34 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
         "x": 5,
         "y": 6
       },
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 5,
+        "y": 5
       }
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
         "x": 2,
         "y": 4
       },
       {
-        "x": 3,
-        "y": 4
-      },
-      {
         "x": 4,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Narrow Escape",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Double Jump",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Blind Corner",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Long Corridor",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Rook's Patience",
-    "tag": "FOUNDATIONS / BLOCKED RANK",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
       }
     ]
   },
