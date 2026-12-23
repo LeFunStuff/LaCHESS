@@ -1,37 +1,30 @@
-# LaCHESS — Checkfall
+# LaCHESS
 
-**Checkfall** is the first playable mode in LaCHESS: a browser-based chess-puzzle adventure built for GitHub Pages.
+LaCHESS is a browser-based chess arcade. **Checkfall** is the first game mode: a chess-piece puzzle platformer with gravity, platforming and laser-reflection challenges.
 
-## Play
+## Checkfall campaign
 
-Once GitHub Pages is enabled, the game is published at:
-
-https://lefunstuff.github.io/LaCHESS/
-
-## Chapter 01: Checkfall
-
-Eight handcrafted puzzles introduce the game in two acts:
-
-- **Puzzles 1–5 — Chessformer-inspired movement puzzles.** Learn rook, knight, bishop and queen movement, then solve a tactical blocker puzzle. Pieces fall under gravity after moving and can be supported by stone ledges or other pieces.
-- **Puzzles 6–8 — Laser puzzles.** Rotate mirrors to redirect a beam and strike the opposing king.
-
-Features:
-- Canvas-rendered playfield with responsive desktop and mobile controls.\n- Animated movement, eased falling, landing squash, impact particles and camera shake.
-- Click/tap controls; no keyboard required.
-- Legal chess movement with selectable destinations and landing markers.
-- Animated grid-based gravity, landing, piece stacking and platform collision.
-- Laser reflection, mirror rotation and beam tracing.
-- Undo, restart, hints, move/par tracking and puzzle completion.
-- Local progress saved in the browser.
+- Main menu and campaign level select.
+- Eight stages with sequential unlocking and locally saved progress.
+- The first five stages introduce chess movement, blockers and gravity; the final three introduce laser emitters and rotatable mirrors.
+- Original SVG chess-piece artwork, responsive canvas board and custom interface.
+- Undo, restart, hints, move feedback and puzzle completion.
+- Keyboard shortcuts: U to undo, R to restart, Escape to return to level select.
 
 ## Run locally
 
-No build step or dependencies are required. Open `index.html` in a modern browser, or serve the folder with any static web server.
+Serve this folder with any static web server. The project uses native browser JavaScript modules and has no build step or runtime dependencies.
 
-## GitHub Pages
+## Structure
 
-The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The workflow publishes the site on pushes to `main`.
+- index.html — application shell and screens
+- style.css — responsive visual design
+- js/main.js — game state, rules, rendering, input and progression
+- js/levels.js — authored campaign data
+- assets/pieces/ — original vector chess-piece artwork
 
-## Design notes
+## Deployment
 
-The game takes broad inspiration from grid-based chess puzzle platformers and laser-reflection board games. It uses original level layouts, interface design, copy and implementation; it does not include third-party game assets.
+The `.github/workflows/pages.yml` workflow deploys the repository to GitHub Pages on pushes to `main`. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** if it is not already configured.
+
+The game takes broad inspiration from chess puzzle platformers and laser-reflection games. It uses original code, layouts, interface design and artwork rather than copying proprietary game assets.
