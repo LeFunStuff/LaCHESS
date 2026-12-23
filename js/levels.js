@@ -2246,14 +2246,14 @@ export const LEVELS = [
   },
   {
     "title": "Purple Release",
-    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "tag": "PURPLE TRIGGERS / STACKING",
     "mission": "Release the sealed crossing",
-    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
-    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
-    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
+    "description": "A purple trigger switches the central wall off. Two bishops block the lower lane; one must become a support under the enemy rook while the other leaves the rank.",
+    "objective": "Activate the trigger, clear both bishops, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. Move the bishop nearest the enemy rook onto the bottom shelf; the rook will land on it after the capture.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "purple-trigger",
+    "mechanic": "purple-trigger-stack",
     "pieces": [
       {
         "id": "hero",
@@ -2270,9 +2270,16 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "bishop",
+        "id": "bishop-a",
         "kind": "bishop",
         "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop-b",
+        "kind": "bishop",
+        "x": 4,
         "y": 5,
         "side": "player"
       },
@@ -2323,15 +2330,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
-        "y": 0
-      },
-      {
         "x": 3,
-        "y": 1
-      },
-      {
-        "x": 4,
         "y": 1
       },
       {
@@ -2339,28 +2338,20 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
-        "y": 2
-      },
-      {
         "x": 3,
         "y": 3
       },
       {
-        "x": 4,
-        "y": 3
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
         "y": 4
       },
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 4
       },
       {
         "x": 4,
@@ -2372,14 +2363,8 @@ export const LEVELS = [
     ],
     "toggleWalls": [
       {
-        "id": "purple-a",
+        "id": "purple-gate",
         "x": 3,
-        "y": 5,
-        "group": "purple"
-      },
-      {
-        "id": "purple-b",
-        "x": 4,
         "y": 5,
         "group": "purple"
       }
@@ -2395,14 +2380,14 @@ export const LEVELS = [
   },
   {
     "title": "The Reversed Trigger",
-    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "tag": "PURPLE TRIGGERS / STACKING",
     "mission": "Release the sealed crossing",
-    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
-    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
-    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
+    "description": "A purple trigger switches the central wall off. Two bishops block the lower lane; one must become a support under the enemy rook while the other leaves the rank.",
+    "objective": "Activate the trigger, clear both bishops, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. Move the bishop nearest the enemy rook onto the bottom shelf; the rook will land on it after the capture.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "purple-trigger",
+    "mechanic": "purple-trigger-stack",
     "pieces": [
       {
         "id": "hero",
@@ -2414,14 +2399,21 @@ export const LEVELS = [
       {
         "id": "trigger-knight",
         "kind": "knight",
-        "x": 6,
-        "y": 4,
+        "x": 5,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "bishop",
+        "id": "bishop-a",
         "kind": "bishop",
-        "x": 5,
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop-b",
+        "kind": "bishop",
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -2450,10 +2442,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -2462,8 +2450,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 5,
-        "y": 3
+        "x": 6,
+        "y": 4
       }
     ],
     "walls": [
@@ -2472,15 +2460,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
-        "y": 0
-      },
-      {
         "x": 3,
-        "y": 1
-      },
-      {
-        "x": 4,
         "y": 1
       },
       {
@@ -2488,23 +2468,11 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
-        "y": 2
-      },
-      {
         "x": 3,
         "y": 3
       },
       {
-        "x": 4,
-        "y": 3
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
         "y": 4
       },
       {
@@ -2512,7 +2480,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 6
       }
     ],
@@ -2521,14 +2493,8 @@ export const LEVELS = [
     ],
     "toggleWalls": [
       {
-        "id": "purple-a",
+        "id": "purple-gate",
         "x": 3,
-        "y": 5,
-        "group": "purple"
-      },
-      {
-        "id": "purple-b",
-        "x": 4,
         "y": 5,
         "group": "purple"
       }
@@ -2536,22 +2502,22 @@ export const LEVELS = [
     "triggers": [
       {
         "id": "trigger",
-        "x": 5,
-        "y": 2,
+        "x": 6,
+        "y": 3,
         "group": "purple"
       }
     ]
   },
   {
     "title": "The Upper Trigger",
-    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "tag": "PURPLE TRIGGERS / STACKING",
     "mission": "Release the sealed crossing",
-    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
-    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
-    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
+    "description": "A purple trigger switches the central wall off. Two bishops block the lower lane; one must become a support under the enemy rook while the other leaves the rank.",
+    "objective": "Activate the trigger, clear both bishops, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. Move the bishop nearest the enemy rook onto the bottom shelf; the rook will land on it after the capture.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "purple-trigger",
+    "mechanic": "purple-trigger-stack",
     "pieces": [
       {
         "id": "hero",
@@ -2568,9 +2534,16 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "bishop",
+        "id": "bishop-a",
         "kind": "bishop",
         "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop-b",
+        "kind": "bishop",
+        "x": 4,
         "y": 5,
         "side": "player"
       },
@@ -2625,15 +2598,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
-        "y": 0
-      },
-      {
         "x": 3,
-        "y": 1
-      },
-      {
-        "x": 4,
         "y": 1
       },
       {
@@ -2641,28 +2606,20 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
-        "y": 2
-      },
-      {
         "x": 3,
         "y": 3
       },
       {
-        "x": 4,
-        "y": 3
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
         "y": 4
       },
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 4
       },
       {
         "x": 4,
@@ -2674,14 +2631,8 @@ export const LEVELS = [
     ],
     "toggleWalls": [
       {
-        "id": "purple-a",
+        "id": "purple-gate",
         "x": 3,
-        "y": 5,
-        "group": "purple"
-      },
-      {
-        "id": "purple-b",
-        "x": 4,
         "y": 5,
         "group": "purple"
       }
@@ -2697,14 +2648,14 @@ export const LEVELS = [
   },
   {
     "title": "Purple Staircase",
-    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "tag": "PURPLE TRIGGERS / STACKING",
     "mission": "Release the sealed crossing",
-    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
-    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
-    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
+    "description": "A purple trigger switches the central wall off. Two bishops block the lower lane; one must become a support under the enemy rook while the other leaves the rank.",
+    "objective": "Activate the trigger, clear both bishops, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. Move the bishop nearest the enemy rook onto the bottom shelf; the rook will land on it after the capture.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "purple-trigger",
+    "mechanic": "purple-trigger-stack",
     "pieces": [
       {
         "id": "hero",
@@ -2716,14 +2667,21 @@ export const LEVELS = [
       {
         "id": "trigger-knight",
         "kind": "knight",
-        "x": 6,
+        "x": 5,
         "y": 4,
         "side": "player"
       },
       {
-        "id": "bishop",
+        "id": "bishop-a",
         "kind": "bishop",
-        "x": 5,
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop-b",
+        "kind": "bishop",
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -2749,10 +2707,6 @@ export const LEVELS = [
       },
       {
         "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
         "y": 6
       },
       {
@@ -2770,10 +2724,6 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 5
-      },
-      {
-        "x": 5,
-        "y": 3
       }
     ],
     "walls": [
@@ -2782,15 +2732,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
-        "y": 0
-      },
-      {
         "x": 3,
-        "y": 1
-      },
-      {
-        "x": 4,
         "y": 1
       },
       {
@@ -2798,23 +2740,11 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
-        "y": 2
-      },
-      {
         "x": 3,
         "y": 3
       },
       {
-        "x": 4,
-        "y": 3
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
         "y": 4
       },
       {
@@ -2822,7 +2752,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 2,
         "y": 6
       }
     ],
@@ -2831,14 +2765,8 @@ export const LEVELS = [
     ],
     "toggleWalls": [
       {
-        "id": "purple-a",
+        "id": "purple-gate",
         "x": 3,
-        "y": 5,
-        "group": "purple"
-      },
-      {
-        "id": "purple-b",
-        "x": 4,
         "y": 5,
         "group": "purple"
       }
@@ -2846,7 +2774,7 @@ export const LEVELS = [
     "triggers": [
       {
         "id": "trigger",
-        "x": 5,
+        "x": 6,
         "y": 2,
         "group": "purple"
       }
@@ -2854,14 +2782,14 @@ export const LEVELS = [
   },
   {
     "title": "The Split Trigger",
-    "tag": "PURPLE TRIGGERS / SOLID WALLS",
+    "tag": "PURPLE TRIGGERS / STACKING",
     "mission": "Release the sealed crossing",
-    "description": "A purple trigger toggles a pair of full wall blocks. Activate it before sending the rook across; the bishop still blocks the rank.",
-    "objective": "Toggle off the purple wall, clear the bishop, capture the enemy rook, then take the king.",
-    "hint": "The knight reaches the trigger with an L-jump. The trigger changes the two purple wall cells; the bishop must also leave the fifth rank.",
+    "description": "A purple trigger switches the central wall off. Two bishops block the lower lane; one must become a support under the enemy rook while the other leaves the rank.",
+    "objective": "Activate the trigger, clear both bishops, capture the enemy rook, then take the king.",
+    "hint": "The knight reaches the trigger with an L-jump. Move the bishop nearest the enemy rook onto the bottom shelf; the rook will land on it after the capture.",
     "par": 5,
     "mode": "chess",
-    "mechanic": "purple-trigger",
+    "mechanic": "purple-trigger-stack",
     "pieces": [
       {
         "id": "hero",
@@ -2878,9 +2806,16 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "bishop",
+        "id": "bishop-a",
         "kind": "bishop",
         "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop-b",
+        "kind": "bishop",
+        "x": 4,
         "y": 5,
         "side": "player"
       },
@@ -2931,15 +2866,7 @@ export const LEVELS = [
         "y": 0
       },
       {
-        "x": 4,
-        "y": 0
-      },
-      {
         "x": 3,
-        "y": 1
-      },
-      {
-        "x": 4,
         "y": 1
       },
       {
@@ -2947,28 +2874,20 @@ export const LEVELS = [
         "y": 2
       },
       {
-        "x": 4,
-        "y": 2
-      },
-      {
         "x": 3,
         "y": 3
       },
       {
-        "x": 4,
-        "y": 3
-      },
-      {
         "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
         "y": 4
       },
       {
         "x": 3,
         "y": 6
+      },
+      {
+        "x": 4,
+        "y": 4
       },
       {
         "x": 4,
@@ -2980,14 +2899,8 @@ export const LEVELS = [
     ],
     "toggleWalls": [
       {
-        "id": "purple-a",
+        "id": "purple-gate",
         "x": 3,
-        "y": 5,
-        "group": "purple"
-      },
-      {
-        "id": "purple-b",
-        "x": 4,
         "y": 5,
         "group": "purple"
       }
