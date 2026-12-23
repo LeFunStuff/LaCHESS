@@ -195,9 +195,9 @@ export const LEVELS = [
     "title": "Two Ways Through",
     "tag": "FOUNDATIONS / QUEEN",
     "mission": "Choose your line",
-    "description": "The queen's file is sealed by a single stone. The upper ledge opens a diagonal approach that a rook could not use.",
+    "description": "The king waits above the floor. The queen can take the long rank first, then turn upward for the capture. A stone closes the tempting diagonal shortcut.",
     "objective": "Capture the red king.",
-    "hint": "Use the queen's diagonal movement to get above the stone, then line up with the king.",
+    "hint": "Use the queen's rook-like movement to reach the king's file, then move vertically to capture.",
     "par": 3,
     "mode": "chess",
     "mechanic": "queen-route",
@@ -213,7 +213,7 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
-        "y": 5,
+        "y": 3,
         "side": "enemy"
       }
     ],
@@ -247,14 +247,14 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
+        "x": 6,
         "y": 4
       }
     ],
     "walls": [
       {
         "x": 3,
-        "y": 5
+        "y": 4
       }
     ]
   },
