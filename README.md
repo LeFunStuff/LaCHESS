@@ -37,7 +37,7 @@ The deterministic rules live in `js/physics.js`, separate from rendering and inp
 - only the moved piece falls;
 - pawn first moves, keys, multi-switch gates, purple triggers and promotion state;
 - stages 1–50 have a verified solution of at least four moves under the same movement and gravity rules used in gameplay;
-- stages 51–60 each have a checked seven-move solution certificate.
+- both master-circuit orientations have a verified shortest solution of exactly seven moves, with certificates for all ten stages.
 
 Run the regression suite with `npm test`. GitHub Actions runs it on pushes and pull requests. Automated solving is useful for catching accidental shortcuts, but it does **not** replace human browser playtesting, touch-device testing or a proper difficulty review. The campaign still needs hands-on playtesting and tuning.
 
