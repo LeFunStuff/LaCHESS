@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 stages with one-way ledges, solid walls, keys, multi-switch gates and pawn promotion.
+// Checkfall campaign: 60 stages with one-way ledges, solid walls, keys, multi-switch gates and player-chosen pawn promotion.
 export const LEVELS = [
   {
     "title": "Straight Ahead",
@@ -4115,7 +4115,6 @@ export const LEVELS = [
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
-    "promotion": "queen",
     "pieces": [
       {
         "id": "pawn",
@@ -4229,6 +4228,12 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-46"
       }
+    ],
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
     ]
   },
   {
@@ -4241,7 +4246,6 @@ export const LEVELS = [
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
-    "promotion": "rook",
     "pieces": [
       {
         "id": "pawn",
@@ -4355,6 +4359,12 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-47"
       }
+    ],
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
     ]
   },
   {
@@ -4367,7 +4377,6 @@ export const LEVELS = [
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
-    "promotion": "queen",
     "pieces": [
       {
         "id": "pawn",
@@ -4481,6 +4490,12 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-48"
       }
+    ],
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
     ]
   },
   {
@@ -4493,7 +4508,6 @@ export const LEVELS = [
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
-    "promotion": "rook",
     "pieces": [
       {
         "id": "pawn",
@@ -4607,6 +4621,12 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-49"
       }
+    ],
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
     ]
   },
   {
@@ -4619,7 +4639,6 @@ export const LEVELS = [
     "par": 6,
     "mode": "chess",
     "mechanic": "promotion-gate",
-    "promotion": "queen",
     "pieces": [
       {
         "id": "pawn",
@@ -4733,6 +4752,12 @@ export const LEVELS = [
         "y": 0,
         "keyId": "crown-key-50"
       }
+    ],
+    "promotionChoices": [
+      "queen",
+      "rook",
+      "bishop",
+      "knight"
     ]
   },
   {
