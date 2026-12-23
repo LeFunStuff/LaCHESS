@@ -5042,14 +5042,14 @@ export const LEVELS = [
   },
   {
     "title": "Latch and Release",
-    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
-    "mission": "Latch the gates open",
-    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
-    "objective": "Toggle both plates, clear both blockers, and capture the king.",
-    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
-    "par": 5,
+    "tag": "TOGGLE SWITCHES / DOUBLE CAPTURE",
+    "mission": "Latch both gates open",
+    "description": "Two toggle plates latch the double gate open. An enemy rook then blocks the king's file, so the final route requires two captures.",
+    "objective": "Activate both toggles, capture the enemy rook, then capture the king.",
+    "hint": "The knights can reach the two left/right plates. Once both toggles are active, the rook crosses the two-cell gate and must take the enemy rook before the king.",
+    "par": 4,
     "mode": "chess",
-    "mechanic": "toggle-gate",
+    "mechanic": "toggle-double-capture",
     "pieces": [
       {
         "id": "hero",
@@ -5059,32 +5059,25 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "left-knight",
+        "id": "knight-a",
         "kind": "knight",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "bishop",
-        "kind": "bishop",
+        "id": "knight-b",
+        "kind": "knight",
         "x": 2,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 4,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "right-knight",
-        "kind": "knight",
+        "id": "enemy-rook",
+        "kind": "rook",
         "x": 5,
         "y": 5,
-        "side": "player"
+        "side": "enemy"
       },
       {
         "id": "king",
@@ -5108,10 +5101,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5124,16 +5113,8 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 1,
-        "y": 5
-      },
-      {
-        "x": 4,
-        "y": 5
+        "y": 4
       }
     ],
     "walls": [
@@ -5142,7 +5123,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5150,11 +5139,23 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
         "y": 3
       },
       {
+        "x": 4,
+        "y": 3
+      },
+      {
         "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
         "y": 4
       },
       {
@@ -5163,20 +5164,20 @@ export const LEVELS = [
       },
       {
         "x": 4,
-        "y": 3
+        "y": 6
       }
     ],
     "switches": [
       {
-        "id": "left-41",
+        "id": "toggle-a-41",
         "x": 0,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
       },
       {
-        "id": "right-41",
-        "x": 6,
+        "id": "toggle-b-41",
+        "x": 1,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
@@ -5184,26 +5185,35 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
         "requiresSwitches": [
-          "left-41",
-          "right-41"
+          "toggle-a-41",
+          "toggle-b-41"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "requiresSwitches": [
+          "toggle-a-41",
+          "toggle-b-41"
         ]
       }
     ]
   },
   {
     "title": "The Memory Switches",
-    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
-    "mission": "Latch the gates open",
-    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
-    "objective": "Toggle both plates, clear both blockers, and capture the king.",
-    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
-    "par": 5,
+    "tag": "TOGGLE SWITCHES / DOUBLE CAPTURE",
+    "mission": "Latch both gates open",
+    "description": "Two toggle plates latch the double gate open. An enemy rook then blocks the king's file, so the final route requires two captures.",
+    "objective": "Activate both toggles, capture the enemy rook, then capture the king.",
+    "hint": "The knights can reach the two left/right plates. Once both toggles are active, the rook crosses the two-cell gate and must take the enemy rook before the king.",
+    "par": 4,
     "mode": "chess",
-    "mechanic": "toggle-gate",
+    "mechanic": "toggle-double-capture",
     "pieces": [
       {
         "id": "hero",
@@ -5213,32 +5223,25 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "left-knight",
+        "id": "knight-a",
         "kind": "knight",
         "x": 5,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "bishop",
-        "kind": "bishop",
+        "id": "knight-b",
+        "kind": "knight",
         "x": 4,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "right-knight",
-        "kind": "knight",
+        "id": "enemy-rook",
+        "kind": "rook",
         "x": 1,
         "y": 5,
-        "side": "player"
+        "side": "enemy"
       },
       {
         "id": "king",
@@ -5262,10 +5265,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5274,20 +5273,12 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
-        "y": 4
-      },
-      {
         "x": 6,
         "y": 4
       },
       {
         "x": 5,
-        "y": 5
-      },
-      {
-        "x": 2,
-        "y": 5
+        "y": 4
       }
     ],
     "walls": [
@@ -5296,7 +5287,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5304,7 +5303,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5312,25 +5319,29 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
       },
       {
-        "x": 2,
-        "y": 3
+        "x": 4,
+        "y": 6
       }
     ],
     "switches": [
       {
-        "id": "left-42",
-        "x": 0,
+        "id": "toggle-a-42",
+        "x": 6,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
       },
       {
-        "id": "right-42",
-        "x": 6,
+        "id": "toggle-b-42",
+        "x": 5,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
@@ -5338,26 +5349,35 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
         "requiresSwitches": [
-          "left-42",
-          "right-42"
+          "toggle-a-42",
+          "toggle-b-42"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "requiresSwitches": [
+          "toggle-a-42",
+          "toggle-b-42"
         ]
       }
     ]
   },
   {
     "title": "Double Click",
-    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
-    "mission": "Latch the gates open",
-    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
-    "objective": "Toggle both plates, clear both blockers, and capture the king.",
-    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
-    "par": 5,
+    "tag": "TOGGLE SWITCHES / DOUBLE CAPTURE",
+    "mission": "Latch both gates open",
+    "description": "Two toggle plates latch the double gate open. An enemy rook then blocks the king's file, so the final route requires two captures.",
+    "objective": "Activate both toggles, capture the enemy rook, then capture the king.",
+    "hint": "The knights can reach the two left/right plates. Once both toggles are active, the rook crosses the two-cell gate and must take the enemy rook before the king.",
+    "par": 4,
     "mode": "chess",
-    "mechanic": "toggle-gate",
+    "mechanic": "toggle-double-capture",
     "pieces": [
       {
         "id": "hero",
@@ -5367,32 +5387,25 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "left-knight",
+        "id": "knight-a",
         "kind": "knight",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "bishop",
-        "kind": "bishop",
+        "id": "knight-b",
+        "kind": "knight",
         "x": 2,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 4,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "right-knight",
-        "kind": "knight",
+        "id": "enemy-rook",
+        "kind": "rook",
         "x": 5,
         "y": 5,
-        "side": "player"
+        "side": "enemy"
       },
       {
         "id": "king",
@@ -5416,10 +5429,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5432,16 +5441,8 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 1,
-        "y": 5
-      },
-      {
-        "x": 4,
-        "y": 5
+        "y": 4
       }
     ],
     "walls": [
@@ -5450,7 +5451,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5458,11 +5467,23 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
         "y": 3
       },
       {
+        "x": 4,
+        "y": 3
+      },
+      {
         "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
         "y": 4
       },
       {
@@ -5471,20 +5492,20 @@ export const LEVELS = [
       },
       {
         "x": 4,
-        "y": 3
+        "y": 6
       }
     ],
     "switches": [
       {
-        "id": "left-43",
+        "id": "toggle-a-43",
         "x": 0,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
       },
       {
-        "id": "right-43",
-        "x": 6,
+        "id": "toggle-b-43",
+        "x": 1,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
@@ -5492,26 +5513,35 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
         "requiresSwitches": [
-          "left-43",
-          "right-43"
+          "toggle-a-43",
+          "toggle-b-43"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "requiresSwitches": [
+          "toggle-a-43",
+          "toggle-b-43"
         ]
       }
     ]
   },
   {
     "title": "Two Signals",
-    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
-    "mission": "Latch the gates open",
-    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
-    "objective": "Toggle both plates, clear both blockers, and capture the king.",
-    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
-    "par": 5,
+    "tag": "TOGGLE SWITCHES / DOUBLE CAPTURE",
+    "mission": "Latch both gates open",
+    "description": "Two toggle plates latch the double gate open. An enemy rook then blocks the king's file, so the final route requires two captures.",
+    "objective": "Activate both toggles, capture the enemy rook, then capture the king.",
+    "hint": "The knights can reach the two left/right plates. Once both toggles are active, the rook crosses the two-cell gate and must take the enemy rook before the king.",
+    "par": 4,
     "mode": "chess",
-    "mechanic": "toggle-gate",
+    "mechanic": "toggle-double-capture",
     "pieces": [
       {
         "id": "hero",
@@ -5521,32 +5551,25 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "left-knight",
+        "id": "knight-a",
         "kind": "knight",
         "x": 5,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "bishop",
-        "kind": "bishop",
+        "id": "knight-b",
+        "kind": "knight",
         "x": 4,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "right-knight",
-        "kind": "knight",
+        "id": "enemy-rook",
+        "kind": "rook",
         "x": 1,
         "y": 5,
-        "side": "player"
+        "side": "enemy"
       },
       {
         "id": "king",
@@ -5570,10 +5593,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5582,20 +5601,12 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 0,
-        "y": 4
-      },
-      {
         "x": 6,
         "y": 4
       },
       {
         "x": 5,
-        "y": 5
-      },
-      {
-        "x": 2,
-        "y": 5
+        "y": 4
       }
     ],
     "walls": [
@@ -5604,7 +5615,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5612,7 +5631,15 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
         "y": 3
       },
       {
@@ -5620,25 +5647,29 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 3,
         "y": 6
       },
       {
-        "x": 2,
-        "y": 3
+        "x": 4,
+        "y": 6
       }
     ],
     "switches": [
       {
-        "id": "left-44",
-        "x": 0,
+        "id": "toggle-a-44",
+        "x": 6,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
       },
       {
-        "id": "right-44",
-        "x": 6,
+        "id": "toggle-b-44",
+        "x": 5,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
@@ -5646,26 +5677,35 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
         "requiresSwitches": [
-          "left-44",
-          "right-44"
+          "toggle-a-44",
+          "toggle-b-44"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "requiresSwitches": [
+          "toggle-a-44",
+          "toggle-b-44"
         ]
       }
     ]
   },
   {
     "title": "The Relay Circuit",
-    "tag": "TOGGLE SWITCHES / MULTI-PIECE ROUTE",
-    "mission": "Latch the gates open",
-    "description": "The two toggle plates remember activation. A bishop and a pawn both obstruct the crossing rank; both must be repositioned before the rook can pass.",
-    "objective": "Toggle both plates, clear both blockers, and capture the king.",
-    "hint": "The knights activate the plates and can leave them. The bishop moves diagonally to its side ledge; the pawn advances onto the small shelf above the rank.",
-    "par": 5,
+    "tag": "TOGGLE SWITCHES / DOUBLE CAPTURE",
+    "mission": "Latch both gates open",
+    "description": "Two toggle plates latch the double gate open. An enemy rook then blocks the king's file, so the final route requires two captures.",
+    "objective": "Activate both toggles, capture the enemy rook, then capture the king.",
+    "hint": "The knights can reach the two left/right plates. Once both toggles are active, the rook crosses the two-cell gate and must take the enemy rook before the king.",
+    "par": 4,
     "mode": "chess",
-    "mechanic": "toggle-gate",
+    "mechanic": "toggle-double-capture",
     "pieces": [
       {
         "id": "hero",
@@ -5675,32 +5715,25 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "left-knight",
+        "id": "knight-a",
         "kind": "knight",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "bishop",
-        "kind": "bishop",
+        "id": "knight-b",
+        "kind": "knight",
         "x": 2,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 4,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "right-knight",
-        "kind": "knight",
+        "id": "enemy-rook",
+        "kind": "rook",
         "x": 5,
         "y": 5,
-        "side": "player"
+        "side": "enemy"
       },
       {
         "id": "king",
@@ -5724,10 +5757,6 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
         "x": 5,
         "y": 6
       },
@@ -5740,16 +5769,8 @@ export const LEVELS = [
         "y": 4
       },
       {
-        "x": 6,
-        "y": 4
-      },
-      {
         "x": 1,
-        "y": 5
-      },
-      {
-        "x": 4,
-        "y": 5
+        "y": 4
       }
     ],
     "walls": [
@@ -5758,7 +5779,15 @@ export const LEVELS = [
         "y": 0
       },
       {
+        "x": 4,
+        "y": 0
+      },
+      {
         "x": 3,
+        "y": 1
+      },
+      {
+        "x": 4,
         "y": 1
       },
       {
@@ -5766,11 +5795,23 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 4,
+        "y": 2
+      },
+      {
         "x": 3,
         "y": 3
       },
       {
+        "x": 4,
+        "y": 3
+      },
+      {
         "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
         "y": 4
       },
       {
@@ -5779,20 +5820,20 @@ export const LEVELS = [
       },
       {
         "x": 4,
-        "y": 3
+        "y": 6
       }
     ],
     "switches": [
       {
-        "id": "left-45",
+        "id": "toggle-a-45",
         "x": 0,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
       },
       {
-        "id": "right-45",
-        "x": 6,
+        "id": "toggle-b-45",
+        "x": 1,
         "y": 3,
         "doorId": "gate",
         "mode": "toggle"
@@ -5800,12 +5841,21 @@ export const LEVELS = [
     ],
     "doors": [
       {
-        "id": "gate",
+        "id": "gate-a",
         "x": 3,
         "y": 5,
         "requiresSwitches": [
-          "left-45",
-          "right-45"
+          "toggle-a-45",
+          "toggle-b-45"
+        ]
+      },
+      {
+        "id": "gate-b",
+        "x": 4,
+        "y": 5,
+        "requiresSwitches": [
+          "toggle-a-45",
+          "toggle-b-45"
         ]
       }
     ]
