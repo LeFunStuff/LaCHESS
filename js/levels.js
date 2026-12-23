@@ -5232,8 +5232,8 @@ export const LEVELS = [
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 4,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5278,7 +5278,7 @@ export const LEVELS = [
       },
       {
         "x": 5,
-        "y": 4
+        "y": 3
       }
     ],
     "walls": [
@@ -5342,7 +5342,7 @@ export const LEVELS = [
       {
         "id": "toggle-b-42",
         "x": 5,
-        "y": 3,
+        "y": 2,
         "doorId": "gate",
         "mode": "toggle"
       }
@@ -5560,8 +5560,8 @@ export const LEVELS = [
       {
         "id": "knight-b",
         "kind": "knight",
-        "x": 4,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
@@ -5606,7 +5606,7 @@ export const LEVELS = [
       },
       {
         "x": 5,
-        "y": 4
+        "y": 3
       }
     ],
     "walls": [
@@ -5670,7 +5670,7 @@ export const LEVELS = [
       {
         "id": "toggle-b-44",
         "x": 5,
-        "y": 3,
+        "y": 2,
         "doorId": "gate",
         "mode": "toggle"
       }
