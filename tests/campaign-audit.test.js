@@ -90,7 +90,7 @@ function playCertificate(level,moves){
     state=resolvePuzzleMechanics(level,pieces,state,mover,from);
     if(state.crushedPieceIds.length)pieces=pieces.filter(p=>!state.crushedPieceIds.includes(p.id));
   }
-  return pieces;
+  return {pieces,state};
 }
 
 test("campaign contains exactly 60 stages",()=>assert.equal(LEVELS.length,60));
@@ -210,8 +210,10 @@ test("the final master-circuit layouts have a verified eight-move solution",()=>
     {id:"hero",to:[0,5]}
   ];
   for(let i=50;i<60;i++){
-    const remaining=playCertificate(LEVELS[i],i%2===0?left:right);
-    assert.ok(!remaining.some(p=>p.kind==="king"&&p.side==="enemy"),
+    const result=playCertificate(LEVELS[i],i%2===0?left:right);
+    assert.ok(!result.pieces.some(p=>p.kind==="king"&&p.side==="enemy"),
       "master stage "+(i+1)+" certificate did not capture the king");
+    assert.equal(result.state.collectedKeys.length,2,"master stage "+(i+1)+" must collect both keys");
+    assert.equal(result.state.toggledSwitches.length,5,"master stage "+(i+1)+" must activate all five switches");
   }
 });
