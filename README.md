@@ -1,30 +1,43 @@
 # LaCHESS
 
-LaCHESS is a browser-based chess arcade. **Checkfall** is the first mode: an original chess-piece puzzle platformer with a warm checkerboard, green pipe-like platforms, blue player pieces and red enemy pieces.
+LaCHESS is a browser-based chess arcade. **Checkfall** is the first mode: an original chess-piece puzzle platformer with a warm checkerboard, one-way green ledges, solid stone blocks, blue player pieces and red enemy pieces.
 
 ## Checkfall campaign
 
-- 60 campaign entries are planned; stages 1–20 are now hand-authored opening puzzles, while the remaining stages are still in development.
-- The first ten stages teach the core chess-piece movement and gravity rules; stages 11–20 add multi-piece blockers, chained knight routes, pawn capture chains, broken floors and longer setup sequences.
-- Chess movement for king, queen, rook, bishop, knight and pawn.
-- Gravity is board-wide: after every move, all unsupported pieces settle, including pieces that lose a support when another piece moves or is captured.
-- Pieces never pass through one another while falling. Platforms and settled pieces are solid support surfaces.
-- Knights are the only pieces that jump over obstructions.
-- Sliding pieces are stopped by intervening pieces and platform geometry.
+The campaign contains 60 original stages, arranged as a mechanics progression:
+
+- **1–25 — Corridor puzzles:** multi-piece blockades, constrained routes and intermediate enemy captures. The player must clear several pieces before reaching the king.
+- **26–35 — Keys and double gates:** collect a key on an elevated route, reposition a helper, then pass a two-cell gate through a solid wall.
+- **36–40 — Pressure circuits:** occupy two plates at once to hold a gate open.
+- **41–45 — Toggle circuits:** activate two memory switches, then make the required captures through a double gate.
+- **46–50 — Pawn promotion:** use the pawn's first two-square move, climb a ledge ladder, collect a key on promotion, and choose a queen, rook, bishop or knight.
+- **51–60 — Master circuits:** collect two keys, activate four switches, clear the final blocker and cross a two-cell gate. Alternate layouts are mirrored.
+
+## Rules and mechanics
+
+- Standard chess movement for king, queen, rook, bishop, knight and pawn.
+- A pawn may move two squares on its first move; later moves are one square. Pawns capture diagonally.
+- **One-way line platforms** do not block chess movement. A falling piece lands on the platform from above.
+- **Full blocks** are solid walls. Sliding pieces cannot pass through them; knights may jump over them but cannot land inside them.
+- **Per-piece gravity:** only the piece that moved falls. Stationary pieces stay where they are and can support other pieces.
+- Pieces stack without overlapping. Removing a support does not cause unrelated pieces to collapse.
+- Keys open gates that require them. Gates can also require several switches simultaneously.
+- Pressure switches stay active while occupied; toggle switches remain active after a piece leaves.
+- Reaching the far rank pauses the move and lets the player choose the promoted piece.
 - Capture the stationary opposing king to clear a stage.
-- Main menu, 60-stage level select, sequential unlocking and locally saved progress.
-- Undo, restart, field-note hints, move feedback, subtle sound and responsive touch input.
-- Original SVG chess-piece artwork and original stage layouts.
 
 ## Physics and validation
 
-The deterministic rules live in `js/physics.js`, separate from rendering and input. The first 20 stages are checked for:
-- no floating or overlapping starting pieces;
-- exactly one enemy king;
-- a valid solution under the same chess movement and board-wide gravity rules used by the game;
-- a multi-move difficulty ramp (stages 11–20 are not one-move captures).
+The deterministic rules live in `js/physics.js`, separate from rendering and input. The regression suite checks:
 
-Run the regression suite with `npm test`. GitHub Actions runs it on pushes and pull requests. These automated checks validate the rules and level data; they do **not** replace human browser playtesting, touch-device testing or a proper difficulty review.
+- all 60 stages start without floating or overlapping pieces;
+- one-way ledges and full walls have distinct collision behaviour;
+- only the moved piece falls;
+- pawn first moves, keys, multi-switch gates and promotion state;
+- stages 1–50 have a verified solution of at least four moves under the same movement and gravity rules used in gameplay;
+- stages 51–60 each have a checked seven-move solution certificate.
+
+Run the regression suite with `npm test`. GitHub Actions runs it on pushes and pull requests. Automated solving is useful for catching accidental shortcuts, but it does **not** replace human browser playtesting, touch-device testing or a proper difficulty review. The campaign still needs hands-on playtesting and tuning.
 
 ## Run locally
 
@@ -34,10 +47,10 @@ Serve this folder with any static web server. The project uses native browser Ja
 
 - `index.html` — application shell and screens
 - `style.css` — responsive visual design
-- `js/main.js` — game state, animation, rendering and progression
-- `js/physics.js` — chess movement, gravity settling and level validation
-- `js/levels.js` — authored campaign data
-- `tests/` — movement, gravity and campaign regression tests
+- `js/main.js` — game state, animation, rendering, UI and progression
+- `js/physics.js` — chess movement, per-piece gravity, puzzle mechanics and level validation
+- `js/levels.js` — 60-stage campaign data
+- `tests/` — movement, gravity, mechanics and campaign solver regression tests
 - `assets/pieces/` — original vector chess-piece artwork
 
 ## Deployment
