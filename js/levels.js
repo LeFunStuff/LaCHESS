@@ -6554,7 +6554,7 @@ export const LEVELS = [
   },
   {
     "title": "The Fourfold Vault",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -6818,7 +6818,7 @@ export const LEVELS = [
   },
   {
     "title": "The Weight of the Vault",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -7082,7 +7082,7 @@ export const LEVELS = [
   },
   {
     "title": "No Single Signal",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -7346,7 +7346,7 @@ export const LEVELS = [
   },
   {
     "title": "The Longest Circuit",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -7610,7 +7610,7 @@ export const LEVELS = [
   },
   {
     "title": "The Bishop's Toll",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -7874,7 +7874,7 @@ export const LEVELS = [
   },
   {
     "title": "The Four-Point Lock",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -8138,7 +8138,7 @@ export const LEVELS = [
   },
   {
     "title": "The Memory Vault",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -8402,7 +8402,7 @@ export const LEVELS = [
   },
   {
     "title": "The Sealed Spine",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -8666,7 +8666,7 @@ export const LEVELS = [
   },
   {
     "title": "The Last Circuit",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
@@ -8930,7 +8930,7 @@ export const LEVELS = [
   },
   {
     "title": "Checkfall: Final Arrangement",
-    "tag": "MASTER / KEY + FOUR SWITCHES",
+    "tag": "MASTER / TWO KEYS + FIVE SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Two keys and five toggle plates open the two-cell gate. A high bishop must reach the final plate; a separate route collects the upper key. Clear the bishop on the crossing rank before sending the rook through.",
     "objective": "Collect both keys, activate all five toggle plates, clear the crossing bishop and capture the red king.",
