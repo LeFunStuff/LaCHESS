@@ -509,7 +509,7 @@ export const LEVELS = [
     "mission": "The Unblocked File",
     "description": "A friendly knight seals the rook's file. Jump it clear so the rook has a straight shot at the king. Gravity will decide where the knight finally rests.",
     "objective": "Move the knight, then capture the king.",
-    "hint": "The knight can jump to the far side of the file. The rook needs a clear rank.",
+    "hint": "Both friendly knights block the rook's rank. Move them to separate safe squares, then use the rook.",
     "pieces": [
       {
         "id": "rook",
@@ -531,6 +531,13 @@ export const LEVELS = [
         "x": 5,
         "y": 5,
         "side": "enemy"
+      },
+      {
+        "id": "second-blocker",
+        "kind": "knight",
+        "x": 3,
+        "y": 5,
+        "side": "player"
       }
     ],
     "platforms": [
@@ -549,6 +556,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
       }
     ]
   },
@@ -558,9 +569,9 @@ export const LEVELS = [
     "mechanic": "gravity",
     "par": 2,
     "mission": "The Drop Zone",
-    "description": "The knight cannot reach the king from its starting height. Jump to the lower shelf, let gravity settle it, then strike from the new height.",
-    "objective": "Use the shelf to set up a second knight jump.",
-    "hint": "Land at (2,4). From there, the king at (4,3) is one L-hop away.",
+    "description": "The knight must make a three-stage route across shelves at different heights. Each landing changes the next jump available.",
+    "objective": "Navigate three knight jumps and capture the king.",
+    "hint": "Use gravity to settle onto the middle shelf before the final L-hop.",
     "pieces": [
       {
         "id": "knight",
@@ -572,8 +583,8 @@ export const LEVELS = [
       {
         "id": "king",
         "kind": "king",
-        "x": 4,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "side": "enemy"
       }
     ],
@@ -588,19 +599,23 @@ export const LEVELS = [
       },
       {
         "x": 4,
-        "y": 4
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ]
   },
   {
-    "title": "Clear the Diagonal",
+    "title": "Two Lines, One Jump",
     "tag": "13 · BISHOP / TEAMWORK",
     "mechanic": "teamwork",
     "par": 2,
     "mission": "Clear the Diagonal",
-    "description": "A friendly knight blocks the bishop's only line. Jump it to the far side; the bishop can then use the open diagonal to reach the king.",
-    "objective": "Move the knight aside, then take the king.",
-    "hint": "The knight may jump over the bishop's route. Don't confuse the jump path with its landing square.",
+    "description": "A friendly knight and rook occupy the bishop's diagonal. Clear both pieces without blocking the route with your own landing squares, then strike the king.",
+    "objective": "Move both blockers, then capture the king.",
+    "hint": "The bishop cannot move until both pieces leave its diagonal.",
     "pieces": [
       {
         "id": "bishop",
@@ -622,6 +637,13 @@ export const LEVELS = [
         "x": 4,
         "y": 2,
         "side": "enemy"
+      },
+      {
+        "id": "second-blocker",
+        "kind": "rook",
+        "x": 3,
+        "y": 3,
+        "side": "player"
       }
     ],
     "platforms": [
@@ -636,6 +658,10 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
       }
     ]
   },
@@ -645,9 +671,9 @@ export const LEVELS = [
     "mechanic": "captures",
     "par": 2,
     "mission": "The Skipping Stone",
-    "description": "A red pawn guards the route, but knights don't need a clear path. Use two precise jumps to reach the king without touching the pawn.",
-    "objective": "Jump around the pawn and capture the king.",
-    "hint": "The knight can ignore the pawn; plan the landing square, not the route between.",
+    "description": "A knight must cross the broken floor by chaining three jumps. The red pawn is a distraction; focus on the safe landing shelves.",
+    "objective": "Navigate three knight jumps and capture the king.",
+    "hint": "The shelf at (5,5) catches the middle jump.",
     "pieces": [
       {
         "id": "knight",
@@ -667,7 +693,7 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
-        "y": 5,
+        "y": 2,
         "side": "enemy"
       }
     ],
@@ -683,6 +709,14 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 5
       }
     ]
   },
@@ -692,9 +726,9 @@ export const LEVELS = [
     "mechanic": "routing",
     "par": 2,
     "mission": "Two-Step Setup",
-    "description": "The queen's diagonal is sealed by a friendly rook. Shift the rook onto the side ledge, then use the queen's long diagonal.",
-    "objective": "Clear the queen's diagonal, then capture the king.",
-    "hint": "Slide the rook sideways to (3,3). The queen's diagonal will open.",
+    "description": "A knight and a rook occupy two squares on the queen's diagonal. Move both blockers onto safe shelves before the queen can reach the king.",
+    "objective": "Clear both blockers, then capture the king.",
+    "hint": "The queen's diagonal has two obstructions. One move cannot clear both.",
     "pieces": [
       {
         "id": "queen",
@@ -704,8 +738,8 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "rook",
-        "kind": "rook",
+        "id": "knight-blocker",
+        "kind": "knight",
         "x": 2,
         "y": 3,
         "side": "player"
@@ -716,6 +750,13 @@ export const LEVELS = [
         "x": 4,
         "y": 1,
         "side": "enemy"
+      },
+      {
+        "id": "rook-blocker",
+        "kind": "rook",
+        "x": 3,
+        "y": 2,
+        "side": "player"
       }
     ],
     "platforms": [
@@ -734,6 +775,14 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 2
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 3
       }
     ]
   },
@@ -743,9 +792,9 @@ export const LEVELS = [
     "mechanic": "pawn",
     "par": 2,
     "mission": "Pawn's Progress",
-    "description": "Your pawn is too far away to threaten the king directly. Capture the red pawn diagonally to advance, then take the king from the new square.",
-    "objective": "Capture the pawn, then capture the king.",
-    "hint": "Pawns capture diagonally, not straight ahead. The red pawn is your stepping stone.",
+    "description": "A chain of two red pawns leads to the king. Your pawn must capture diagonally at every step; moving straight ahead won't work.",
+    "objective": "Capture both pawns, then the king.",
+    "hint": "Each capture advances your pawn along the diagonal chain.",
     "pieces": [
       {
         "id": "pawn",
@@ -764,6 +813,13 @@ export const LEVELS = [
       {
         "id": "king",
         "kind": "king",
+        "x": 4,
+        "y": 2,
+        "side": "enemy"
+      },
+      {
+        "id": "pawn-red-2",
+        "kind": "pawn",
         "x": 3,
         "y": 3,
         "side": "enemy"
@@ -781,6 +837,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 4
+      },
+      {
+        "x": 4,
+        "y": 3
       }
     ]
   },
@@ -837,9 +897,9 @@ export const LEVELS = [
     "mechanic": "precision",
     "par": 2,
     "mission": "The Narrow File",
-    "description": "A red pawn blocks the rook's line to the king. Remove the pawn without losing the file, then finish the capture.",
-    "objective": "Capture the pawn, then capture the king.",
-    "hint": "The two red pieces share your rook's rank. Take them in order.",
+    "description": "Two red pawns guard the rook's rank before the king. Remove them in order; the rook must stay on the rank to finish.",
+    "objective": "Capture both pawns, then the king.",
+    "hint": "The rook has a straight line, but three captures are required.",
     "pieces": [
       {
         "id": "rook",
@@ -858,7 +918,14 @@ export const LEVELS = [
       {
         "id": "king",
         "kind": "king",
-        "x": 5,
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "pawn-2",
+        "kind": "pawn",
+        "x": 4,
         "y": 5,
         "side": "enemy"
       }
@@ -874,6 +941,14 @@ export const LEVELS = [
       },
       {
         "x": 5,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 6
       }
     ]
@@ -905,8 +980,8 @@ export const LEVELS = [
       {
         "id": "king",
         "kind": "king",
-        "x": 4,
-        "y": 2,
+        "x": 6,
+        "y": 0,
         "side": "enemy"
       }
     ],
@@ -922,6 +997,10 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 3
+      },
+      {
+        "x": 6,
+        "y": 1
       }
     ]
   },
