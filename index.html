@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111923"><meta name="description" content="LaCHESS — a collection of strange and wonderful chess games.">
-<title>LaCHESS — Checkfall</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<title>LaCHESS — Checkfall</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=60e8044">
 </head>
 <body>
 <div class="grain"></div>
@@ -25,5 +25,25 @@
 </main>
 <div class="promotion-overlay" id="promotionOverlay"><div class="promotion-card"><span class="kicker">PAWN PROMOTION</span><h2>Choose your piece</h2><p>The pawn reached the far rank. What should it become?</p><div class="promotion-options"><button data-promote="queen">♛<small>QUEEN</small></button><button data-promote="rook">♜<small>ROOK</small></button><button data-promote="bishop">♝<small>BISHOP</small></button><button data-promote="knight">♞<small>KNIGHT</small></button></div></div></div><div class="toast" id="toast" role="status"></div>
 <div class="win-overlay" id="winOverlay"><div class="win-card"><div class="win-icon">✦</div><div class="kicker">STAGE CLEARED</div><h2>Well played.</h2><p id="winMessage">You solved the puzzle.</p><div class="win-actions"><button class="button ghost" id="winLevels">LEVEL SELECT</button><button class="button primary" id="winNext">NEXT STAGE →</button></div></div></div>
-<script type="module" src="js/main.js"></script>
+<script>
+(function () {
+  function report(message) {
+    var panel = document.getElementById("runtimeError");
+    if (!panel) {
+      panel = document.createElement("pre");
+      panel.id = "runtimeError";
+      panel.style.cssText = "position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;max-height:40vh;overflow:auto;padding:14px;background:#321b1b;color:#fff;border:2px solid #ff786e;border-radius:8px;font:13px/1.45 monospace;white-space:pre-wrap";
+      document.body.appendChild(panel);
+    }
+    panel.textContent = "CHECKFALL FAILED TO START\\n" + message;
+  }
+  window.addEventListener("error", function (event) {
+    report((event.message || "Resource or script error") + (event.filename ? "\\n" + event.filename + ":" + event.lineno : ""));
+  });
+  window.addEventListener("unhandledrejection", function (event) {
+    report("Unhandled promise rejection: " + (event.reason && (event.reason.stack || event.reason.message) || event.reason));
+  });
+})();
+</script>
+<script type="module" src="js/main.js?v=60e8044"></script>
 </body></html>
