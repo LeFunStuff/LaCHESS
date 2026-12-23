@@ -1,25 +1,24 @@
-// Original 60-stage Checkfall campaign. Layouts and artwork are original.
+// Original 60-stage Checkfall campaign. The first ten stages are hand-authored tutorial puzzles.
 export const LEVELS = [
   {
-    "title": "First Steps",
-    "tag": "ROOK / MOVEMENT",
-    "mission": "Find the route.",
-    "description": "rook / movement challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 1 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "title": "Straight Ahead",
+    "tag": "01 · ROOK",
+    "mission": "The rook's first rule",
+    "description": "A rook travels any number of clear squares horizontally or vertically. The red king is on the same rank. Select your rook, then take the king.",
+    "objective": "Capture the red king in one move.",
+    "hint": "Rooks never move diagonally. The entire row is clear — tap the king's square.",
     "par": 1,
-    "mode": "chess",
     "mechanic": "rook",
     "pieces": [
       {
-        "id": "p1",
+        "id": "rook",
         "kind": "rook",
         "x": 0,
         "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "king",
         "kind": "king",
         "x": 4,
         "y": 6,
@@ -30,139 +29,148 @@ export const LEVELS = [
   },
   {
     "title": "The L-Hop",
-    "tag": "KNIGHT / MOVEMENT",
-    "mission": "Use the board to your advantage.",
-    "description": "knight / movement challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 2 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "02 · KNIGHT",
+    "mission": "A knight ignores traffic",
+    "description": "Knights move in an L-shape and are the only pieces that jump over other pieces. The pawn in the way does not stop your knight.",
+    "objective": "Jump over the red pawn and capture the king.",
+    "hint": "From your knight, count two squares across and one up. The pawn between you and the king is irrelevant to a knight.",
     "par": 1,
-    "mode": "chess",
     "mechanic": "knight",
     "pieces": [
       {
-        "id": "p1",
+        "id": "knight",
         "kind": "knight",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 2,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
         "kind": "king",
         "x": 3,
         "y": 4,
         "side": "enemy"
       }
     ],
-    "platforms": []
+    "platforms": [
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 5
+      }
+    ]
   },
   {
     "title": "Diagonal Thinking",
-    "tag": "BISHOP / MOVEMENT",
-    "mission": "Think one move ahead.",
-    "description": "bishop / movement challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 3 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "03 · BISHOP",
+    "mission": "Stay on your colour",
+    "description": "Bishops slide diagonally, as far as the path stays clear. Your bishop and the king are on a shared diagonal.",
+    "objective": "Capture the red king with your bishop.",
+    "hint": "Trace the diagonal: one right and one up, repeated four times. No piece or platform blocks it.",
     "par": 1,
-    "mode": "chess",
     "mechanic": "bishop",
     "pieces": [
       {
-        "id": "p1",
+        "id": "bishop",
         "kind": "bishop",
         "x": 0,
-        "y": 4,
+        "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "king",
         "kind": "king",
-        "x": 3,
+        "x": 4,
         "y": 2,
         "side": "enemy"
       }
     ],
-    "platforms": []
+    "platforms": [
+      {
+        "x": 4,
+        "y": 3
+      }
+    ]
   },
   {
     "title": "The Long Reach",
-    "tag": "QUEEN / MOVEMENT",
-    "mission": "Make every piece count.",
-    "description": "queen / movement challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 4 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "04 · QUEEN",
+    "mission": "Every direction is open",
+    "description": "The queen combines rook and bishop movement. It can travel in straight lines or diagonally. Here, the clean diagonal is the answer.",
+    "objective": "Capture the red king with your queen.",
+    "hint": "Your queen is at the lower left. The king is four squares diagonally away.",
     "par": 1,
-    "mode": "chess",
     "mechanic": "queen",
     "pieces": [
       {
-        "id": "p1",
+        "id": "queen",
         "kind": "queen",
         "x": 1,
-        "y": 6,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "king",
         "kind": "king",
         "x": 5,
-        "y": 3,
+        "y": 1,
         "side": "enemy"
       }
     ],
-    "platforms": []
+    "platforms": [
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 2
+      }
+    ]
   },
   {
     "title": "Make Space",
-    "tag": "BLOCKERS / TACTICS",
-    "mission": "Find the route.",
-    "description": "blockers / tactics challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 5 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 1,
-    "mode": "chess",
+    "tag": "05 · BLOCKERS",
+    "mission": "Clear the rook's line",
+    "description": "A friendly knight is blocking your rook. Move the knight first. It will settle on the small ledge; then the rook has a clear shot at the king.",
+    "objective": "Move the knight aside, then capture the king.",
+    "hint": "The knight can jump from (3,6) to the ledge at (4,4). Once it leaves the fifth rank, your rook's path is clear.",
+    "par": 2,
     "mechanic": "blocker",
     "pieces": [
       {
-        "id": "p1",
+        "id": "rook",
         "kind": "rook",
         "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
+        "id": "knight",
+        "kind": "knight",
+        "x": 2,
         "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": []
-  },
-  {
-    "title": "A King's Step",
-    "tag": "KING / MOVEMENT",
-    "mission": "Use the board to your advantage.",
-    "description": "king / movement challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 6 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 1,
-    "mode": "chess",
-    "mechanic": "king",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "king",
-        "x": 1,
-        "y": 4,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "king",
         "kind": "king",
-        "x": 2,
-        "y": 3,
+        "x": 5,
+        "y": 5,
         "side": "enemy"
       }
     ],
@@ -172,203 +180,220 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 3,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
+        "x": 3,
+        "y": 4
       },
       {
         "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
         "y": 6
       }
     ]
   },
   {
-    "title": "No Way Through",
-    "tag": "BLOCKERS / ROOK",
-    "mission": "Think one move ahead.",
-    "description": "blockers / rook challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 7 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "title": "One King's Step",
+    "tag": "06 · KING",
+    "mission": "One square is enough",
+    "description": "Your king moves exactly one square in any direction. The enemy king has stepped next to you. Take it.",
+    "objective": "Capture the red king with your king.",
+    "hint": "Kings move one square horizontally, vertically or diagonally. The red king is one diagonal step away.",
     "par": 1,
-    "mode": "chess",
-    "mechanic": "blocker",
+    "mechanic": "king",
     "pieces": [
       {
-        "id": "p1",
+        "id": "king-blue",
+        "kind": "king",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king-red",
+        "kind": "king",
+        "x": 2,
+        "y": 4,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "Take the Blocker",
+    "tag": "07 · CAPTURES",
+    "mission": "The line is blocked",
+    "description": "A red pawn is standing between your rook and the king. Rooks cannot pass through pieces, but they can capture an enemy piece on their path. Remove the pawn, then finish the job.",
+    "objective": "Capture the pawn, then capture the king.",
+    "hint": "First move the rook onto the red pawn. The rook stops there. From its new square, the king is on the same clear rank.",
+    "par": 2,
+    "mechanic": "capture",
+    "pieces": [
+      {
+        "id": "rook",
         "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 2,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      }
+    ]
+  },
+  {
+    "title": "Clear the Diagonal",
+    "tag": "08 · TEAMWORK",
+    "mission": "Make room for the bishop",
+    "description": "Your knight is parked on the bishop's diagonal. Jump the knight onto the side ledge. It will settle there, leaving the bishop's route to the king open.",
+    "objective": "Move the knight, then capture the king with the bishop.",
+    "hint": "Move the knight from (2,4) to (4,3). The ledge beneath that square catches it. Then the bishop's diagonal is clear.",
+    "par": 2,
+    "mechanic": "teamwork",
+    "pieces": [
+      {
+        "id": "bishop",
+        "kind": "bishop",
         "x": 0,
         "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Same Colour",
-    "tag": "BISHOP / ROUTING",
-    "mission": "Make every piece count.",
-    "description": "bishop / routing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 8 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 1,
-    "mode": "chess",
-    "mechanic": "bishop",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 2,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Knight Shift",
-    "tag": "KNIGHT / LANDING",
-    "mission": "Find the route.",
-    "description": "knight / landing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 9 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 1,
-    "mode": "chess",
-    "mechanic": "knight",
-    "pieces": [
-      {
-        "id": "p1",
+        "id": "knight",
         "kind": "knight",
-        "x": 0,
+        "x": 2,
         "y": 4,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "king",
         "kind": "king",
-        "x": 2,
-        "y": 3,
+        "x": 5,
+        "y": 1,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
+        "x": 2,
+        "y": 5
       },
       {
         "x": 4,
-        "y": 6
+        "y": 4
       },
       {
         "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "y": 2
       }
     ]
   },
   {
     "title": "The Drop",
-    "tag": "GRAVITY / BASICS",
-    "mission": "Use the board to your advantage.",
-    "description": "gravity / basics challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 10 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "tag": "09 · GRAVITY",
+    "mission": "Your move doesn't end there",
+    "description": "After a piece moves, gravity pulls it straight down until a platform, another piece or the floor supports it. Use the ledge to land your knight on the right square, then strike the king.",
+    "objective": "Drop onto the lower ledge, then capture the king.",
+    "hint": "Jump from (1,6) to (2,4). Your knight falls to (2,5), supported by the floor ledge. From there it can jump to the king at (4,4).",
     "par": 2,
-    "mode": "chess",
     "mechanic": "gravity",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "queen",
+        "id": "knight",
+        "kind": "knight",
         "x": 1,
         "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
+        "id": "king",
         "kind": "king",
-        "x": 5,
+        "x": 4,
         "y": 4,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
-        "x": 0,
+        "x": 2,
         "y": 6
       },
       {
-        "x": 2,
+        "x": 4,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "A Helping Hand",
+    "tag": "10 · STACKING",
+    "mission": "Stand on your teammate",
+    "description": "A piece can support another piece. Move your knight onto the square above your rook: gravity will stop it on the rook's back. From that higher perch, the king is within reach.",
+    "objective": "Use the rook as a support, then capture the king.",
+    "hint": "Jump the knight from (1,5) to (3,4). It lands on top of the rook at (3,5), not on the floor. Then jump to the king at (5,3).",
+    "par": 2,
+    "mechanic": "stacking",
+    "pieces": [
+      {
+        "id": "knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "rook",
+        "kind": "rook",
+        "x": 3,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 3,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 1,
         "y": 6
       },
       {
@@ -376,12 +401,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "x": 5,
+        "y": 4
       }
     ]
   },
