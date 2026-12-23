@@ -2,39 +2,63 @@
 export const LEVELS = [
   {
     "title": "Straight Ahead",
-    "tag": "01 · ROOK",
+    "tag": "01 · ROOK / BLOCKERS",
     "mission": "The rook's first rule",
-    "description": "A rook travels any number of clear squares horizontally or vertically. The red king is on the same rank. Select your rook, then take the king.",
-    "objective": "Capture the red king in one move.",
-    "hint": "Rooks never move diagonally. The entire row is clear — tap the king's square.",
-    "par": 1,
+    "description": "Your rook has a clear rank except for one friendly knight. Jump the knight out of the way, then use the rook's straight-line reach.",
+    "objective": "Move the knight aside, then capture the king.",
+    "hint": "The knight can jump to the far side. Once the file is clear, the rook has its shot.",
+    "par": 2,
     "mechanic": "rook",
     "pieces": [
       {
         "id": "rook",
         "kind": "rook",
         "x": 0,
-        "y": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
         "side": "player"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 4,
-        "y": 6,
+        "x": 5,
+        "y": 5,
         "side": "enemy"
       }
     ],
-    "platforms": []
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 6
+      }
+    ]
   },
   {
     "title": "The L-Hop",
-    "tag": "02 · KNIGHT",
+    "tag": "02 · KNIGHT / SETUP",
     "mission": "A knight ignores traffic",
-    "description": "Knights move in an L-shape and are the only pieces that jump over other pieces. The pawn in the way does not stop your knight.",
-    "objective": "Jump over the red pawn and capture the king.",
-    "hint": "From your knight, count two squares across and one up. The pawn between you and the king is irrelevant to a knight.",
-    "par": 1,
+    "description": "The knight is not close enough to strike the king immediately. Use a preparatory jump to reach a square from which the final L-hop is possible.",
+    "objective": "Set up the knight, then capture the king.",
+    "hint": "A knight's landing square matters more than the squares it passes over.",
+    "par": 2,
     "mechanic": "knight",
     "pieces": [
       {
@@ -45,16 +69,9 @@ export const LEVELS = [
         "side": "player"
       },
       {
-        "id": "pawn",
-        "kind": "pawn",
-        "x": 2,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
         "id": "king",
         "kind": "king",
-        "x": 3,
+        "x": 4,
         "y": 4,
         "side": "enemy"
       }
@@ -69,19 +86,19 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 3,
+        "x": 4,
         "y": 5
       }
     ]
   },
   {
     "title": "Diagonal Thinking",
-    "tag": "03 · BISHOP",
+    "tag": "03 · BISHOP / TEAMWORK",
     "mission": "Stay on your colour",
-    "description": "Bishops slide diagonally, as far as the path stays clear. Your bishop and the king are on a shared diagonal.",
-    "objective": "Capture the red king with your bishop.",
-    "hint": "Trace the diagonal: one right and one up, repeated four times. No piece or platform blocks it.",
-    "par": 1,
+    "description": "A friendly knight blocks the bishop's diagonal. Jump it to the far side; the bishop can then use the open diagonal to reach the king.",
+    "objective": "Move the knight aside, then take the king.",
+    "hint": "The knight may jump over the bishop's route. Plan its landing square.",
+    "par": 2,
     "mechanic": "bishop",
     "pieces": [
       {
@@ -89,6 +106,13 @@ export const LEVELS = [
         "kind": "bishop",
         "x": 0,
         "y": 6,
+        "side": "player"
+      },
+      {
+        "id": "knight",
+        "kind": "knight",
+        "x": 2,
+        "y": 4,
         "side": "player"
       },
       {
@@ -101,6 +125,14 @@ export const LEVELS = [
     ],
     "platforms": [
       {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
         "x": 4,
         "y": 3
       }
@@ -108,12 +140,12 @@ export const LEVELS = [
   },
   {
     "title": "The Long Reach",
-    "tag": "04 · QUEEN",
+    "tag": "04 · QUEEN / BLOCKERS",
     "mission": "Every direction is open",
-    "description": "The queen combines rook and bishop movement. It can travel in straight lines or diagonally. Here, the clean diagonal is the answer.",
-    "objective": "Capture the red king with your queen.",
-    "hint": "Your queen is at the lower left. The king is four squares diagonally away.",
-    "par": 1,
+    "description": "The queen's diagonal is sealed by a friendly rook. Shift the rook onto the side ledge, then use the queen's long diagonal to capture the king.",
+    "objective": "Clear the queen's diagonal, then capture the king.",
+    "hint": "Slide the rook sideways to (4,3). The queen's diagonal will open.",
+    "par": 2,
     "mechanic": "queen",
     "pieces": [
       {
@@ -121,6 +153,13 @@ export const LEVELS = [
         "kind": "queen",
         "x": 1,
         "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "rook",
+        "kind": "rook",
+        "x": 3,
+        "y": 3,
         "side": "player"
       },
       {
@@ -135,6 +174,14 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 6
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
       },
       {
         "x": 5,
@@ -211,12 +258,12 @@ export const LEVELS = [
   },
   {
     "title": "One King's Step",
-    "tag": "06 · KING",
+    "tag": "06 · KING / SETUP",
     "mission": "One square is enough",
-    "description": "Your king moves exactly one square in any direction. The enemy king has stepped next to you. Take it.",
-    "objective": "Capture the red king with your king.",
-    "hint": "Kings move one square horizontally, vertically or diagonally. The red king is one diagonal step away.",
-    "par": 1,
+    "description": "Your king is two squares away from the opposing king. Step onto the middle ledge, let gravity hold you at the right height, then take the final diagonal step.",
+    "objective": "Use two king moves to capture the red king.",
+    "hint": "The middle platform is a safe stepping stone. Kings move one square in any direction.",
+    "par": 2,
     "mechanic": "king",
     "pieces": [
       {
@@ -229,8 +276,8 @@ export const LEVELS = [
       {
         "id": "king-red",
         "kind": "king",
-        "x": 2,
-        "y": 4,
+        "x": 3,
+        "y": 3,
         "side": "enemy"
       }
     ],
@@ -242,6 +289,10 @@ export const LEVELS = [
       {
         "x": 2,
         "y": 5
+      },
+      {
+        "x": 3,
+        "y": 4
       }
     ]
   },
