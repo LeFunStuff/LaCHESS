@@ -104,11 +104,19 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
 export function resolvePuzzleMechanics(level,pieces,state={},movedPiece=null,fromPosition=null) {
   const collectedKeys=[...(state.collectedKeys||[])];
   const toggledSwitches=[...(state.toggledSwitches||[])];
+  const activeWallGroups=[...(state.activeWallGroups||level.initialActiveWallGroups||[])];
   // Keys are collected by occupying their square after a fall has resolved.
   for(const key of level.keys||[]){
     if(pieces.some(piece=>piece.x===key.x&&piece.y===key.y)&&!collectedKeys.includes(key.id))collectedKeys.push(key.id);
   }
   if(movedPiece){
+    for(const trigger of level.triggers||[]){
+      const entered=!fromPosition||(fromPosition.x!==trigger.x||fromPosition.y!==trigger.y);
+      if(entered&&trigger.x===movedPiece.x&&trigger.y===movedPiece.y){
+        if(activeWallGroups.includes(trigger.group))activeWallGroups.splice(activeWallGroups.indexOf(trigger.group),1);
+        else activeWallGroups.push(trigger.group);
+      }
+    }
     for(const sw of level.switches||[]){
       const entered=!fromPosition||(fromPosition.x!==sw.x||fromPosition.y!==sw.y);
       if(sw.mode==="toggle"&&entered&&sw.x===movedPiece.x&&sw.y===movedPiece.y){
@@ -128,10 +136,20 @@ export function resolvePuzzleMechanics(level,pieces,state={},movedPiece=null,fro
       requiredKeys.every(id=>collectedKeys.includes(id)) &&
       requiredSwitches.every(id=>activeSwitches.includes(id));
   }).map(door=>door.id);
+  const crushedPieceIds=(level.toggleWalls||[])
+    .filter(wall=>activeWallGroups.includes(wall.group))
+    .flatMap(wall=>pieces.filter(piece=>piece.x===wall.x&&piece.y===wall.y).map(piece=>piece.id));
   return {
     collectedKeys,
     toggledSwitches,
+    activeWallGroups,
     openDoors,
+    crushedPieceIds:[...new Set(crushedPieceIds)],
     promotedPieceId:movedPiece&&movedPiece.kind==="pawn"&&movedPiece.side==="player"&&movedPiece.y===0?movedPiece.id:null
   };
+}
+
+export function activeWallsForLevel(level,state={}) {
+  const groups=state.activeWallGroups||level.initialActiveWallGroups||[];
+  return [...(level.walls||[]),...(level.toggleWalls||[]).filter(wall=>groups.includes(wall.group))];
 }
