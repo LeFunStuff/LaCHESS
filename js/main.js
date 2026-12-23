@@ -1,4 +1,4 @@
-import { LEVELS } from "./levels.js";
+import { LEVELS } from "./levels.js?v=redesign1";
 import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics, activeWallsForLevel } from "./physics.js";
 
 const $ = id => document.getElementById(id);
