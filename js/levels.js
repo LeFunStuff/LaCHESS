@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, multi-switch gates and player-chosen promotion.
+// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and promotion.
 export const LEVELS = [
   {
     "title": "The First Barricade",
@@ -2381,227 +2381,56 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "Knight's Work",
-    "tag": "KNIGHT / STACKING",
-    "mission": "Find the route.",
-    "description": "knight / stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 21 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
+    "title": "The Queen's Guard",
+    "tag": "ADVANCED / MULTI-CAPTURE",
+    "mission": "Break the blockade",
+    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
+    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
+    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "knight",
+    "mechanic": "multi-capture-corridor",
     "pieces": [
       {
-        "id": "p1",
+        "id": "hero",
         "kind": "rook",
         "x": 0,
-        "y": 4,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
+        "id": "blocker-a",
+        "kind": "knight",
         "x": 1,
-        "y": 3,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "guard",
+        "id": "blocker-b",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-c",
         "kind": "knight",
         "x": 3,
         "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "A Helping Hand",
-    "tag": "TEAMWORK",
-    "mission": "Use the board to your advantage.",
-    "description": "teamwork challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 22 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "team",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 1,
-        "y": 6,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 2,
-        "y": 6,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Switchback",
-    "tag": "MULTI-PIECE",
-    "mission": "Think one move ahead.",
-    "description": "multi-piece challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 23 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "team",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Crossfire",
-    "tag": "MULTI-PIECE",
-    "mission": "Make every piece count.",
-    "description": "multi-piece challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 24 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 2,
-    "mode": "chess",
-    "mechanic": "team",
-    "pieces": [
-      {
-        "id": "p1",
+        "id": "enemy-major",
         "kind": "queen",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 1,
+        "x": 4,
+        "y": 5,
         "side": "enemy"
       },
       {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 4,
-        "y": 2,
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
         "side": "enemy"
       }
     ],
@@ -2611,8 +2440,50 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 1,
+        "y": 6
+      },
+      {
         "x": 2,
         "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
       },
       {
         "x": 3,
@@ -2623,52 +2494,70 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
-        "y": 6
+        "x": 5,
+        "y": 3
       }
     ]
   },
   {
-    "title": "The Missing Step",
-    "tag": "PLATFORMING",
-    "mission": "Find the route.",
-    "description": "platforming challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 25 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
+    "title": "The Double Capture",
+    "tag": "ADVANCED / MULTI-CAPTURE",
+    "mission": "Break the blockade",
+    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
+    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
+    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "platform",
+    "mechanic": "multi-capture-corridor",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "rook",
+        "id": "hero",
+        "kind": "queen",
         "x": 0,
-        "y": 6,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
+        "id": "blocker-a",
         "kind": "rook",
         "x": 1,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "guard",
-        "kind": "rook",
+        "id": "blocker-b",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-c",
+        "kind": "knight",
         "x": 3,
-        "y": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "enemy-major",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
         "side": "enemy"
       }
     ],
     "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
       {
         "x": 1,
         "y": 6
@@ -2684,6 +2573,405 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
+      }
+    ]
+  },
+  {
+    "title": "The Narrow Exchange",
+    "tag": "ADVANCED / MULTI-CAPTURE",
+    "mission": "Break the blockade",
+    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
+    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
+    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "par": 5,
+    "mode": "chess",
+    "mechanic": "multi-capture-corridor",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-a",
+        "kind": "bishop",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-c",
+        "kind": "knight",
+        "x": 3,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "enemy-major",
+        "kind": "queen",
+        "x": 4,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
+      }
+    ]
+  },
+  {
+    "title": "The Last Rank",
+    "tag": "ADVANCED / MULTI-CAPTURE",
+    "mission": "Break the blockade",
+    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
+    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
+    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "par": 5,
+    "mode": "chess",
+    "mechanic": "multi-capture-corridor",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "queen",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-b",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-c",
+        "kind": "knight",
+        "x": 3,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "enemy-major",
+        "kind": "rook",
+        "x": 4,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
+      }
+    ]
+  },
+  {
+    "title": "The Five-Piece Wall",
+    "tag": "ADVANCED / MULTI-CAPTURE",
+    "mission": "Break the blockade",
+    "description": "Three allied blockers, an enemy major piece and the stationary king occupy one narrow rank. The upper wall and lower break prevent a simple detour.",
+    "objective": "Clear all three allied blockers, capture the enemy major piece, then capture the king.",
+    "hint": "Only the rank is open. The three friendly pieces must leave it; the enemy major piece must be captured before the king.",
+    "par": 5,
+    "mode": "chess",
+    "mechanic": "multi-capture-corridor",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker-c",
+        "kind": "bishop",
+        "x": 3,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "enemy-major",
+        "kind": "queen",
+        "x": 4,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ]
   },
