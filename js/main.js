@@ -1,5 +1,5 @@
 import { LEVELS } from "./levels.js";
-import { legalMoves as getLegalMoves, settleAllPieces, validateLevel } from "./physics.js";
+import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const canvas = $("board");
@@ -21,6 +21,12 @@ let screen = "menuScreen";
 let levelIndex = 0;
 let pieces = [];
 let platforms = [];
+let doors = [];
+let keys = [];
+let switches = [];
+let collectedKeys = [];
+let openDoors = [];
+let toggledSwitches = [];
 let selected = null;
 let legal = [];
 let history = [];
@@ -84,8 +90,14 @@ function startLevel(index) {
   const level = LEVELS[index];
   platforms = clone(level.platforms || []);
   walls = clone(level.walls || []);
-  // Any authored initial drop is resolved before the board is shown.
-  pieces = settleAllPieces(clone(level.pieces), platforms, SIZE, walls);
+  doors = clone(level.doors || []);
+  keys = clone(level.keys || []);
+  switches = clone(level.switches || []);
+  collectedKeys = [];
+  openDoors = [];
+  toggledSwitches = [];
+  // Initial drops are resolved once; stationary pieces never receive global gravity.
+  pieces = settleInitialPieces(clone(level.pieces), platforms, SIZE, walls, doors, openDoors);
   const issues = validateLevel({...level,pieces}, SIZE);
   if (issues.length) {
     console.error("Invalid Checkfall stage " + (index + 1) + ":", issues);
@@ -116,11 +128,38 @@ function startLevel(index) {
 }
 
 function movesFor(piece) {
-  return getLegalMoves(piece, pieces, platforms, SIZE, walls);
+  return getLegalMoves(piece, pieces, platforms, SIZE, walls, doors, openDoors);
+}
+
+function updatePuzzleMechanics(movedPiece) {
+  // Keys are collected by landing on their square and permanently open matching gates.
+  for (const key of keys) {
+    if (key.x===movedPiece.x && key.y===movedPiece.y && !collectedKeys.includes(key.id)) {
+      collectedKeys.push(key.id);
+      tone(780,0.12,0.04);
+      showToast("KEY ACQUIRED");
+    }
+  }
+  for (const sw of switches) {
+    if (sw.mode==="toggle" && sw.x===movedPiece.x && sw.y===movedPiece.y) {
+      if (!toggledSwitches.includes(sw.id)) toggledSwitches.push(sw.id);
+      else toggledSwitches=toggledSwitches.filter(id=>id!==sw.id);
+    }
+  }
+  const keyDoors=doors.filter(d=>d.keyId&&collectedKeys.includes(d.keyId)).map(d=>d.id);
+  const toggleDoors=switches.filter(s=>s.mode==="toggle"&&toggledSwitches.includes(s.id)).map(s=>s.doorId);
+  const heldDoors=switches.filter(s=>s.mode!=="toggle"&&pieces.some(p=>p.x===s.x&&p.y===s.y)).map(s=>s.doorId);
+  openDoors=[...new Set([...keyDoors,...toggleDoors,...heldDoors])];
+  // Pawn reaching its promotion rank becomes the configured piece (queen by default).
+  if (movedPiece.kind==="pawn" && movedPiece.side==="player" && movedPiece.y===0) {
+    movedPiece.kind=LEVELS[levelIndex].promotion || "queen";
+    tone(920,0.16,0.045);
+    showToast("PAWN PROMOTED: "+movedPiece.kind.toUpperCase());
+  }
 }
 
 function saveSnapshot() {
-  history.push({ pieces:clone(pieces), moves });
+  history.push({ pieces:clone(pieces), moves, collectedKeys:[...collectedKeys], openDoors:[...openDoors], toggledSwitches:[...toggledSwitches] });
   if (history.length > 80) history.shift();
   updateControls();
 }
@@ -140,7 +179,11 @@ function doMove(piece,x,y) {
 
   // Gravity is a board-wide rule: removing a support can make several pieces fall.
   // Resolve every column bottom-up, preserving vertical order and preventing overlap.
-  pieces = settleAllPieces(pieces, platforms, SIZE, walls);
+  mover.hasMoved = true;
+  const settledMover = settleMovedPiece(mover, pieces, platforms, SIZE, walls, doors, openDoors);
+  mover.x = settledMover.x;
+  mover.y = settledMover.y;
+  updatePuzzleMechanics(mover);
   moves++;
   selected = null;
   legal = [];
@@ -260,6 +303,8 @@ function drawBoard() {
   }
   drawPlatforms();
   drawWalls();
+  drawDoors();
+  drawObjects();
   ctx.strokeStyle = "#513a25";
   ctx.lineWidth = 5;
   ctx.strokeRect(2.5,2.5,835,835);
@@ -275,6 +320,32 @@ function drawWalls() {
     ctx.fillRect(x,y,TILE-14,TILE-14);
     ctx.strokeRect(x,y,TILE-14,TILE-14);
     ctx.restore();
+  }
+}
+
+function drawDoors() {
+  for (const door of doors) {
+    if (openDoors.includes(door.id)) continue;
+    const x=door.x*TILE+8,y=door.y*TILE+8;
+    ctx.save();
+    ctx.fillStyle="#8b4c2d";ctx.strokeStyle="#3b251d";ctx.lineWidth=5;
+    ctx.fillRect(x,y,TILE-16,TILE-16);ctx.strokeRect(x,y,TILE-16,TILE-16);
+    ctx.fillStyle="#e2b65e";ctx.fillRect(x+42,y+18,20,72);
+    ctx.restore();
+  }
+}
+function drawObjects() {
+  for (const key of keys) if (!collectedKeys.includes(key.id)) {
+    ctx.save();ctx.translate(key.x*TILE+60,key.y*TILE+60);ctx.rotate(Math.PI/4);
+    ctx.fillStyle="#f5d45e";ctx.strokeStyle="#754c1d";ctx.lineWidth=5;
+    ctx.fillRect(-15,-15,30,30);ctx.strokeRect(-15,-15,30,30);
+    ctx.restore();
+  }
+  for (const sw of switches) {
+    const pressed=sw.mode==="toggle"?toggledSwitches.includes(sw.id):pieces.some(p=>p.x===sw.x&&p.y===sw.y);
+    ctx.beginPath();ctx.arc(sw.x*TILE+60,sw.y*TILE+60,23,0,Math.PI*2);
+    ctx.fillStyle=pressed?"#f3bd4f":"#8a8e91";ctx.fill();
+    ctx.strokeStyle="#26313a";ctx.lineWidth=5;ctx.stroke();
   }
 }
 
@@ -375,7 +446,7 @@ function boardInput(event) {
   const rect = canvas.getBoundingClientRect();
   const x = Math.floor((event.clientX-rect.left)/rect.width*SIZE);
   const y = Math.floor((event.clientY-rect.top)/rect.height*SIZE);
-  if (!inside(x,y) || wallAt(x,y)) return;
+  if (!inside(x,y) || wallAt(x,y) || (doors.some(d=>d.x===x&&d.y===y)&&!openDoors.includes(doors.find(d=>d.x===x&&d.y===y).id))) return;
   const piece = occupied(x,y);
   if (selected && legal.some(([mx,my])=>mx===x && my===y)) {
     doMove(selected,x,y);
@@ -399,6 +470,9 @@ function undo() {
   const previous = history.pop();
   pieces = previous.pieces;
   moves = previous.moves;
+  collectedKeys = previous.collectedKeys || [];
+  openDoors = previous.openDoors || [];
+  toggledSwitches = previous.toggledSwitches || [];
   selected = null;
   legal = [];
   $("boardHint").textContent = "MOVE UNDONE";
