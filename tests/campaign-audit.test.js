@@ -130,15 +130,19 @@ test("keys and multiple switch requirements jointly open gates",()=>{
     switches:[{id:"s1",x:2,y:2,mode:"hold"},{id:"s2",x:4,y:2,mode:"toggle"}],
     doors:[{id:"gate",requiresKeys:["k"],requiresSwitches:["s1","s2"]}]
   };
-  const pieces=[{id:"p",kind:"rook",x:2,y:2,side:"player"}];
+  const pieces=[
+    {id:"holder",kind:"rook",x:2,y:2,side:"player"},
+    {id:"runner",kind:"knight",x:0,y:1,side:"player"}
+  ];
   let state=resolvePuzzleMechanics(level,pieces,{},null);
   assert.deepEqual(state.openDoors,[]);
-  pieces[0].x=1;pieces[0].y=1;
-  state=resolvePuzzleMechanics(level,pieces,state,pieces[0],{x:2,y:2});
+  const runner=pieces.find(p=>p.id==="runner");
+  runner.x=1;runner.y=1;
+  state=resolvePuzzleMechanics(level,pieces,state,runner,{x:0,y:1});
   assert.deepEqual(state.collectedKeys,["k"]);
   assert.deepEqual(state.openDoors,[]);
-  pieces[0].x=4;pieces[0].y=2;
-  state=resolvePuzzleMechanics(level,pieces,state,pieces[0],{x:1,y:1});
+  runner.x=4;runner.y=2;
+  state=resolvePuzzleMechanics(level,pieces,state,runner,{x:1,y:1});
   assert.deepEqual(state.openDoors,["gate"]);
 });
 
