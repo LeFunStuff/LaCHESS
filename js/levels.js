@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and player-chosen promotion.
+// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and promotion.
 export const LEVELS = [
   {
     "title": "The First Barricade",
@@ -1191,888 +1191,41 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "The Upper Shelf",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Wall of Pieces",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 5,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Queen's Restraint",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Hidden Route",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Broken Rank",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Last Blocker",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "The Queen's Corridor",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "corridor-clear",
-    "pieces": [
-      {
-        "id": "hero",
-        "kind": "queen",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "king",
-        "kind": "king",
-        "x": 6,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
     "title": "The Split Landing",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "stacking-route",
     "pieces": [
       {
         "id": "hero",
-        "kind": "queen",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
         "kind": "knight",
-        "x": 3,
-        "y": 5,
+        "x": 0,
+        "y": 3,
         "side": "player"
       },
       {
-        "id": "enemy-rook",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
+        "id": "ally",
+        "kind": "pawn",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "knight",
+        "x": 0,
+        "y": 6,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "enemy"
       }
@@ -2080,6 +1233,38 @@ export const LEVELS = [
     "platforms": [
       {
         "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 0,
         "y": 6
       },
       {
@@ -2088,6 +1273,14 @@ export const LEVELS = [
       },
       {
         "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
         "y": 6
       },
       {
@@ -2101,6 +1294,69 @@ export const LEVELS = [
     ],
     "walls": [
       {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "The Bishop's Perch",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 0,
+        "y": 1,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
+        "x": 1,
+        "y": 3,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "bishop",
+        "x": 0,
+        "y": 6,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
         "x": 0,
         "y": 4
       },
@@ -2109,16 +1365,198 @@ export const LEVELS = [
         "y": 4
       },
       {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 2
+      }
+    ]
+  },
+  {
+    "title": "A Diagonal Below",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "bishop",
+        "x": 5,
+        "y": 3,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "rook",
+        "x": 2,
+        "y": 6,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "knight",
+        "x": 1,
+        "y": 1,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 0,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
         "x": 2,
         "y": 4
       },
       {
+        "x": 6,
+        "y": 6
+      }
+    ]
+  },
+  {
+    "title": "The Two Knights",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 4,
+        "y": 6,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "bishop",
+        "x": 4,
+        "y": 2,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
         "x": 3,
-        "y": 4
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
       },
       {
         "x": 4,
-        "y": 4
+        "y": 3
       },
       {
         "x": 5,
@@ -2126,7 +1564,310 @@ export const LEVELS = [
       },
       {
         "x": 6,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 5,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ]
+  },
+  {
+    "title": "The Pawn's Shelter",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 0,
+        "y": 1,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
+        "x": 6,
+        "y": 3,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "pawn",
+        "x": 4,
+        "y": 4,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 4
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 4,
+        "y": 0
+      },
+      {
+        "x": 5,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "title": "The Fallen Rook",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 3,
+        "y": 3,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
+        "x": 1,
+        "y": 2,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 4,
+        "y": 6,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "title": "The Bishop's Corner",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 6,
+        "y": 2,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
+        "x": 5,
+        "y": 2,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "rook",
+        "x": 4,
+        "y": 6,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
       },
       {
         "x": 3,
@@ -2138,52 +1879,189 @@ export const LEVELS = [
       },
       {
         "x": 5,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      }
+    ]
+  },
+  {
+    "title": "Stacked Against You",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "stacking-route",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "knight",
+        "x": 5,
+        "y": 6,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
+        "x": 4,
+        "y": 0,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "pawn",
+        "x": 6,
+        "y": 6,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 5,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 5,
+        "y": 5
+      },
+      {
+        "x": 6,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      }
+    ],
+    "walls": [
+      {
+        "x": 5,
+        "y": 0
+      },
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 5,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 6,
         "y": 3
       }
     ]
   },
   {
-    "title": "The Long Exchange",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
-    "par": 4,
+    "title": "The High King",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
+    "par": 5,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "stacking-route",
     "pieces": [
       {
         "id": "hero",
         "kind": "queen",
+        "x": 5,
+        "y": 6,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "knight",
         "x": 0,
         "y": 5,
         "side": "player"
       },
       {
-        "id": "blocker-a",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
+        "id": "guard",
+        "kind": "pawn",
         "x": 4,
         "y": 5,
         "side": "enemy"
@@ -2191,12 +2069,20 @@ export const LEVELS = [
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
-        "y": 5,
+        "x": 3,
+        "y": 0,
         "side": "enemy"
       }
     ],
     "platforms": [
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
       {
         "x": 0,
         "y": 6
@@ -2210,7 +2096,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 5,
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
         "y": 6
       },
       {
@@ -2221,104 +2111,98 @@ export const LEVELS = [
     "walls": [
       {
         "x": 0,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
+        "y": 0
       },
       {
         "x": 5,
-        "y": 4
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
       },
       {
         "x": 6,
-        "y": 4
+        "y": 1
       },
       {
         "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
+        "y": 3
       },
       {
         "x": 5,
-        "y": 3
+        "y": 4
       }
     ]
   },
   {
-    "title": "The Final Barricade",
-    "tag": "ADVANCED / CLEAR THE CORRIDOR",
-    "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
-    "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
+    "title": "The Narrow Crown",
+    "tag": "ADVANCED / STACKING & ROUTING",
+    "mission": "Find the landing route",
+    "description": "A mixed formation of friendly and enemy pieces sits on separated ledges. Use the knight's jump, the slider's line and the pieces themselves as supports.",
+    "objective": "Use the available pieces and their landing positions to capture the stationary king.",
+    "hint": "Do not assume the piece that starts closest to the king is the one that should finish. Check what each move leaves supported.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "corridor-clear",
+    "mechanic": "stacking-route",
     "pieces": [
       {
         "id": "hero",
-        "kind": "queen",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-a",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-b",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "blocker-c",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "enemy-rook",
-        "kind": "rook",
+        "kind": "bishop",
         "x": 4,
-        "y": 5,
+        "y": 0,
+        "side": "player"
+      },
+      {
+        "id": "ally",
+        "kind": "pawn",
+        "x": 0,
+        "y": 2,
+        "side": "player"
+      },
+      {
+        "id": "guard",
+        "kind": "knight",
+        "x": 1,
+        "y": 6,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 6,
-        "y": 5,
+        "x": 5,
+        "y": 3,
         "side": "enemy"
       }
     ],
     "platforms": [
       {
         "x": 0,
-        "y": 6
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 1,
@@ -2326,6 +2210,10 @@ export const LEVELS = [
       },
       {
         "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
         "y": 6
       },
       {
@@ -2339,44 +2227,20 @@ export const LEVELS = [
     ],
     "walls": [
       {
-        "x": 0,
-        "y": 4
+        "x": 6,
+        "y": 0
       },
       {
-        "x": 1,
-        "y": 4
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 5,
+        "y": 1
       },
       {
         "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 3
+        "y": 2
       }
     ]
   },
