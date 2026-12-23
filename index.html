@@ -23,7 +23,7 @@
 <aside class="mission-panel"><div class="panel-label">MISSION BRIEFING</div><h3 id="missionTitle">Find the line.</h3><p id="missionText">Move your rook across the board.</p><div class="goal-box"><span>YOUR OBJECTIVE</span><b id="objectiveText">Capture the red king.</b></div><div class="hint-box" id="hintBox"><span>FIELD NOTE</span><p id="hintText">The rook moves in straight lines.</p></div><div class="mission-footer"><span id="parText">PAR 2 MOVES</span><button id="nextBtn" class="button primary" disabled>NEXT STAGE →</button></div></aside></div>
 </section>
 </main>
-<div class="toast" id="toast" role="status"></div>
+<div class="promotion-overlay" id="promotionOverlay"><div class="promotion-card"><span class="kicker">PAWN PROMOTION</span><h2>Choose your piece</h2><p>The pawn reached the far rank. What should it become?</p><div class="promotion-options"><button data-promote="queen">♛<small>QUEEN</small></button><button data-promote="rook">♜<small>ROOK</small></button><button data-promote="bishop">♝<small>BISHOP</small></button><button data-promote="knight">♞<small>KNIGHT</small></button></div></div></div><div class="toast" id="toast" role="status"></div>
 <div class="win-overlay" id="winOverlay"><div class="win-card"><div class="win-icon">✦</div><div class="kicker">STAGE CLEARED</div><h2>Well played.</h2><p id="winMessage">You solved the puzzle.</p><div class="win-actions"><button class="button ghost" id="winLevels">LEVEL SELECT</button><button class="button primary" id="winNext">NEXT STAGE →</button></div></div></div>
 <script type="module" src="js/main.js"></script>
 </body></html>
