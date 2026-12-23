@@ -4,9 +4,9 @@ export const LEVELS = [
     "title": "The Open File",
     "tag": "FOUNDATIONS / ROOK",
     "mission": "Find the clean line",
-    "description": "A rook has the file. The king is not on it yet. Use the open floor to reposition, then take the king.",
+    "description": "A stone seals the direct file. The short ledge at the start gives the rook a higher lane; cross above the obstruction, then descend onto the king.",
     "objective": "Capture the red king.",
-    "hint": "Rooks travel in straight lines. The shortest route is not always the line you start on.",
+    "hint": "The ledge at (1,5) catches the rook above the floor. Move to the upper lane before crossing the blocked file.",
     "par": 2,
     "mode": "chess",
     "mechanic": "rook-line",
@@ -54,17 +54,26 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
       }
     ],
-    "walls": []
+    "walls": [
+      {
+        "x": 3,
+        "y": 5
+      }
+    ]
   },
   {
     "title": "Diagonal Thinking",
     "tag": "FOUNDATIONS / BISHOP",
     "mission": "Read the diagonals",
-    "description": "A bishop controls the slanted lanes. One stone interrupts the obvious route.",
+    "description": "The king is on the bishop's colour, but not on its current diagonal. A single raised landing square lets the bishop change its line.",
     "objective": "Capture the red king.",
-    "hint": "A bishop never changes colour squares. Look for a clear diagonal.",
+    "hint": "Land on the small ledge at column 2. From there the king lies on a clear diagonal.",
     "par": 3,
     "mode": "chess",
     "mechanic": "bishop-line",
@@ -112,22 +121,21 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
-      }
-    ],
-    "walls": [
+      },
       {
         "x": 2,
-        "y": 5
+        "y": 4
       }
-    ]
+    ],
+    "walls": []
   },
   {
     "title": "Knight's First Leap",
     "tag": "FOUNDATIONS / KNIGHT",
     "mission": "Jump the gap",
-    "description": "The knight ignores intervening pieces and walls. Its landing square still matters.",
+    "description": "The knight must use its L-shaped move to reach the raised square, then jump directly onto the king. No path between the squares matters.",
     "objective": "Capture the red king.",
-    "hint": "Count the L-shapes from the destination, not from the path.",
+    "hint": "A knight's landing is everything. Count two across and one up from the first ledge.",
     "par": 2,
     "mode": "chess",
     "mechanic": "knight-jump",
@@ -142,8 +150,8 @@ export const LEVELS = [
       {
         "id": "king",
         "kind": "king",
-        "x": 5,
-        "y": 5,
+        "x": 4,
+        "y": 4,
         "side": "enemy"
       }
     ],
@@ -175,26 +183,25 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
-      }
-    ],
-    "walls": [
-      {
-        "x": 2,
-        "y": 5
       },
       {
-        "x": 3,
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 4,
         "y": 5
       }
-    ]
+    ],
+    "walls": []
   },
   {
     "title": "Two Ways Through",
     "tag": "FOUNDATIONS / QUEEN",
     "mission": "Choose your line",
-    "description": "The queen can use both ranks and diagonals. A single wall changes which line is safe.",
+    "description": "The queen's file is sealed by a single stone. The upper ledge opens a diagonal approach that a rook could not use.",
     "objective": "Capture the red king.",
-    "hint": "The queen combines rook and bishop movement. Do not waste a move crossing the same lane twice.",
+    "hint": "Use the queen's diagonal movement to get above the stone, then line up with the king.",
     "par": 3,
     "mode": "chess",
     "mechanic": "queen-route",
@@ -242,6 +249,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
       }
     ],
     "walls": [
@@ -255,9 +266,9 @@ export const LEVELS = [
     "title": "One Square at a Time",
     "tag": "FOUNDATIONS / KING",
     "mission": "A king's reach",
-    "description": "The king moves one square in any direction. Use the ledges to keep the route grounded.",
+    "description": "Your king is several squares away from the target. It can only move one square at a time, so every step must keep the route open.",
     "objective": "Capture the red king.",
-    "hint": "Think in adjacent squares. A king cannot make a long jump.",
+    "hint": "The king moves one square in any direction. There is no long move.",
     "par": 4,
     "mode": "chess",
     "mechanic": "king-steps",
@@ -307,20 +318,15 @@ export const LEVELS = [
         "y": 6
       }
     ],
-    "walls": [
-      {
-        "x": 3,
-        "y": 5
-      }
-    ]
+    "walls": []
   },
   {
     "title": "Pawn's Promise",
     "tag": "FOUNDATIONS / PAWN",
     "mission": "Advance with purpose",
-    "description": "A pawn only advances forward. The first move can be two squares, but a wall can stop it.",
+    "description": "A pawn has a narrow staircase of ledges. Climb it to the far rank, choose a promotion, then use the new piece to reach the king.",
     "objective": "Promote the pawn, then capture the red king.",
-    "hint": "The pawn's double-step is available only before its first move.",
+    "hint": "Each ledge supports the next step. The far ledge at column 6 keeps your promoted piece level with the king's file.",
     "par": 5,
     "mode": "chess",
     "mechanic": "pawn-advance",
@@ -368,22 +374,41 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 5
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
       }
     ],
-    "walls": [
-      {
-        "x": 3,
-        "y": 5
-      }
-    ]
+    "walls": []
   },
   {
     "title": "Blocked File",
     "tag": "TACTICS / ROOK + WALL",
     "mission": "Break the line",
-    "description": "The central stone blocks the rook's file. Find a way to approach the target from the other side.",
+    "description": "Two stone posts split the floor into three sections. The rook needs the raised route to cross the broken file and line up with the king.",
     "objective": "Capture the red king.",
-    "hint": "A wall blocks sliding movement, but not a knight's jump.",
+    "hint": "Use the ledge on the left to get above the first post. Look for a clear landing beyond the second.",
     "par": 4,
     "mode": "chess",
     "mechanic": "blocked-file",
@@ -431,6 +456,22 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
       }
     ],
     "walls": [
@@ -441,14 +482,6 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 5
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
       }
     ]
   },
@@ -456,9 +489,9 @@ export const LEVELS = [
     "title": "The Sacrifice",
     "tag": "TACTICS / CAPTURE",
     "mission": "Trade to pass",
-    "description": "An enemy guard occupies the only useful landing square. Remove it before the king can be reached.",
+    "description": "The enemy rook occupies the queen's straight line. Capture the guard first; the king is directly behind it.",
     "objective": "Capture the guard, then the red king.",
-    "hint": "Captures are moves. Removing a guard can open a whole rank.",
+    "hint": "The guard is not decoration: it is the first capture. The king becomes reachable after the rook is removed.",
     "par": 4,
     "mode": "chess",
     "mechanic": "guard-capture",
@@ -515,24 +548,15 @@ export const LEVELS = [
         "y": 6
       }
     ],
-    "walls": [
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      }
-    ]
+    "walls": []
   },
   {
     "title": "High Ground",
     "tag": "TACTICS / LEDGES",
     "mission": "Use the ledge",
-    "description": "A short ledge catches a falling piece above the floor. Use the height to create a diagonal.",
+    "description": "The bishop starts on the lower shelf. A raised landing changes its diagonal so it can reach the king on the far ledge.",
     "objective": "Capture the red king.",
-    "hint": "Ledges catch falls; they do not block chess movement.",
+    "hint": "The middle ledge at column 3 is the turning point. Make sure the landing square is supported.",
     "par": 4,
     "mode": "chess",
     "mechanic": "high-ground",
@@ -548,7 +572,7 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 5,
-        "y": 2,
+        "y": 3,
         "side": "enemy"
       }
     ],
@@ -582,8 +606,12 @@ export const LEVELS = [
         "y": 5
       },
       {
+        "x": 3,
+        "y": 2
+      },
+      {
         "x": 5,
-        "y": 3
+        "y": 4
       }
     ],
     "walls": [
@@ -597,9 +625,9 @@ export const LEVELS = [
     "title": "Checkfall",
     "tag": "TACTICS / MIXED ROUTE",
     "mission": "Make gravity work",
-    "description": "A narrow arrangement of ledges and stone makes the landing square as important as the move.",
+    "description": "A two-stage knight route uses separate ledges to change elevation. The last jump is a diagonal capture onto the king's shelf.",
     "objective": "Capture the red king.",
-    "hint": "Plan where the piece will land after gravity resolves.",
+    "hint": "First land at column 2, then use the raised shelf at column 4 to set up the final capture.",
     "par": 5,
     "mode": "chess",
     "mechanic": "gravity-route",
@@ -610,13 +638,6 @@ export const LEVELS = [
         "x": 0,
         "y": 5,
         "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 3,
-        "y": 5,
-        "side": "enemy"
       },
       {
         "id": "king",
@@ -656,6 +677,14 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
         "x": 5,
         "y": 5
       }
@@ -663,10 +692,10 @@ export const LEVELS = [
     "walls": [
       {
         "x": 2,
-        "y": 4
+        "y": 5
       },
       {
-        "x": 4,
+        "x": 3,
         "y": 4
       }
     ]
