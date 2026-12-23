@@ -364,6 +364,19 @@ function drawObjects() {
     ctx.fillStyle=pressed?"#f3bd4f":"#8a8e91";ctx.fill();
     ctx.strokeStyle="#26313a";ctx.lineWidth=5;ctx.stroke();
   }
+  for (const trigger of LEVELS[levelIndex].triggers||[]) {
+    const x=trigger.x*TILE+60,y=trigger.y*TILE+60;
+    const active=activeWallGroups.includes(trigger.group);
+    ctx.save();
+    ctx.beginPath();ctx.arc(x,y,25,0,Math.PI*2);
+    ctx.fillStyle=active?"#8a55b2":"#b58bd5";ctx.fill();
+    ctx.strokeStyle="#39234c";ctx.lineWidth=6;ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);
+    ctx.strokeStyle="#f1dcff";ctx.lineWidth=4;ctx.stroke();
+    ctx.fillStyle="#f1dcff";ctx.font="bold 17px monospace";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("↻",x,y+1);
+    ctx.restore();
+  }
 }
 
 function drawPlatforms() {
