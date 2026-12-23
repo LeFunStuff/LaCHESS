@@ -4,9 +4,9 @@ export const LEVELS = [
     "title": "The First Barricade",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -123,9 +123,9 @@ export const LEVELS = [
     "title": "Three Pieces Deep",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -133,21 +133,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "bishop",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -161,14 +161,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -233,7 +233,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -242,9 +242,9 @@ export const LEVELS = [
     "title": "The Bishop's Exit",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -361,9 +361,9 @@ export const LEVELS = [
     "title": "The Knight's Detour",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -371,21 +371,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "knight",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -399,14 +399,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -471,7 +471,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -480,9 +480,9 @@ export const LEVELS = [
     "title": "The Lower Wall",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -599,9 +599,9 @@ export const LEVELS = [
     "title": "The Narrow Escape",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -609,21 +609,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "bishop",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -637,14 +637,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -709,7 +709,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -718,9 +718,9 @@ export const LEVELS = [
     "title": "The Double Jump",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -837,9 +837,9 @@ export const LEVELS = [
     "title": "The Blind Corner",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -847,21 +847,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "bishop",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "knight",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -875,14 +875,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -947,7 +947,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -956,9 +956,9 @@ export const LEVELS = [
     "title": "The Long Corridor",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1075,9 +1075,9 @@ export const LEVELS = [
     "title": "The Rook's Patience",
     "tag": "FOUNDATIONS / BLOCKED RANK",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1085,21 +1085,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "knight",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "bishop",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -1113,14 +1113,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -1185,7 +1185,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -1194,9 +1194,9 @@ export const LEVELS = [
     "title": "The Upper Shelf",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1313,9 +1313,9 @@ export const LEVELS = [
     "title": "The Wall of Pieces",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 5,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1323,21 +1323,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "knight",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "knight",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -1351,14 +1351,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -1423,7 +1423,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -1432,9 +1432,9 @@ export const LEVELS = [
     "title": "The Queen's Restraint",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1551,9 +1551,9 @@ export const LEVELS = [
     "title": "The Hidden Route",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1561,21 +1561,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "queen",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "bishop",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -1589,14 +1589,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -1661,7 +1661,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -1670,9 +1670,9 @@ export const LEVELS = [
     "title": "The Broken Rank",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1789,9 +1789,9 @@ export const LEVELS = [
     "title": "The Last Blocker",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -1799,21 +1799,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "rook",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "queen",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "knight",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -1827,14 +1827,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -1899,7 +1899,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -1908,9 +1908,9 @@ export const LEVELS = [
     "title": "The Queen's Corridor",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -2027,9 +2027,9 @@ export const LEVELS = [
     "title": "The Split Landing",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -2037,21 +2037,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "queen",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "bishop",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -2065,14 +2065,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -2137,7 +2137,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
@@ -2146,9 +2146,9 @@ export const LEVELS = [
     "title": "The Long Exchange",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -2265,9 +2265,9 @@ export const LEVELS = [
     "title": "The Final Barricade",
     "tag": "ADVANCED / CLEAR THE CORRIDOR",
     "mission": "Clear the rank without breaking the route",
-    "description": "Three friendly pieces obstruct the rook's lane. The full blocks seal the upper and lower bypasses; only the marked landing squares are safe.",
+    "description": "Three friendly pieces obstruct the rook's lane. Full blocks seal the upper and lower bypasses; each blocker has a distinct escape route.",
     "objective": "Move all three friendly blockers, capture the enemy rook, then take the king.",
-    "hint": "The blockers are not decoration. Each must leave the fifth rank. The enemy rook is a second capture, not the final target.",
+    "hint": "Every blocker is necessary. The enemy rook is a second capture, not the final target. Do not try to go around the wall.",
     "par": 4,
     "mode": "chess",
     "mechanic": "corridor-clear",
@@ -2275,21 +2275,21 @@ export const LEVELS = [
       {
         "id": "hero",
         "kind": "queen",
-        "x": 6,
+        "x": 0,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-a",
         "kind": "rook",
-        "x": 5,
+        "x": 1,
         "y": 5,
         "side": "player"
       },
       {
         "id": "blocker-b",
         "kind": "knight",
-        "x": 4,
+        "x": 2,
         "y": 5,
         "side": "player"
       },
@@ -2303,14 +2303,14 @@ export const LEVELS = [
       {
         "id": "enemy-rook",
         "kind": "rook",
-        "x": 2,
+        "x": 4,
         "y": 5,
         "side": "enemy"
       },
       {
         "id": "king",
         "kind": "king",
-        "x": 0,
+        "x": 6,
         "y": 5,
         "side": "enemy"
       }
@@ -2375,7 +2375,7 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 1,
+        "x": 5,
         "y": 3
       }
     ]
