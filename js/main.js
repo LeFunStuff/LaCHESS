@@ -35,7 +35,7 @@ let audioContext = null;
 const clone = value => JSON.parse(JSON.stringify(value));
 const inside = (x,y) => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
 const occupied = (x,y,ignoreId) => pieces.find(p => p.id !== ignoreId && p.x === x && p.y === y);
-const walls = [];
+let walls = [];
 const wallAt = (x,y) => walls.some(p => p.x === x && p.y === y);
 const blocked = (x,y) => !inside(x,y) || wallAt(x,y);
 
