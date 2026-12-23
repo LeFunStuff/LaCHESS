@@ -146,10 +146,15 @@ function updatePuzzleMechanics(movedPiece) {
       else toggledSwitches=toggledSwitches.filter(id=>id!==sw.id);
     }
   }
-  const keyDoors=doors.filter(d=>d.keyId&&collectedKeys.includes(d.keyId)).map(d=>d.id);
-  const toggleDoors=switches.filter(s=>s.mode==="toggle"&&toggledSwitches.includes(s.id)).map(s=>s.doorId);
-  const heldDoors=switches.filter(s=>s.mode!=="toggle"&&pieces.some(p=>p.x===s.x&&p.y===s.y)).map(s=>s.doorId);
-  openDoors=[...new Set([...keyDoors,...toggleDoors,...heldDoors])];
+  const heldSwitches=switches.filter(s=>s.mode!=="toggle"&&pieces.some(p=>p.x===s.x&&p.y===s.y)).map(s=>s.id);
+  const activeSwitches=[...new Set([...toggledSwitches,...heldSwitches])];
+  openDoors=doors.filter(door=>{
+    const neededKeys=door.requiresKeys || (door.keyId?[door.keyId]:[]);
+    const neededSwitches=door.requiresSwitches || [];
+    const keysReady=neededKeys.every(id=>collectedKeys.includes(id));
+    const switchesReady=neededSwitches.every(id=>activeSwitches.includes(id));
+    return (neededKeys.length+neededSwitches.length)>0 && keysReady && switchesReady;
+  }).map(door=>door.id);
   // Pawn reaching its promotion rank becomes the configured piece (queen by default).
   if (movedPiece.kind==="pawn" && movedPiece.side==="player" && movedPiece.y===0) {
     movedPiece.kind=LEVELS[levelIndex].promotion || "queen";
