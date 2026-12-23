@@ -1,5 +1,5 @@
 import { LEVELS } from "./levels.js";
-import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics } from "./physics.js";
+import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics, activeWallsForLevel } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const canvas = $("board");
@@ -40,6 +40,7 @@ let soundEnabled = true;
 let audioContext = null;
 
 const clone = value => JSON.parse(JSON.stringify(value));
+const getCurrentWalls = () => activeWallsForLevel(LEVELS[levelIndex] || {}, {activeWallGroups});
 const inside = (x,y) => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
 const occupied = (x,y,ignoreId) => pieces.find(p => p.id !== ignoreId && p.x === x && p.y === y);
 let walls = [];
@@ -131,15 +132,23 @@ function startLevel(index) {
 }
 
 function movesFor(piece) {
-  return getLegalMoves(piece, pieces, platforms, SIZE, walls, doors, openDoors);
+  return getLegalMoves(piece, pieces, platforms, SIZE, getCurrentWalls(), doors, openDoors);
 }
 
 function updatePuzzleMechanics(movedPiece,fromPosition=null) {
   const beforeKeys=collectedKeys.length;
-  const state=resolvePuzzleMechanics(LEVELS[levelIndex],pieces,{collectedKeys,toggledSwitches},movedPiece,fromPosition);
+  const state=resolvePuzzleMechanics(LEVELS[levelIndex],pieces,{collectedKeys,toggledSwitches,activeWallGroups},movedPiece,fromPosition);
   collectedKeys=state.collectedKeys;
   toggledSwitches=state.toggledSwitches;
+  activeWallGroups=state.activeWallGroups;
   openDoors=state.openDoors;
+  if(state.crushedPieceIds.length){
+    pieces=pieces.filter(piece=>!state.crushedPieceIds.includes(piece.id));
+    if(selected&&state.crushedPieceIds.includes(selected.id))selected=null;
+    legal=[];
+    tone(120,0.22,0.06);
+    showToast("PURPLE BLOCKS CLOSED — PIECE LOST");
+  }
   if(collectedKeys.length>beforeKeys){tone(780,0.12,0.04);showToast("KEY ACQUIRED");}
   if(state.promotedPieceId){pendingPromotionId=state.promotedPieceId;tone(920,0.16,0.045);}
 }
@@ -165,15 +174,17 @@ function doMove(piece,x,y) {
 
   // Only the moved piece falls; stationary pieces remain fixed and can be used as supports.
   mover.hasMoved = true;
-  const settledMover = settleMovedPiece(mover, pieces, platforms, SIZE, walls, doors, openDoors);
+  const settledMover = settleMovedPiece(mover, pieces, platforms, SIZE, getCurrentWalls(), doors, openDoors);
   mover.x = settledMover.x;
   mover.y = settledMover.y;
   updatePuzzleMechanics(mover,from.get(mover.id));
   // If collecting a key or pressing a switch opens a gate beneath the piece,
   // let it continue falling through that newly opened cell.
   const beforeUnlockFall={x:mover.x,y:mover.y};
-  const afterUnlockFall=settleMovedPiece(mover,pieces,platforms,SIZE,walls,doors,openDoors);
-  if(afterUnlockFall.y!==mover.y||afterUnlockFall.x!==mover.x){
+  const afterUnlockFall=pieces.some(piece=>piece.id===mover.id)
+    ? settleMovedPiece(mover,pieces,platforms,SIZE,getCurrentWalls(),doors,openDoors)
+    : mover;
+  if(pieces.some(piece=>piece.id===mover.id)&&(afterUnlockFall.y!==mover.y||afterUnlockFall.x!==mover.x)){
     mover.x=afterUnlockFall.x;mover.y=afterUnlockFall.y;
     updatePuzzleMechanics(mover,beforeUnlockFall);
   }
@@ -308,14 +319,17 @@ function drawBoard() {
 }
 
 function drawWalls() {
-  for (const wall of walls) {
+  const allWalls=[...walls,...(LEVELS[levelIndex].toggleWalls||[]).filter(w=>activeWallGroups.includes(w.group))];
+  for (const wall of allWalls) {
     const x=wall.x*TILE+7,y=wall.y*TILE+7;
     ctx.save();
-    ctx.fillStyle="#4b514f";
-    ctx.strokeStyle="#202927";
+    const isToggle=(LEVELS[levelIndex].toggleWalls||[]).some(w=>w.x===wall.x&&w.y===wall.y&&activeWallGroups.includes(w.group));
+    ctx.fillStyle=isToggle?"#754b9b":"#4b514f";
+    ctx.strokeStyle=isToggle?"#39204f":"#202927";
     ctx.lineWidth=5;
     ctx.fillRect(x,y,TILE-14,TILE-14);
     ctx.strokeRect(x,y,TILE-14,TILE-14);
+    if(isToggle){ctx.fillStyle="#c99be8";ctx.fillRect(x+10,y+10,TILE-34,TILE-34);}
     ctx.restore();
   }
 }
@@ -470,6 +484,7 @@ function undo() {
   collectedKeys = previous.collectedKeys || [];
   openDoors = previous.openDoors || [];
   toggledSwitches = previous.toggledSwitches || [];
+  activeWallGroups = previous.activeWallGroups || [];
   pendingPromotionId = null;
   $("promotionOverlay").classList.remove("show");
   selected = null;
