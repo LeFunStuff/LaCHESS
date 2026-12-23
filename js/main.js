@@ -98,8 +98,9 @@ function startLevel(index) {
   collectedKeys = [];
   openDoors = [];
   toggledSwitches = [];
-  // Initial drops are resolved once; stationary pieces never receive global gravity.
-  pieces = settleInitialPieces(clone(level.pieces), platforms, SIZE, walls, doors, openDoors);
+  activeWallGroups = clone(level.initialActiveWallGroups || []);
+  // Authored starts are stable; settle is a defensive check using currently active walls.
+  pieces = settleInitialPieces(clone(level.pieces), platforms, SIZE, getCurrentWalls(), doors, openDoors);
   const issues = validateLevel({...level,pieces}, SIZE);
   if (issues.length) {
     console.error("Invalid Checkfall stage " + (index + 1) + ":", issues);
@@ -154,7 +155,7 @@ function updatePuzzleMechanics(movedPiece,fromPosition=null) {
 }
 
 function saveSnapshot() {
-  history.push({ pieces:clone(pieces), moves, collectedKeys:[...collectedKeys], openDoors:[...openDoors], toggledSwitches:[...toggledSwitches] });
+  history.push({ pieces:clone(pieces), moves, collectedKeys:[...collectedKeys], openDoors:[...openDoors], toggledSwitches:[...toggledSwitches], activeWallGroups:[...activeWallGroups] });
   if (history.length > 80) history.shift();
   updateControls();
 }
@@ -178,6 +179,11 @@ function doMove(piece,x,y) {
   mover.x = settledMover.x;
   mover.y = settledMover.y;
   updatePuzzleMechanics(mover,from.get(mover.id));
+  if(!pieces.some(piece=>piece.id===mover.id)){
+    moves++;selected=null;legal=[];busy=false;draw();updateControls();
+    if(!pieces.some(piece=>piece.side==="enemy"&&piece.kind==="king"))completeLevel();
+    return;
+  }
   // If collecting a key or pressing a switch opens a gate beneath the piece,
   // let it continue falling through that newly opened cell.
   const beforeUnlockFall={x:mover.x,y:mover.y};
