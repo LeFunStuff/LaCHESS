@@ -2414,14 +2414,14 @@ export const LEVELS = [
       {
         "id": "trigger-knight",
         "kind": "knight",
-        "x": 5,
-        "y": 5,
+        "x": 6,
+        "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -2462,8 +2462,8 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
-        "y": 4
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -2536,8 +2536,8 @@ export const LEVELS = [
     "triggers": [
       {
         "id": "trigger",
-        "x": 6,
-        "y": 3,
+        "x": 5,
+        "y": 2,
         "group": "purple"
       }
     ]
@@ -2716,14 +2716,14 @@ export const LEVELS = [
       {
         "id": "trigger-knight",
         "kind": "knight",
-        "x": 5,
+        "x": 6,
         "y": 4,
         "side": "player"
       },
       {
         "id": "bishop",
         "kind": "bishop",
-        "x": 4,
+        "x": 5,
         "y": 5,
         "side": "player"
       },
@@ -2770,6 +2770,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 5
+      },
+      {
+        "x": 5,
+        "y": 3
       }
     ],
     "walls": [
@@ -2842,7 +2846,7 @@ export const LEVELS = [
     "triggers": [
       {
         "id": "trigger",
-        "x": 6,
+        "x": 5,
         "y": 2,
         "group": "purple"
       }
