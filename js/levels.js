@@ -148,7 +148,7 @@ export const LEVELS = [
     "mission": "Clear the rook's line",
     "description": "A friendly knight is blocking your rook. Move the knight first. It will settle on the small ledge; then the rook has a clear shot at the king.",
     "objective": "Move the knight aside, then capture the king.",
-    "hint": "The knight can jump from (3,6) to the ledge at (4,4). Once it leaves the fifth rank, your rook's path is clear.",
+    "hint": "Move the knight from (2,5) to (3,3). The ledge at (3,4) catches it. Once it leaves the fifth rank, your rook's path is clear.",
     "par": 2,
     "mechanic": "blocker",
     "pieces": [
