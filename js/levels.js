@@ -1,4 +1,4 @@
-// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, switches and promotion.
+// Checkfall campaign: 60 authored puzzle layouts using one-way ledges, full walls, keys, multi-switch gates and player-chosen promotion.
 export const LEVELS = [
   {
     "title": "The First Barricade",
@@ -6086,10 +6086,10 @@ export const LEVELS = [
     "title": "The Fourfold Vault",
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
-    "description": "A key and four held plates open a two-cell gate. A bishop blocks the rank. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "description": "Two keys and four toggle plates open a two-cell gate. A bishop blocks the rank. The stone spine is two cells thick; only its paired gates can open.",
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6187,6 +6187,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -6248,6 +6252,11 @@ export const LEVELS = [
         "id": "vault-key-51",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-51",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -6256,28 +6265,28 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-51",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-51",
         "x": 1,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-51",
         "x": 5,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
@@ -6286,7 +6295,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-51"
+          "vault-key-51",
+          "upper-key-51"
         ],
         "requiresSwitches": [
           "a-51",
@@ -6300,7 +6310,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-51"
+          "vault-key-51",
+          "upper-key-51"
         ],
         "requiresSwitches": [
           "a-51",
@@ -6316,9 +6327,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Four runners, a key, a bishop and the rook all have separate jobs. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6416,6 +6427,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -6477,6 +6492,11 @@ export const LEVELS = [
         "id": "vault-key-52",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-52",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -6485,28 +6505,28 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-52",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-52",
         "x": 1,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-52",
         "x": 5,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
@@ -6515,7 +6535,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-52"
+          "vault-key-52",
+          "upper-key-52"
         ],
         "requiresSwitches": [
           "a-52",
@@ -6529,7 +6550,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-52"
+          "vault-key-52",
+          "upper-key-52"
         ],
         "requiresSwitches": [
           "a-52",
@@ -6545,9 +6567,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "The gate requires the key and all four signals at once. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6645,6 +6667,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -6706,6 +6732,11 @@ export const LEVELS = [
         "id": "vault-key-53",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-53",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -6714,28 +6745,28 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-53",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-53",
         "x": 1,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-53",
         "x": 5,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
@@ -6744,7 +6775,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-53"
+          "vault-key-53",
+          "upper-key-53"
         ],
         "requiresSwitches": [
           "a-53",
@@ -6758,7 +6790,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-53"
+          "vault-key-53",
+          "upper-key-53"
         ],
         "requiresSwitches": [
           "a-53",
@@ -6774,9 +6807,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "The key is on the far side; the upper-left runner must reach a separate plate. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -6874,6 +6907,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -6935,6 +6972,11 @@ export const LEVELS = [
         "id": "vault-key-54",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-54",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -6943,28 +6985,28 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-54",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-54",
         "x": 1,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-54",
         "x": 5,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
@@ -6973,7 +7015,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-54"
+          "vault-key-54",
+          "upper-key-54"
         ],
         "requiresSwitches": [
           "a-54",
@@ -6987,7 +7030,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-54"
+          "vault-key-54",
+          "upper-key-54"
         ],
         "requiresSwitches": [
           "a-54",
@@ -7003,9 +7047,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "The bishop must vacate the rank without reaching the key or a switch. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -7103,6 +7147,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -7164,6 +7212,11 @@ export const LEVELS = [
         "id": "vault-key-55",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-55",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -7172,28 +7225,28 @@ export const LEVELS = [
         "x": 0,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "b-55",
         "x": 1,
         "y": 3,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "c-55",
         "x": 1,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       },
       {
         "id": "d-55",
         "x": 5,
         "y": 2,
         "doorId": "master-gate",
-        "mode": "hold"
+        "mode": "toggle"
       }
     ],
     "doors": [
@@ -7202,7 +7255,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-55"
+          "vault-key-55",
+          "upper-key-55"
         ],
         "requiresSwitches": [
           "a-55",
@@ -7216,7 +7270,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-55"
+          "vault-key-55",
+          "upper-key-55"
         ],
         "requiresSwitches": [
           "a-55",
@@ -7232,9 +7287,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "Four toggle plates latch open, but the double gate still blocks the direct route. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -7332,6 +7387,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -7393,6 +7452,11 @@ export const LEVELS = [
         "id": "vault-key-56",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-56",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -7431,7 +7495,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-56"
+          "vault-key-56",
+          "upper-key-56"
         ],
         "requiresSwitches": [
           "a-56",
@@ -7445,7 +7510,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-56"
+          "vault-key-56",
+          "upper-key-56"
         ],
         "requiresSwitches": [
           "a-56",
@@ -7461,9 +7527,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "The switches remember activation. Reposition the runners only after the full circuit is set. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -7561,6 +7627,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -7622,6 +7692,11 @@ export const LEVELS = [
         "id": "vault-key-57",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-57",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -7660,7 +7735,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-57"
+          "vault-key-57",
+          "upper-key-57"
         ],
         "requiresSwitches": [
           "a-57",
@@ -7674,7 +7750,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-57"
+          "vault-key-57",
+          "upper-key-57"
         ],
         "requiresSwitches": [
           "a-57",
@@ -7690,9 +7767,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "A two-cell wall prevents knights from jumping straight to the king. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -7790,6 +7867,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -7851,6 +7932,11 @@ export const LEVELS = [
         "id": "vault-key-58",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-58",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -7889,7 +7975,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-58"
+          "vault-key-58",
+          "upper-key-58"
         ],
         "requiresSwitches": [
           "a-58",
@@ -7903,7 +7990,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-58"
+          "vault-key-58",
+          "upper-key-58"
         ],
         "requiresSwitches": [
           "a-58",
@@ -7919,9 +8007,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "A key, four signals and a blocked rank must all be handled before the final rook move. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -8019,6 +8107,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -8080,6 +8172,11 @@ export const LEVELS = [
         "id": "vault-key-59",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-59",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -8118,7 +8215,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-59"
+          "vault-key-59",
+          "upper-key-59"
         ],
         "requiresSwitches": [
           "a-59",
@@ -8132,7 +8230,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-59"
+          "vault-key-59",
+          "upper-key-59"
         ],
         "requiresSwitches": [
           "a-59",
@@ -8148,9 +8247,9 @@ export const LEVELS = [
     "tag": "MASTER / KEY + FOUR SWITCHES",
     "mission": "Complete the master circuit",
     "description": "The final puzzle combines a key, four switches, stacked starts and a double-width gate. The stone spine is two cells thick; only its paired gates can open.",
-    "objective": "Collect the key, activate all four plates, clear the bishop, and capture the red king.",
-    "hint": "The first two knights reach the low plates. The supported knight reaches the upper plate. The far knight collects the key on its plate. Move the bishop away, then send the rook through both gates.",
-    "par": 6,
+    "objective": "Collect both keys, activate all four toggle plates, clear the bishop, and capture the red king.",
+    "hint": "The key-runner must visit its plate and then the upper key. The far knight collects the second key while activating the fourth plate. The other two knights set the lower plates. Move the bishop off the rank, then send the rook through both gates.",
+    "par": 7,
     "mode": "chess",
     "mechanic": "master-circuit",
     "pieces": [
@@ -8248,6 +8347,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
       }
     ],
     "walls": [
@@ -8309,6 +8412,11 @@ export const LEVELS = [
         "id": "vault-key-60",
         "x": 5,
         "y": 2
+      },
+      {
+        "id": "upper-key-60",
+        "x": 2,
+        "y": 0
       }
     ],
     "switches": [
@@ -8347,7 +8455,8 @@ export const LEVELS = [
         "x": 3,
         "y": 5,
         "requiresKeys": [
-          "vault-key-60"
+          "vault-key-60",
+          "upper-key-60"
         ],
         "requiresSwitches": [
           "a-60",
@@ -8361,7 +8470,8 @@ export const LEVELS = [
         "x": 4,
         "y": 5,
         "requiresKeys": [
-          "vault-key-60"
+          "vault-key-60",
+          "upper-key-60"
         ],
         "requiresSwitches": [
           "a-60",
