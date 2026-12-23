@@ -145,17 +145,24 @@ function doMove(piece,x,y) {
   legal = [];
   busy = true;
 
-  const falls = pieces.map(item => ({
-    id:item.id,
-    from:from.get(item.id) || {x:item.x,y:item.y},
-    to:{x:item.x,y:item.y}
-  })).filter(item => item.from.x !== item.to.x || item.from.y !== item.to.y);
+  const falls = pieces.map(item => {
+    const start = from.get(item.id) || {x:item.x,y:item.y};
+    return {
+      id:item.id,
+      from:start,
+      via:item.id === mover.id ? {x,y} : start,
+      to:{x:item.x,y:item.y}
+    };
+  }).filter(item =>
+    item.from.x !== item.via.x || item.from.y !== item.via.y ||
+    item.via.x !== item.to.x || item.via.y !== item.to.y
+  );
 
   animation = {
     pieces:falls,
     start:performance.now(),
     travel:165,
-    fall:Math.max(0,...falls.map(item => Math.max(0,item.to.y-item.from.y)))*135
+    fall:Math.max(0,...falls.map(item => Math.max(0,item.to.y-item.via.y)))*135
   };
   tone(410,0.08);
   $("boardHint").textContent = falls.some(item => item.to.y > item.from.y) ? "GRAVITY — PIECES SETTLING" : "PIECE SETTLED";
@@ -188,17 +195,18 @@ function visualPosition(piece) {
   const elapsed = performance.now() - animation.start;
   const moveT = Math.min(1,elapsed / animation.travel);
   const ease = 1 - Math.pow(1-moveT,3);
-  const startX = motion.from.x, startY = motion.from.y;
-  const moveX = motion.to.x, moveY = motion.from.y;
   if (elapsed <= animation.travel) {
     return {
-      x:startX + (moveX-startX)*ease,
-      y:startY + (moveY-startY)*ease
+      x:motion.from.x + (motion.via.x-motion.from.x)*ease,
+      y:motion.from.y + (motion.via.y-motion.from.y)*ease
     };
   }
   const fallT = animation.fall ? Math.min(1,(elapsed-animation.travel)/animation.fall) : 1;
   const dropEase = 1 - Math.pow(1-fallT,3);
-  return {x:moveX,y:moveY+(motion.to.y-moveY)*dropEase};
+  return {
+    x:motion.via.x + (motion.to.x-motion.via.x)*dropEase,
+    y:motion.via.y + (motion.to.y-motion.via.y)*dropEase
+  };
 }
 
 function completeLevel() {
