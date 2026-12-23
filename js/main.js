@@ -35,8 +35,9 @@ let audioContext = null;
 const clone = value => JSON.parse(JSON.stringify(value));
 const inside = (x,y) => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
 const occupied = (x,y,ignoreId) => pieces.find(p => p.id !== ignoreId && p.x === x && p.y === y);
-const platformAt = (x,y) => platforms.some(p => p.x === x && p.y === y);
-const blocked = (x,y) => !inside(x,y) || platformAt(x,y);
+const walls = [];
+const wallAt = (x,y) => walls.some(p => p.x === x && p.y === y);
+const blocked = (x,y) => !inside(x,y) || wallAt(x,y);
 
 function tone(freq, duration=0.075, volume=0.035) {
   if (!soundEnabled) return;
@@ -81,7 +82,7 @@ function renderLevels() {
 function startLevel(index) {
   levelIndex = index;
   const level = LEVELS[index];
-  if (index < 20) {
+  if (true) {
     const issues = validateLevel(level, SIZE);
     if (issues.length) {
       console.error("Invalid Checkfall stage " + (index + 1) + ":", issues);
@@ -91,6 +92,7 @@ function startLevel(index) {
   }
   pieces = clone(level.pieces);
   platforms = clone(level.platforms || []);
+  walls = clone(level.walls || []);
   selected = null;
   legal = [];
   history = [];
@@ -115,7 +117,7 @@ function startLevel(index) {
 }
 
 function movesFor(piece) {
-  return getLegalMoves(piece, pieces, platforms, SIZE);
+  return getLegalMoves(piece, pieces, platforms, SIZE, walls);
 }
 
 function saveSnapshot() {
@@ -139,7 +141,7 @@ function doMove(piece,x,y) {
 
   // Gravity is a board-wide rule: removing a support can make several pieces fall.
   // Resolve every column bottom-up, preserving vertical order and preventing overlap.
-  pieces = settleAllPieces(pieces, platforms, SIZE);
+  pieces = settleAllPieces(pieces, platforms, SIZE, walls);
   moves++;
   selected = null;
   legal = [];
@@ -258,9 +260,23 @@ function drawBoard() {
     }
   }
   drawPlatforms();
+  drawWalls();
   ctx.strokeStyle = "#513a25";
   ctx.lineWidth = 5;
   ctx.strokeRect(2.5,2.5,835,835);
+}
+
+function drawWalls() {
+  for (const wall of walls) {
+    const x=wall.x*TILE+7,y=wall.y*TILE+7;
+    ctx.save();
+    ctx.fillStyle="#4b514f";
+    ctx.strokeStyle="#202927";
+    ctx.lineWidth=5;
+    ctx.fillRect(x,y,TILE-14,TILE-14);
+    ctx.strokeRect(x,y,TILE-14,TILE-14);
+    ctx.restore();
+  }
 }
 
 function drawPlatforms() {
@@ -360,7 +376,7 @@ function boardInput(event) {
   const rect = canvas.getBoundingClientRect();
   const x = Math.floor((event.clientX-rect.left)/rect.width*SIZE);
   const y = Math.floor((event.clientY-rect.top)/rect.height*SIZE);
-  if (!inside(x,y) || platformAt(x,y)) return;
+  if (!inside(x,y) || wallAt(x,y)) return;
   const piece = occupied(x,y);
   if (selected && legal.some(([mx,my])=>mx===x && my===y)) {
     doMove(selected,x,y);
