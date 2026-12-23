@@ -188,6 +188,8 @@ function animateMove(now) {
     draw();
     if (pieces.some(p => p.side === "enemy" && p.kind === "king")) {
       showToast("Piece settled. Your move.");
+    } else {
+      completeLevel();
     }
     return;
   }
