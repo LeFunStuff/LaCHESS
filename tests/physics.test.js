@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { legalMoves, settleAllPieces, validateLevel } from "../js/physics.js";
+
+test("a rook cannot slide through a piece or platform",()=>{
+ const rook={id:"r",kind:"rook",side:"player",x:0,y:3};
+ const pieces=[rook,{id:"p",kind:"pawn",side:"player",x:0,y:1}];
+ const moves=legalMoves(rook,pieces,[{x:0,y:2}],7);
+ assert.deepEqual(moves,[]);
+});
+
+test("a knight jumps over occupied squares",()=>{
+ const knight={id:"n",kind:"knight",side:"player",x:1,y:5};
+ const pieces=[knight,{id:"b",kind:"bishop",side:"player",x:2,y:5}];
+ assert.ok(legalMoves(knight,pieces,[],7).some(([x,y])=>x===3&&y===4));
+});
+
+test("removing a support makes every unsupported stack member fall",()=>{
+ const pieces=[
+  {id:"top",kind:"knight",side:"player",x:2,y:2},
+  {id:"bottom",kind:"rook",side:"player",x:2,y:3}
+ ];
+ const settled=settleAllPieces(pieces,[],7);
+ assert.equal(settled.find(p=>p.id==="bottom").y,6);
+ assert.equal(settled.find(p=>p.id==="top").y,5);
+});
+
+test("platforms catch pieces and preserve vertical order",()=>{
+ const pieces=[
+  {id:"top",kind:"knight",side:"player",x:3,y:1},
+  {id:"bottom",kind:"rook",side:"player",x:3,y:3}
+ ];
+ const settled=settleAllPieces(pieces,[{x:3,y:5}],7);
+ assert.equal(settled.find(p=>p.id==="bottom").y,4);
+ assert.equal(settled.find(p=>p.id==="top").y,3);
+});
+
+test("gravity resolution never overlaps pieces and is stable",()=>{
+ const pieces=[
+  {id:"a",kind:"rook",side:"player",x:0,y:0},
+  {id:"b",kind:"bishop",side:"player",x:0,y:2},
+  {id:"c",kind:"knight",side:"player",x:0,y:4}
+ ];
+ const once=settleAllPieces(pieces,[],7);
+ const twice=settleAllPieces(once,[],7);
+ assert.deepEqual(twice,once);
+ assert.equal(new Set(once.map(p=>p.x+","+p.y)).size,once.length);
+});
+
+test("level validator reports floating pieces and accepts supported pieces",()=>{
+ const invalid={pieces:[{id:"r",kind:"rook",side:"player",x:0,y:2},{id:"k",kind:"king",side:"enemy",x:6,y:6}],platforms:[]};
+ assert.ok(validateLevel(invalid).some(error=>error.includes("unsupported")));
+ const valid={pieces:[{id:"r",kind:"rook",side:"player",x:0,y:5},{id:"k",kind:"king",side:"enemy",x:6,y:5}],platforms:[{x:0,y:6},{x:6,y:6}]};
+ assert.deepEqual(validateLevel(valid),[]);
+});
