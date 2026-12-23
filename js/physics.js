@@ -88,6 +88,19 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
     }
   }
   for(const w of walls)if(has(platforms,w.x,w.y))errors.push("Wall overlaps platform at "+w.x+","+w.y+".");
+  const toggleCells=new Set();
+  for(const w of level.toggleWalls||[]){
+    if(!Number.isInteger(w.x)||!Number.isInteger(w.y)||!inside(w.x,w.y,size))errors.push("Toggle wall outside board.");
+    const k=w.x+","+w.y;
+    if(toggleCells.has(k))errors.push("Duplicate toggle wall at "+k+".");
+    toggleCells.add(k);
+    if(has(walls,w.x,w.y)||has(platforms,w.x,w.y))errors.push("Toggle wall overlaps another solid at "+k+".");
+    if(!w.group)errors.push("Toggle wall missing group at "+k+".");
+  }
+  for(const t of level.triggers||[]){
+    if(!Number.isInteger(t.x)||!Number.isInteger(t.y)||!inside(t.x,t.y,size))errors.push("Trigger outside board.");
+    if(!(level.toggleWalls||[]).some(w=>w.group===t.group))errors.push("Trigger references missing wall group "+t.group+".");
+  }
   for(const p of pieces){
     if(!Number.isInteger(p.x)||!Number.isInteger(p.y)||!inside(p.x,p.y,size))errors.push("Piece "+p.id+" outside board.");
     const key=p.x+","+p.y;
