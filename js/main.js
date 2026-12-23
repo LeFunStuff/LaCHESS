@@ -470,6 +470,8 @@ function undo() {
   collectedKeys = previous.collectedKeys || [];
   openDoors = previous.openDoors || [];
   toggledSwitches = previous.toggledSwitches || [];
+  pendingPromotionId = null;
+  $("promotionOverlay").classList.remove("show");
   selected = null;
   legal = [];
   $("boardHint").textContent = "MOVE UNDONE";
@@ -518,6 +520,8 @@ document.addEventListener("keydown",event => {
   if (event.key.toLowerCase() === "u" && screen === "gameScreen") undo();
   if (event.key.toLowerCase() === "r" && screen === "gameScreen") restart();
   if (event.key === "Escape") {
+    $("promotionOverlay").classList.remove("show");
+    pendingPromotionId = null;
     if ($("winOverlay").classList.contains("show")) $("winOverlay").classList.remove("show");
     else if (screen === "gameScreen") showScreen("selectScreen");
     else showScreen("menuScreen");
