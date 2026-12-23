@@ -16,10 +16,10 @@ Eight handcrafted puzzles introduce the game in two acts:
 - **Puzzles 6–8 — Laser puzzles.** Rotate mirrors to redirect a beam and strike the opposing king.
 
 Features:
-- Responsive desktop and mobile layout.
+- Canvas-rendered playfield with responsive desktop and mobile controls.\n- Animated movement, eased falling, landing squash, impact particles and camera shake.
 - Click/tap controls; no keyboard required.
-- Legal movement highlighting for chess pieces.
-- Gravity and simple board collision.
+- Legal chess movement with selectable destinations and landing markers.
+- Animated grid-based gravity, landing, piece stacking and platform collision.
 - Laser reflection, mirror rotation and beam tracing.
 - Undo, restart, hints, move/par tracking and puzzle completion.
 - Local progress saved in the browser.
