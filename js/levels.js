@@ -2843,10 +2843,10 @@ export const LEVELS = [
     "title": "The Brass Passage",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "One key opens a two-cell gate. The bishop blocks the lower approach; two full blocks prevent the queen from slipping around it. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "One key opens a two-cell gate. The bishop blocks the lower approach; two full blocks prevent the queen from slipping around it. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -2868,6 +2868,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -2982,10 +2989,10 @@ export const LEVELS = [
     "title": "The Locked Rank",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key is on a higher ledge. The rook must return to the lower lane after collecting it. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The key is on a higher ledge. The rook must return to the lower lane after collecting it. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3007,6 +3014,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 0,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3117,10 +3131,10 @@ export const LEVELS = [
     "title": "The Keeper's Detour",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The upper key and lower blocker force two different pieces to move. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The upper key and lower blocker force two different pieces to move. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3142,6 +3156,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -3256,10 +3277,10 @@ export const LEVELS = [
     "title": "The Split Corridor",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The sealed spine has no route around it; both gate cells open from one key. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The sealed spine has no route around it; both gate cells open from one key. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3281,6 +3302,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 0,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3391,10 +3419,10 @@ export const LEVELS = [
     "title": "The Key and the Knight",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The rook can collect the key, but the helper must vacate the rank before the crossing. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The rook can collect the key, but the helper must vacate the rank before the crossing. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3416,6 +3444,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -3530,10 +3565,10 @@ export const LEVELS = [
     "title": "The Iron Seam",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "A full stone wall prevents a high detour. The key is the only way through. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "A full stone wall prevents a high detour. The key is the only way through. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3555,6 +3590,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 0,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3665,10 +3707,10 @@ export const LEVELS = [
     "title": "The Brass Stair",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key rests on a one-way ledge; the helper's landing square is part of the route. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The key rests on a one-way ledge; the helper's landing square is part of the route. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3690,6 +3732,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -3804,10 +3853,10 @@ export const LEVELS = [
     "title": "The Narrow Crossing",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "Two gates share one key. The bishop must leave the rank before the rook can cross. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "Two gates share one key. The bishop must leave the rank before the rook can cross. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3829,6 +3878,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 0,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
@@ -3939,10 +3995,10 @@ export const LEVELS = [
     "title": "The Last Tumbler",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The key is above the starting square. The helper cannot collect it for you. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The key is above the starting square. The helper cannot collect it for you. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -3964,6 +4020,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 1,
         "y": 5,
         "side": "enemy"
       }
@@ -4078,10 +4141,10 @@ export const LEVELS = [
     "title": "The Vault Rank",
     "tag": "KEYS / DOUBLE SOLID GATE",
     "mission": "Open the sealed rank",
-    "description": "The final key passage tests the difference between a ledge and a solid wall. Green ledges catch falling pieces; the stone spine is a full wall.",
-    "objective": "Collect the key, move the bishop off the rank, and capture the red king.",
-    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The stone blocks above it prevent a diagonal shortcut.",
-    "par": 4,
+    "description": "The final key passage tests the difference between a ledge and a solid wall. Green ledges catch falling pieces; the stone spine is a full wall. An enemy rook guards the far landing; it must be captured before the king.",
+    "objective": "Collect the key, clear the bishop, pass both gates, capture the enemy rook, then take the king.",
+    "hint": "The key opens both gate cells. The bishop must leave the fifth rank. The enemy rook is a second target; the king cannot be taken first.",
+    "par": 5,
     "mode": "chess",
     "mechanic": "key-gate",
     "pieces": [
@@ -4103,6 +4166,13 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 0,
+        "y": 5,
+        "side": "enemy"
+      },
+      {
+        "id": "enemy-guard",
+        "kind": "rook",
+        "x": 5,
         "y": 5,
         "side": "enemy"
       }
