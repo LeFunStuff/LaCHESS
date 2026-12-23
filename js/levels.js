@@ -6,7 +6,7 @@ export const LEVELS = [
     "mission": "Find the clean line",
     "description": "A stone seals the direct file. The short ledge at the start gives the rook a higher lane; cross above the obstruction, then descend onto the king.",
     "objective": "Capture the red king.",
-    "hint": "The ledge at (1,5) catches the rook above the floor. Move to the upper lane before crossing the blocked file.",
+    "hint": "The starting ledge at column 0 catches the rook above the stone. Move to the upper lane before crossing the blocked file.",
     "par": 2,
     "mode": "chess",
     "mechanic": "rook-line",
