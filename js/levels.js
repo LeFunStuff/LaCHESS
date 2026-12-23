@@ -1,4 +1,4 @@
-// Original Checkfall campaign data. Every stage is normalized by the deterministic physics validator at load.
+// Checkfall campaign: authored stages with one-way ledges, solid walls, keys, gates, switches and promotion.
 export const LEVELS = [
   {
     "title": "Straight Ahead",
@@ -1366,1370 +1366,35 @@ export const LEVELS = [
     ]
   },
   {
-    "title": "Locked Out",
-    "tag": "KEYS / GATES",
-    "mission": "Use the board to your advantage.",
-    "description": "keys / gates challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 26 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "key",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "king",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 3,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Key Carrier",
-    "tag": "KEYS / ROUTING",
-    "mission": "Think one move ahead.",
-    "description": "keys / routing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 27 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "key",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 4,
-        "y": 3,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Pressure Plate",
-    "tag": "SWITCHES",
-    "mission": "Make every piece count.",
-    "description": "switches challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 28 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "switch",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 1,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 3,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Open Sesame",
-    "tag": "SWITCHES / GATES",
-    "mission": "Find the route.",
-    "description": "switches / gates challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 29 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "switch",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "One Way Down",
-    "tag": "GRAVITY / ROUTING",
-    "mission": "Use the board to your advantage.",
-    "description": "gravity / routing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 30 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "gravity",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 4,
-        "y": 3,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Fragile Ground",
-    "tag": "COLLAPSING PLATFORMS",
-    "mission": "Think one move ahead.",
-    "description": "collapsing platforms challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 31 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "collapse",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 3,
-        "y": 6,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Safe Square",
-    "tag": "PRECISION LANDING",
-    "mission": "Make every piece count.",
-    "description": "precision landing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 32 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "landing",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 2,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "A Moving Target",
-    "tag": "MOVING PLATFORMS",
-    "mission": "Find the route.",
-    "description": "moving platforms challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 33 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "moving",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 0,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 2,
-        "y": 3,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Lift",
-    "tag": "MOVING PLATFORMS",
-    "mission": "Use the board to your advantage.",
-    "description": "moving platforms challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 34 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "moving",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Detour",
-    "tag": "ROUTE PLANNING",
-    "mission": "Think one move ahead.",
-    "description": "route planning challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 35 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "route",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 3,
-        "y": 6,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Piece Exchange",
-    "tag": "PIECE TRANSFORMATION",
-    "mission": "Make every piece count.",
-    "description": "piece transformation challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 36 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "transform",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "king",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 3,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "Pawn Workshop",
-    "tag": "PROMOTION",
-    "mission": "Find the route.",
-    "description": "promotion challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 37 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "promotion",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 5
-      },
-      {
-        "x": 5,
-        "y": 5
-      }
-    ]
-  },
-  {
-    "title": "The Forklift",
-    "tag": "STACKING / TACTICS",
-    "mission": "Use the board to your advantage.",
-    "description": "stacking / tactics challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 38 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "stack",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 3,
-        "y": 3,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "Split Decision",
-    "tag": "MULTI-PIECE",
-    "mission": "Think one move ahead.",
-    "description": "multi-piece challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 39 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "team",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 0,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 1,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "The Long Climb",
-    "tag": "VERTICAL ROUTING",
-    "mission": "Make every piece count.",
-    "description": "vertical routing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 40 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "vertical",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 5
-      },
-      {
-        "x": 3,
-        "y": 5
-      },
-      {
-        "x": 5,
-        "y": 5
-      }
-    ]
-  },
-  {
-    "title": "False Floor",
-    "tag": "TRICK PLATFORM",
-    "mission": "Find the route.",
-    "description": "trick platform challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 41 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "falsefloor",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 3,
-        "y": 6,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Lockstep",
-    "tag": "KEYS / SWITCHES",
-    "mission": "Use the board to your advantage.",
-    "description": "keys / switches challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 42 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "key",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "Double Trouble",
-    "tag": "COMBINED MECHANICS",
-    "mission": "Think one move ahead.",
-    "description": "combined mechanics challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 43 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "combo",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 0,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 2,
-        "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 5
-      },
-      {
-        "x": 5,
-        "y": 5
-      }
-    ]
-  },
-  {
-    "title": "The Relay",
-    "tag": "COMBINED MECHANICS",
-    "mission": "Make every piece count.",
-    "description": "combined mechanics challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 44 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 3,
-    "mode": "chess",
-    "mechanic": "combo",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 4,
-        "y": 3,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 3,
-        "y": 3
-      },
-      {
-        "x": 5,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "No Loose Moves",
-    "tag": "PRECISION",
-    "mission": "Find the route.",
-    "description": "precision challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 45 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
+    "title": "The Brass Passage",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "A key opens the only crossing. The knight is also blocking the rook's route. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
     "par": 4,
     "mode": "chess",
-    "mechanic": "precision",
+    "mechanic": "key-gate",
     "pieces": [
       {
-        "id": "p1",
+        "id": "hero",
         "kind": "rook",
         "x": 0,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 3,
         "y": 5,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
+        "side": "player"
+      },
       {
+        "id": "helper",
+        "kind": "knight",
         "x": 1,
-        "y": 6
+        "y": 5,
+        "side": "player"
       },
       {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
+        "id": "king",
+        "kind": "king",
         "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 5
-      },
-      {
-        "x": 5,
-        "y": 5
-      }
-    ]
-  },
-  {
-    "title": "Endgame Engine",
-    "tag": "ADVANCED STACKING",
-    "mission": "Use the board to your advantage.",
-    "description": "advanced stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 46 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "stack",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "king",
-        "x": 1,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
         "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 2,
-        "y": 6,
         "side": "enemy"
       }
     ],
@@ -2739,7 +1404,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 3,
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
         "y": 6
       },
       {
@@ -2753,862 +1422,2585 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
-      }
-    ]
-  },
-  {
-    "title": "The Grand Stair",
-    "tag": "ADVANCED ROUTING",
-    "mission": "Think one move ahead.",
-    "description": "advanced routing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 47 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "route",
-    "pieces": [
+      },
       {
-        "id": "p1",
-        "kind": "rook",
         "x": 0,
-        "y": 5,
-        "side": "player"
+        "y": 4
       },
       {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
+        "x": 2,
+        "y": 4
       }
     ],
-    "platforms": [
+    "walls": [
       {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
+        "x": 3,
+        "y": 0
       },
       {
         "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "The Last Key",
-    "tag": "ADVANCED SWITCHES",
-    "mission": "Make every piece count.",
-    "description": "advanced switches challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 48 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "switch",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 1,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 3,
-        "y": 2,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 2
-      },
-      {
-        "x": 5,
-        "y": 2
-      }
-    ]
-  },
-  {
-    "title": "Checkfall",
-    "tag": "CHAPTER FINALE",
-    "mission": "Find the route.",
-    "description": "chapter finale challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 49 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "finale",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 0,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 1,
-        "y": 6,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      }
-    ]
-  },
-  {
-    "title": "Deadlock",
-    "tag": "EXPERT / STACKING",
-    "mission": "Use the board to your advantage.",
-    "description": "expert / stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 50 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-stack",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "bishop",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "bishop",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "The Impossible File",
-    "tag": "EXPERT / ROOK",
-    "mission": "Think one move ahead.",
-    "description": "expert / rook challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 51 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-rook",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 3,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "rook",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "knight",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 5
-      },
-      {
-        "x": 5,
-        "y": 5
-      },
-      {
-        "x": 2,
-        "y": 3
-      },
-      {
-        "x": 3,
-        "y": 3
-      },
-      {
-        "x": 5,
-        "y": 3
-      },
-      {
-        "x": 6,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "Knightmare",
-    "tag": "EXPERT / KNIGHT",
-    "mission": "Make every piece count.",
-    "description": "expert / knight challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 52 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-knight",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 1,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "pawn",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 2,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "knight",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "rook",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "Bishop's Gauntlet",
-    "tag": "EXPERT / BISHOP",
-    "mission": "Find the route.",
-    "description": "expert / bishop challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 53 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-bishop",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 3,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "bishop",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "bishop",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
-        "y": 3
-      },
-      {
-        "x": 4,
-        "y": 3
-      },
-      {
-        "x": 5,
-        "y": 3
-      },
-      {
-        "x": 6,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "Queen's Labyrinth",
-    "tag": "EXPERT / ROUTING",
-    "mission": "Use the board to your advantage.",
-    "description": "expert / routing challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 54 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-queen",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 1,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 3,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "knight",
-        "x": 4,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "rook",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "knight",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 2
+        "y": 1
       },
       {
         "x": 3,
         "y": 2
       },
       {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-26",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-26"
+      }
+    ]
+  },
+  {
+    "title": "The Locked Rank",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The key is above the starting lane. The gate is not the only thing in your way. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "bishop",
         "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-27",
+        "x": 6,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-27"
+      }
+    ]
+  },
+  {
+    "title": "The Keeper's Detour",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "Collect the key, clear the friendly blocker, then return to the lower route. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-28",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-28"
+      }
+    ]
+  },
+  {
+    "title": "The Split Corridor",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "A solid wall seals the upper route. The key opens the single crossing. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-29",
+        "x": 6,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-29"
+      }
+    ]
+  },
+  {
+    "title": "The Key and the Knight",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The knight's landing square must clear the rook's rank. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "bishop",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-30",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-30"
+      }
+    ]
+  },
+  {
+    "title": "The Iron Seam",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The barrier spans the board. Do not waste moves trying to go around it. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-31",
+        "x": 6,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-31"
+      }
+    ]
+  },
+  {
+    "title": "The Brass Stair",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The ledge catches the key carrier above the blocked rank. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-32",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-32"
+      }
+    ]
+  },
+  {
+    "title": "The Narrow Crossing",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The key is easy to reach. Getting the rook back onto the crossing lane is not. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "bishop",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-33",
+        "x": 6,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-33"
+      }
+    ]
+  },
+  {
+    "title": "The Last Tumbler",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "The helper must leave the file before the rook can cross. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-34",
+        "x": 0,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-34"
+      }
+    ]
+  },
+  {
+    "title": "The Vault Rank",
+    "tag": "KEYS / SOLID GATE",
+    "mission": "Open the sealed rank",
+    "description": "One key, one gate, one viable route. The blocker is part of the lock. The green ledges catch falling pieces; the stone column is a full wall.",
+    "objective": "Collect the key, clear the blocker, and capture the red king.",
+    "hint": "The key is on the upper ledge. The gate only opens when the key is collected. The knight can jump the wall, but the rook cannot.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "key-gate",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 6,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "helper",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 0,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": 4
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "key-35",
+        "x": 6,
+        "y": 3
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "keyId": "key-35"
+      }
+    ]
+  },
+  {
+    "title": "Twin Circuits",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "Two pressure plates must stay occupied while the rook crosses the sealed rank. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-36",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      },
+      {
+        "id": "right-36",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-36",
+          "right-36"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Paired Levers",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "The knights must reach opposite ledges. The bishop blocks the only crossing lane. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-37",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      },
+      {
+        "id": "right-37",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-37",
+          "right-37"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Hold Both Ends",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "One plate is not enough. Both switches must be held at once. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-38",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      },
+      {
+        "id": "right-38",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-38",
+          "right-38"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Gatekeepers",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "Clear the bishop only after planning where the two knights will land. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-39",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      },
+      {
+        "id": "right-39",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-39",
+          "right-39"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Long Contact",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "The switches are far apart; each knight has a different landing ledge. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Keep both knights on their plates. Move the bishop off the fifth rank before sending the rook through.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-40",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      },
+      {
+        "id": "right-40",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-40",
+          "right-40"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Latch and Release",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "Toggle both switches, then move the blockers before taking the king. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-toggle",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-41",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      },
+      {
+        "id": "right-41",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-41",
+          "right-41"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Memory Switches",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "These switches latch open. Their pieces may leave after activating them. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-toggle",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-42",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      },
+      {
+        "id": "right-42",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-42",
+          "right-42"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Double Click",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "The gates remember both switch activations, but the bishop still seals the rank. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-toggle",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-43",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      },
+      {
+        "id": "right-43",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-43",
+          "right-43"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Two Signals",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "A pair of toggles opens one door. The rook must use the lower lane. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-toggle",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-44",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      },
+      {
+        "id": "right-44",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-44",
+          "right-44"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Relay Circuit",
+    "tag": "PRESSURE SWITCHES / GATES",
+    "mission": "Complete the circuit",
+    "description": "Activate both sides, clear the centre, and cross in one clean line. A pressure switch stays active while occupied; a toggle switch stays active after being stepped on.",
+    "objective": "Activate both switches, clear the bishop, and capture the king.",
+    "hint": "Step on both toggles. They latch open, so the knights can be repositioned if needed.",
+    "par": 4,
+    "mode": "chess",
+    "mechanic": "dual-toggle",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "left-knight",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "bishop",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "right-knight",
+        "kind": "knight",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "left-45",
+        "x": 0,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      },
+      {
+        "id": "right-45",
+        "x": 6,
+        "y": 3,
+        "doorId": "gate",
+        "mode": "toggle"
+      }
+    ],
+    "doors": [
+      {
+        "id": "gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "left-45",
+          "right-45"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Promotion Lift",
+    "tag": "PAWN PROMOTION / KEY GATE",
+    "mission": "Earn the crown",
+    "description": "Climb the narrow ledge ladder. Promotion collects the key; the enemy rook blocks the queen's finishing line. Ledges catch falling pieces but do not block movement.",
+    "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
+    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "promotion-gate",
+    "promotion": "queen",
+    "pieces": [
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "rook",
+        "x": 2,
+        "y": 0,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 0,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
         "y": 2
       },
       {
         "x": 0,
+        "y": 3
+      },
+      {
+        "x": 0,
         "y": 4
       },
       {
         "x": 2,
-        "y": 4
-      },
-      {
-        "x": 3,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
+        "y": 1
       },
       {
         "x": 6,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "The Three Supports",
-    "tag": "EXPERT / STACKING",
-    "mission": "Think one move ahead.",
-    "description": "expert / stacking challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 55 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-stack",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
-        "x": 3,
-        "y": 6,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "knight",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "rook",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
+        "y": 1
       }
     ],
-    "platforms": [
+    "walls": [
       {
-        "x": 1,
-        "y": 6
+        "x": 3,
+        "y": 1
       },
       {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
-        "x": 2,
-        "y": 3
+        "x": 3,
+        "y": 2
       },
       {
         "x": 3,
         "y": 3
       },
       {
-        "x": 5,
-        "y": 3
+        "x": 3,
+        "y": 4
       },
       {
-        "x": 6,
-        "y": 3
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "crown-key-46",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "doors": [
+      {
+        "id": "crown-gate",
+        "x": 3,
+        "y": 0,
+        "keyId": "crown-key-46"
       }
     ]
   },
   {
-    "title": "Pressure System",
-    "tag": "EXPERT / SWITCHES",
-    "mission": "Make every piece count.",
-    "description": "expert / switches challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 56 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
+    "title": "Pawn's Bargain",
+    "tag": "PAWN PROMOTION / KEY GATE",
+    "mission": "Earn the crown",
+    "description": "The pawn must reach the ceiling before it can become the piece needed to break the vault. Ledges catch falling pieces but do not block movement.",
+    "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
+    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "par": 6,
     "mode": "chess",
-    "mechanic": "expert-switch",
+    "mechanic": "promotion-gate",
+    "promotion": "rook",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "king",
-        "x": 1,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
+        "id": "pawn",
         "kind": "pawn",
-        "x": 3,
-        "y": 4,
+        "x": 0,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "guard",
-        "kind": "bishop",
+        "id": "blocker",
+        "kind": "rook",
         "x": 2,
-        "y": 5,
+        "y": 0,
         "side": "enemy"
       },
       {
-        "id": "ally2",
-        "kind": "bishop",
+        "id": "king",
+        "kind": "king",
         "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "bishop",
-        "x": 0,
         "y": 0,
         "side": "enemy"
       }
@@ -3619,392 +4011,122 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 5
-      },
-      {
-        "x": 5,
-        "y": 5
-      },
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 4,
-        "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "The Long Fall",
-    "tag": "EXPERT / GRAVITY",
-    "mission": "Find the route.",
-    "description": "expert / gravity challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 57 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-gravity",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "rook",
-        "x": 0,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "rook",
         "x": 1,
-        "y": 3,
-        "side": "player"
+        "y": 6
       },
       {
-        "id": "guard",
-        "kind": "knight",
+        "x": 2,
+        "y": 6
+      },
+      {
         "x": 4,
-        "y": 3,
-        "side": "enemy"
+        "y": 6
       },
       {
-        "id": "ally2",
-        "kind": "rook",
+        "x": 5,
+        "y": 6
+      },
+      {
         "x": 6,
-        "y": 0,
-        "side": "player"
+        "y": 6
       },
       {
-        "id": "guard2",
-        "kind": "knight",
         "x": 0,
-        "y": 0,
-        "side": "enemy"
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
       }
     ],
-    "platforms": [
+    "walls": [
       {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
+        "x": 3,
+        "y": 1
       },
       {
         "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
+        "y": 2
       },
       {
         "x": 3,
         "y": 3
       },
       {
-        "x": 5,
-        "y": 3
-      },
-      {
-        "x": 2,
-        "y": 3
-      },
-      {
-        "x": 6,
-        "y": 3
-      }
-    ]
-  },
-  {
-    "title": "Promotion Chain",
-    "tag": "EXPERT / PAWNS",
-    "mission": "Use the board to your advantage.",
-    "description": "expert / pawns challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 58 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-pawn",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "bishop",
-        "x": 1,
-        "y": 6,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 4,
-        "y": 3,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "knight",
-        "x": 2,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "rook",
         "x": 3,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "knight",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "rook",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 0,
-        "y": 6
-      },
-      {
-        "x": 2,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
-      },
-      {
-        "x": 1,
         "y": 4
-      },
-      {
-        "x": 5,
-        "y": 4
-      },
-      {
-        "x": 0,
-        "y": 4
-      },
-      {
-        "x": 2,
-        "y": 4
-      },
-      {
-        "x": 6,
-        "y": 4
-      }
-    ]
-  },
-  {
-    "title": "No Safe Landing",
-    "tag": "EXPERT / PRECISION",
-    "mission": "Think one move ahead.",
-    "description": "expert / precision challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 59 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
-    "mode": "chess",
-    "mechanic": "expert-landing",
-    "pieces": [
-      {
-        "id": "p1",
-        "kind": "knight",
-        "x": 0,
-        "y": 5,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 2,
-        "y": 4,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
-        "kind": "bishop",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "guard",
-        "kind": "bishop",
-        "x": 1,
-        "y": 5,
-        "side": "enemy"
-      },
-      {
-        "id": "ally2",
-        "kind": "bishop",
-        "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "bishop",
-        "x": 0,
-        "y": 0,
-        "side": "enemy"
-      }
-    ],
-    "platforms": [
-      {
-        "x": 1,
-        "y": 6
-      },
-      {
-        "x": 3,
-        "y": 6
-      },
-      {
-        "x": 4,
-        "y": 6
-      },
-      {
-        "x": 5,
-        "y": 6
-      },
-      {
-        "x": 6,
-        "y": 6
       },
       {
         "x": 3,
         "y": 5
       },
       {
-        "x": 5,
-        "y": 5
-      },
-      {
-        "x": 1,
-        "y": 3
-      },
-      {
         "x": 3,
-        "y": 3
-      },
+        "y": 6
+      }
+    ],
+    "keys": [
       {
-        "x": 4,
-        "y": 3
-      },
+        "id": "crown-key-47",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "doors": [
       {
-        "x": 5,
-        "y": 3
-      },
-      {
-        "x": 6,
-        "y": 3
+        "id": "crown-gate",
+        "x": 3,
+        "y": 0,
+        "keyId": "crown-key-47"
       }
     ]
   },
   {
-    "title": "The Last Arrangement",
-    "tag": "EXPERT / COMBINATION",
-    "mission": "Make every piece count.",
-    "description": "expert / combination challenge. Read the geometry, use chess movement accurately, and let gravity do its work. This is stage 60 of the original Checkfall campaign.",
-    "objective": "Capture the red king.",
-    "hint": "Study the landing squares before moving. Friendly pieces can support one another; only a knight can jump over an obstruction.",
-    "par": 4,
+    "title": "The Crown Route",
+    "tag": "PAWN PROMOTION / KEY GATE",
+    "mission": "Earn the crown",
+    "description": "The king is sealed behind a gate. A pawn is the only piece that can reach the key. Ledges catch falling pieces but do not block movement.",
+    "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
+    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "par": 6,
     "mode": "chess",
-    "mechanic": "expert-combo",
+    "mechanic": "promotion-gate",
+    "promotion": "queen",
     "pieces": [
       {
-        "id": "p1",
-        "kind": "queen",
-        "x": 1,
-        "y": 4,
-        "side": "player"
-      },
-      {
-        "id": "target",
-        "kind": "king",
-        "x": 5,
-        "y": 2,
-        "side": "enemy"
-      },
-      {
-        "id": "support",
+        "id": "pawn",
         "kind": "pawn",
-        "x": 2,
-        "y": 3,
+        "x": 0,
+        "y": 5,
         "side": "player"
       },
       {
-        "id": "guard",
-        "kind": "knight",
-        "x": 4,
-        "y": 3,
+        "id": "blocker",
+        "kind": "rook",
+        "x": 2,
+        "y": 0,
         "side": "enemy"
       },
       {
-        "id": "ally2",
-        "kind": "rook",
+        "id": "king",
+        "kind": "king",
         "x": 6,
-        "y": 0,
-        "side": "player"
-      },
-      {
-        "id": "guard2",
-        "kind": "knight",
-        "x": 0,
         "y": 0,
         "side": "enemy"
       }
@@ -4015,11 +4137,11 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 2,
+        "x": 1,
         "y": 6
       },
       {
-        "x": 3,
+        "x": 2,
         "y": 6
       },
       {
@@ -4027,19 +4149,23 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 5,
+        "y": 6
+      },
+      {
         "x": 6,
         "y": 6
       },
       {
-        "x": 1,
-        "y": 3
+        "x": 0,
+        "y": 1
       },
       {
-        "x": 3,
-        "y": 3
+        "x": 0,
+        "y": 2
       },
       {
-        "x": 5,
+        "x": 0,
         "y": 3
       },
       {
@@ -4048,19 +4174,1994 @@ export const LEVELS = [
       },
       {
         "x": 2,
-        "y": 4
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
       },
       {
         "x": 3,
         "y": 4
       },
       {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "crown-key-48",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "doors": [
+      {
+        "id": "crown-gate",
+        "x": 3,
+        "y": 0,
+        "keyId": "crown-key-48"
+      }
+    ]
+  },
+  {
+    "title": "Four Ranks to Freedom",
+    "tag": "PAWN PROMOTION / KEY GATE",
+    "mission": "Earn the crown",
+    "description": "Use the pawn's first double-step, then make three precise single advances. Ledges catch falling pieces but do not block movement.",
+    "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
+    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "promotion-gate",
+    "promotion": "rook",
+    "pieces": [
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "rook",
+        "x": 2,
+        "y": 0,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 0,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
         "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "crown-key-49",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "doors": [
+      {
+        "id": "crown-gate",
+        "x": 3,
+        "y": 0,
+        "keyId": "crown-key-49"
+      }
+    ]
+  },
+  {
+    "title": "The Last Promotion",
+    "tag": "PAWN PROMOTION / KEY GATE",
+    "mission": "Earn the crown",
+    "description": "The promoted piece must remove the blocker before it can reach the king. Ledges catch falling pieces but do not block movement.",
+    "objective": "Promote the pawn, collect the key, remove the enemy rook, then capture the king.",
+    "hint": "The pawn's first move can cover two squares. After that it advances one square at a time. Promotion happens at the top edge.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "promotion-gate",
+    "promotion": "queen",
+    "pieces": [
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "blocker",
+        "kind": "rook",
+        "x": 2,
+        "y": 0,
+        "side": "enemy"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 0,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 3
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 6,
+        "y": 1
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "keys": [
+      {
+        "id": "crown-key-50",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "doors": [
+      {
+        "id": "crown-gate",
+        "x": 3,
+        "y": 0,
+        "keyId": "crown-key-50"
+      }
+    ]
+  },
+  {
+    "title": "The Threefold Seal",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "Three separate plates, two blockers and a sealed centre. Every support piece has a job. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
         "y": 4
       },
       {
         "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
         "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-51",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-51",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-51",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-51",
+          "b-51",
+          "c-51"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Weight of Three",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "The pawn and bishop occupy the crossing lane. The knights must hold all three signals. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-52",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-52",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-52",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-52",
+          "b-52",
+          "c-52"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "No Single Switch",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "A single active plate changes nothing. All three must be occupied simultaneously. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-53",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-53",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-53",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-53",
+          "b-53",
+          "c-53"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Long Circuit",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "Reach the high plate with the far knight, then clear the lower rank. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-54",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-54",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-54",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-54",
+          "b-54",
+          "c-54"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Bishop's Toll",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "The bishop must leave its square without stealing a switch landing. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-55",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-55",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-55",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-55",
+          "b-55",
+          "c-55"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Pawn's Burden",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "Use the pawn's double-step to clear the final lane while the third switch stays held. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-56",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-56",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-56",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-56",
+          "b-56",
+          "c-56"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Three-Point Lock",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "Two knights take the side plates; the third takes the centre-left plate. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-57",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-57",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-57",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-57",
+          "b-57",
+          "c-57"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Sealed Spine",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "The wall spans the full board. Only the gate opens, and only for a complete circuit. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-58",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-58",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-58",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-58",
+          "b-58",
+          "c-58"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Last Circuit",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "Six pieces, three switches, two blockers. No single piece can solve the board. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-59",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-59",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-59",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-59",
+          "b-59",
+          "c-59"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Checkfall: Final Arrangement",
+    "tag": "EXPERT / THREE-POINT CIRCUIT",
+    "mission": "Break the sealed spine",
+    "description": "The final test combines switch routing, support ledges, a pawn's first move and a one-cell gate. The three pressure plates must all remain occupied; the wall has no route around it.",
+    "objective": "Occupy all three plates, clear both blockers, and capture the red king.",
+    "hint": "The knights reach the plates. The pawn's first move and the bishop's diagonal are needed to clear the fifth rank. Only then can the rook cross.",
+    "par": 6,
+    "mode": "chess",
+    "mechanic": "triple-pressure",
+    "pieces": [
+      {
+        "id": "hero",
+        "kind": "rook",
+        "x": 0,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-a",
+        "kind": "knight",
+        "x": 1,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-b",
+        "kind": "knight",
+        "x": 2,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "bishop",
+        "kind": "bishop",
+        "x": 4,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "knight-c",
+        "kind": "knight",
+        "x": 5,
+        "y": 4,
+        "side": "player"
+      },
+      {
+        "id": "pawn",
+        "kind": "pawn",
+        "x": 5,
+        "y": 5,
+        "side": "player"
+      },
+      {
+        "id": "king",
+        "kind": "king",
+        "x": 6,
+        "y": 5,
+        "side": "enemy"
+      }
+    ],
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 6
+      }
+    ],
+    "switches": [
+      {
+        "id": "a-60",
+        "x": 0,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "b-60",
+        "x": 1,
+        "y": 3,
+        "doorId": "final-gate",
+        "mode": "hold"
+      },
+      {
+        "id": "c-60",
+        "x": 6,
+        "y": 2,
+        "doorId": "final-gate",
+        "mode": "hold"
+      }
+    ],
+    "doors": [
+      {
+        "id": "final-gate",
+        "x": 3,
+        "y": 5,
+        "requiresSwitches": [
+          "a-60",
+          "b-60",
+          "c-60"
+        ]
       }
     ]
   }
