@@ -1,5 +1,5 @@
 import { LEVELS } from "./levels.js?v=redesign1";
-import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics, activeWallsForLevel } from "./physics.js";
+import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics, activeWallsForLevel } from "./physics.js?v=blocks2";
 
 const $ = id => document.getElementById(id);
 const canvas = $("board");
@@ -381,42 +381,41 @@ function drawObjects() {
 }
 
 function drawPlatforms() {
-  const rows = new Map();
+  // Platforms are solid-looking block tiles. Physics still treats them as
+  // one-way supports: pieces can move through them by chess move, then land
+  // on them when falling from above.
   for (const platform of platforms) {
-    if (!rows.has(platform.y)) rows.set(platform.y,[]);
-    rows.get(platform.y).push(platform.x);
-  }
-  for (const [row,columns] of rows) {
-    columns.sort((a,b)=>a-b);
-    let start = columns[0], end = columns[0];
-    const spans = [];
-    for (let i=1;i<columns.length;i++) {
-      if (columns[i] === end+1) end = columns[i];
-      else { spans.push([start,end]); start = end = columns[i]; }
-    }
-    spans.push([start,end]);
-    for (const [left,right] of spans) {
-      const x = left*TILE+5, y = row*TILE-7, width = (right-left+1)*TILE-10;
-      ctx.save();
-      ctx.shadowColor = "#20252e55";
-      ctx.shadowBlur = 5;
-      ctx.shadowOffsetY = 5;
-      ctx.fillStyle = "#9fdc59";
-      ctx.strokeStyle = "#527d35";
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.roundRect(x,y,width,14,7);
-      ctx.fill();
-      ctx.stroke();
-      ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "#e3ffb6";
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(x+12,y+4);
-      ctx.lineTo(x+width-12,y+4);
-      ctx.stroke();
-      ctx.restore();
-    }
+    const x=platform.x*TILE+4, y=platform.y*TILE+4, s=TILE-8;
+    ctx.save();
+    ctx.shadowColor="#151b2480";
+    ctx.shadowBlur=7;
+    ctx.shadowOffsetY=7;
+    // Main block body.
+    ctx.fillStyle="#527d35";
+    ctx.fillRect(x,y,s,s);
+    ctx.shadowColor="transparent";
+    // Top face.
+    ctx.fillStyle="#a9e86a";
+    ctx.fillRect(x+2,y+2,s-4,Math.round(s*.28));
+    // Front face and side bevel.
+    ctx.fillStyle="#78b844";
+    ctx.fillRect(x+2,y+Math.round(s*.28),s-4,s-Math.round(s*.28)-2);
+    ctx.fillStyle="#47712f";
+    ctx.beginPath();
+    ctx.moveTo(x+s-12,y+Math.round(s*.28));
+    ctx.lineTo(x+s-2,y+Math.round(s*.28)+7);
+    ctx.lineTo(x+s-2,y+s-2);
+    ctx.lineTo(x+s-12,y+s-10);
+    ctx.closePath();
+    ctx.fill();
+    // Crisp upper edge gives each tile a readable block silhouette.
+    ctx.strokeStyle="#d7ff9c";
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.moveTo(x+8,y+6);
+    ctx.lineTo(x+s-10,y+6);
+    ctx.stroke();
+    ctx.restore();
   }
 }
 
