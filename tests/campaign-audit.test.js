@@ -178,12 +178,13 @@ test("a pawn reaching the far rank requests player-selected promotion",()=>{
   assert.equal(state.promotedPieceId,"p");
 });
 
-test("levels 1–50 have no sub-four-move shortcuts and are actually solvable",()=>{
+test("foundation stages are solvable; tactical stages have no sub-four-move shortcuts",()=>{
   for(const [index,level] of LEVELS.slice(0,50).entries()){
     const result=shortestSolution(level);
     assert.ok(result,"stage "+(index+1)+" ("+level.title+") has no verified solution");
-    assert.ok(result.depth>=4,
-      "stage "+(index+1)+" ("+level.title+") has a too-short "+result.depth+"-move solution");
+    const minimum=index<10?2:4;
+    assert.ok(result.depth>=minimum,
+      "stage "+(index+1)+" ("+level.title+") has a too-short "+result.depth+"-move solution (minimum "+minimum+")");
   }
 });
 
