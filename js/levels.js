@@ -1,4 +1,4 @@
-// Checkfall campaign: authored stages with distinct tactical ideas and only purposeful pieces.
+// Checkfall campaign: authored stages with distinct tactical ideas and purposeful one-way support blocks.
 export const LEVELS = [
   {
     "title": "The Open File",
@@ -64,6 +64,10 @@ export const LEVELS = [
       {
         "x": 3,
         "y": 5
+      },
+      {
+        "x": 6,
+        "y": 4
       }
     ]
   },
@@ -195,9 +199,9 @@ export const LEVELS = [
     "title": "Two Ways Through",
     "tag": "FOUNDATIONS / QUEEN",
     "mission": "Choose your line",
-    "description": "The king waits above the floor. The queen can take the long rank first, then turn upward for the capture. A stone closes the tempting diagonal shortcut.",
+    "description": "The queen's file is sealed by a single stone. The upper ledge opens a diagonal approach that a rook could not use.",
     "objective": "Capture the red king.",
-    "hint": "Use the queen's rook-like movement to reach the king's file, then move vertically to capture.",
+    "hint": "Use the queen's diagonal movement to get above the stone, then line up with the king.",
     "par": 3,
     "mode": "chess",
     "mechanic": "queen-route",
@@ -213,7 +217,7 @@ export const LEVELS = [
         "id": "king",
         "kind": "king",
         "x": 6,
-        "y": 3,
+        "y": 5,
         "side": "enemy"
       }
     ],
@@ -247,14 +251,14 @@ export const LEVELS = [
         "y": 6
       },
       {
-        "x": 6,
+        "x": 0,
         "y": 4
       }
     ],
     "walls": [
       {
         "x": 3,
-        "y": 4
+        "y": 5
       }
     ]
   },
@@ -370,6 +374,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 0,
@@ -729,6 +737,10 @@ export const LEVELS = [
         "y": 2
       },
       {
+        "x": 0,
+        "y": 3
+      },
+      {
         "x": 2,
         "y": 3
       },
@@ -751,6 +763,10 @@ export const LEVELS = [
       {
         "x": 4,
         "y": 5
+      },
+      {
+        "x": 0,
+        "y": 6
       },
       {
         "x": 1,
@@ -854,6 +870,10 @@ export const LEVELS = [
         "y": 5
       },
       {
+        "x": 0,
+        "y": 6
+      },
+      {
         "x": 2,
         "y": 6
       },
@@ -940,6 +960,10 @@ export const LEVELS = [
       },
       {
         "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
         "y": 6
       },
       {
@@ -1049,6 +1073,10 @@ export const LEVELS = [
       },
       {
         "x": 2,
+        "y": 6
+      },
+      {
+        "x": 4,
         "y": 6
       },
       {
@@ -1239,6 +1267,10 @@ export const LEVELS = [
       },
       {
         "x": 0,
+        "y": 5
+      },
+      {
+        "x": 0,
         "y": 6
       },
       {
@@ -1335,7 +1367,15 @@ export const LEVELS = [
         "y": 5
       },
       {
+        "x": 5,
+        "y": 5
+      },
+      {
         "x": 3,
+        "y": 6
+      },
+      {
+        "x": 4,
         "y": 6
       },
       {
@@ -1436,6 +1476,10 @@ export const LEVELS = [
         "y": 5
       },
       {
+        "x": 5,
+        "y": 5
+      },
+      {
         "x": 6,
         "y": 5
       },
@@ -1453,6 +1497,14 @@ export const LEVELS = [
       },
       {
         "x": 4,
+        "y": 6
+      },
+      {
+        "x": 5,
+        "y": 6
+      },
+      {
+        "x": 6,
         "y": 6
       }
     ],
@@ -1627,6 +1679,10 @@ export const LEVELS = [
     "platforms": [
       {
         "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
         "y": 3
       },
       {
@@ -1648,6 +1704,10 @@ export const LEVELS = [
       {
         "x": 0,
         "y": 5
+      },
+      {
+        "x": 1,
+        "y": 6
       },
       {
         "x": 2,
@@ -3902,6 +3962,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
       }
     ],
     "walls": [
@@ -4037,6 +4101,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
       }
     ],
     "walls": [
@@ -4172,6 +4240,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
       }
     ],
     "walls": [
@@ -4307,6 +4379,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
+      },
+      {
+        "x": 5,
+        "y": 5
       }
     ],
     "walls": [
@@ -4442,6 +4518,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
       }
     ],
     "walls": [
@@ -4729,6 +4809,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
       },
       {
         "x": 5,
@@ -5053,6 +5137,10 @@ export const LEVELS = [
       {
         "x": 6,
         "y": 6
+      },
+      {
+        "x": 6,
+        "y": 4
       },
       {
         "x": 5,
@@ -6055,6 +6143,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 0,
+        "y": 4
+      },
+      {
         "x": 1,
         "y": 4
       },
@@ -6069,6 +6161,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
       },
       {
         "x": 2,
@@ -6311,6 +6407,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 6,
+        "y": 4
+      },
+      {
         "x": 5,
         "y": 4
       },
@@ -6325,6 +6425,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 3
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 4,
@@ -6567,6 +6671,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 0,
+        "y": 4
+      },
+      {
         "x": 1,
         "y": 4
       },
@@ -6581,6 +6689,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
       },
       {
         "x": 2,
@@ -6823,6 +6935,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 6,
+        "y": 4
+      },
+      {
         "x": 5,
         "y": 4
       },
@@ -6837,6 +6953,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 3
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 4,
@@ -7079,6 +7199,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 0,
+        "y": 4
+      },
+      {
         "x": 1,
         "y": 4
       },
@@ -7093,6 +7217,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
       },
       {
         "x": 2,
@@ -7335,6 +7463,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 6,
+        "y": 4
+      },
+      {
         "x": 5,
         "y": 4
       },
@@ -7349,6 +7481,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 3
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 4,
@@ -7591,6 +7727,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 0,
+        "y": 4
+      },
+      {
         "x": 1,
         "y": 4
       },
@@ -7605,6 +7745,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
       },
       {
         "x": 2,
@@ -7847,6 +7991,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 6,
+        "y": 4
+      },
+      {
         "x": 5,
         "y": 4
       },
@@ -7861,6 +8009,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 3
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 4,
@@ -8103,6 +8255,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 0,
+        "y": 4
+      },
+      {
         "x": 1,
         "y": 4
       },
@@ -8117,6 +8273,10 @@ export const LEVELS = [
       {
         "x": 5,
         "y": 3
+      },
+      {
+        "x": 6,
+        "y": 5
       },
       {
         "x": 2,
@@ -8359,6 +8519,10 @@ export const LEVELS = [
         "y": 6
       },
       {
+        "x": 6,
+        "y": 4
+      },
+      {
         "x": 5,
         "y": 4
       },
@@ -8373,6 +8537,10 @@ export const LEVELS = [
       {
         "x": 1,
         "y": 3
+      },
+      {
+        "x": 0,
+        "y": 5
       },
       {
         "x": 4,
