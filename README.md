@@ -6,7 +6,7 @@ LaCHESS is a browser-based chess arcade. **Checkfall** is the first mode: an ori
 
 The campaign contains 60 original stages, arranged as a mechanics progression:
 
-- **1–10 — Corridor foundations:** clear multiple friendly blockers, take an enemy guard, then reach the king.
+- **1–10 — Foundations:** ten distinct introductions to rook lines, bishop diagonals, knight jumps, queen routes, king steps, pawn promotion, blocked files, captures and gravity. These are deliberately compact teaching puzzles; later stages enforce longer tactical sequences.
 - **11–20 — Stacking and ledges:** mixed piece formations, elevated shelves, support pieces and varied routes.
 - **21–25 — Purple triggers:** toggle solid wall blocks off, route the trigger piece away, and use stacking to reach the enemy rook and king.
 - **26–35 — Keys and double gates:** collect a key on an elevated route, reposition a helper, then pass a two-cell gate through a solid wall.
