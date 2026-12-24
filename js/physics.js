@@ -89,6 +89,7 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
     }
   }
   for(const w of baseWalls)if(has(platforms,w.x,w.y))errors.push("Wall overlaps platform at "+w.x+","+w.y+".");
+  for(const d of doors)if(has(platforms,d.x,d.y))errors.push("Door overlaps platform at "+d.x+","+d.y+".");
   const toggleCells=new Set();
   for(const w of level.toggleWalls||[]){
     if(!Number.isInteger(w.x)||!Number.isInteger(w.y)||!inside(w.x,w.y,size))errors.push("Toggle wall outside board.");
@@ -108,6 +109,7 @@ export function validateLevel(level,size=7,{allowInitialDrop=false}={}) {
     if(seen.has(key))errors.push("Pieces overlap at "+key+".");
     seen.add(key);
     if(has(walls,p.x,p.y)||has(doors,p.x,p.y))errors.push("Piece "+p.id+" overlaps a solid tile.");
+    if(has(platforms,p.x,p.y))errors.push("Piece "+p.id+" overlaps a platform block.");
     const supported=p.y===size-1||has(platforms,p.x,p.y+1)||has(walls,p.x,p.y+1)||has(doors,p.x,p.y+1)||pieces.some(q=>q.id!==p.id&&q.x===p.x&&q.y===p.y+1);
     if(!supported&&!allowInitialDrop)errors.push("Piece "+p.id+" starts unsupported (floating).");
   }
