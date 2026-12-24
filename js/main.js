@@ -1,4 +1,4 @@
-import { LEVELS } from "./levels.js?v=redesign1";
+import { LEVELS } from "./levels.js?v=blocks2";
 import { legalMoves as getLegalMoves, settleInitialPieces, settleMovedPiece, validateLevel, resolvePuzzleMechanics, activeWallsForLevel } from "./physics.js?v=blocks2";
 
 const $ = id => document.getElementById(id);
@@ -381,39 +381,37 @@ function drawObjects() {
 }
 
 function drawPlatforms() {
-  // Platforms are solid-looking block tiles. Physics still treats them as
-  // one-way supports: pieces can move through them by chess move, then land
-  // on them when falling from above.
+  // These are full block-shaped one-way supports. Chess moves may pass through
+  // them; gravity catches a falling piece on the upper face.
   for (const platform of platforms) {
     const x=platform.x*TILE+4, y=platform.y*TILE+4, s=TILE-8;
+    const occupiedHere=pieces.some(piece=>piece.x===platform.x&&piece.y===platform.y);
+    const top=occupiedHere ? y+s-34 : y+2;
+    const h=y+s-top;
     ctx.save();
     ctx.shadowColor="#151b2480";
     ctx.shadowBlur=7;
-    ctx.shadowOffsetY=7;
-    // Main block body.
+    ctx.shadowOffsetY=6;
     ctx.fillStyle="#527d35";
-    ctx.fillRect(x,y,s,s);
+    ctx.fillRect(x,top,s,h);
     ctx.shadowColor="transparent";
-    // Top face.
     ctx.fillStyle="#a9e86a";
-    ctx.fillRect(x+2,y+2,s-4,Math.round(s*.28));
-    // Front face and side bevel.
+    ctx.fillRect(x+2,top+2,s-4,Math.min(24,h-2));
     ctx.fillStyle="#78b844";
-    ctx.fillRect(x+2,y+Math.round(s*.28),s-4,s-Math.round(s*.28)-2);
+    ctx.fillRect(x+2,top+26,s-4,Math.max(0,h-28));
     ctx.fillStyle="#47712f";
     ctx.beginPath();
-    ctx.moveTo(x+s-12,y+Math.round(s*.28));
-    ctx.lineTo(x+s-2,y+Math.round(s*.28)+7);
+    ctx.moveTo(x+s-12,top+26);
+    ctx.lineTo(x+s-2,top+33);
     ctx.lineTo(x+s-2,y+s-2);
     ctx.lineTo(x+s-12,y+s-10);
     ctx.closePath();
     ctx.fill();
-    // Crisp upper edge gives each tile a readable block silhouette.
     ctx.strokeStyle="#d7ff9c";
     ctx.lineWidth=4;
     ctx.beginPath();
-    ctx.moveTo(x+8,y+6);
-    ctx.lineTo(x+s-10,y+6);
+    ctx.moveTo(x+8,top+5);
+    ctx.lineTo(x+s-10,top+5);
     ctx.stroke();
     ctx.restore();
   }
